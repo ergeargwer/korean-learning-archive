@@ -43,10 +43,11 @@ a{color:#b71c1c;word-break:break-all}
 </main>
 <script>
 const $=id=>document.getElementById(id);
+const BASE="https://raw.githubusercontent.com/ergeargwer/korean-learning-archive/main/";
 let lessons=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function load(){
-  const r=await fetch("../index.json"); const data=await r.json(); lessons=data.lessons||[];
+  const r=await fetch(BASE+"index.json"); const data=await r.json(); lessons=data.lessons||[];
   const fill=(id,vals)=>{[...new Set(vals)].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$(id).appendChild(o)})};
   fill("year",lessons.map(l=>l.date.slice(0,4))); fill("month",lessons.map(l=>l.date.slice(5,7)));
   fill("theme",lessons.map(l=>l.theme)); fill("level",lessons.map(l=>l.level));
@@ -69,7 +70,7 @@ function render(){
   document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openLesson(c.dataset.url));
 }
 async function openLesson(url){
-  const r=await fetch("../"+url); const l=await r.json();
+  const r=await fetch(BASE+url); const l=await r.json();
   $("listView").hidden=true; $("detailView").hidden=false; window.scrollTo(0,0);
   const products=(l.products||[]).map(p=>`<section class="product">
     <span class="sticker">${esc(p.sticker||"")}</span>
