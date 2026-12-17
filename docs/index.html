@@ -3,99 +3,460 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오늘의 한국 마트 · 歷史教材</title>
+<title>오늘의 한국 마트 · 每日 DM 歷史教材</title>
+<meta name="description" content="韓國超市 DM 風格韓文學習教材封存：每天逛一次韓國超市，每天學會一點真正用得到的韓文。價格為教學示範價，非真實促銷。">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","Noto Sans KR",system-ui,sans-serif;background:#fff7e6;color:#222}
-header{background:#d92323;color:#fff;padding:20px 16px}header h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#ffe45c;font-weight:700}
-main{max-width:1100px;margin:0 auto;padding:16px}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-input,select{padding:10px;border:2px solid #d92323;border-radius:8px;font-size:16px;background:#fff}
-input{flex:1;min-width:180px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{background:#fff;border:2px solid #f2c94c;border-radius:12px;padding:16px;cursor:pointer}
-.card h2{margin:0 0 6px;font-size:20px}.badge{display:inline-block;background:#ffe45c;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}
-.price{color:#d92323;font-size:26px;font-weight:900}
-.product{background:#fff;border:2px solid #eee;border-radius:12px;padding:16px;margin:12px 0}
-.sticker{display:inline-block;background:#d92323;color:#ffe45c;font-weight:900;border-radius:50%;padding:10px 8px;transform:rotate(-8deg);font-size:13px}
-.note{color:#666;font-size:14px}button{background:#d92323;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:16px;cursor:pointer}
-a{color:#b71c1c;word-break:break-all}
-@media(max-width:480px){header h1{font-size:22px}.price{font-size:22px}}
+:root{
+  --red:#d92323; --red-dark:#a81212; --yellow:#ffe45c; --yellow-deep:#f2c94c;
+  --ink:#221d16; --muted:#6f6455; --paper:#fffaf0; --card:#ffffff; --line:#f0e2c8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans TC","Noto Sans KR","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:var(--red-dark);word-break:break-all}
+:focus-visible{outline:3px solid var(--red-dark);outline-offset:2px;border-radius:4px}
+
+/* ── DM masthead ─────────────────────────────── */
+.masthead{background:var(--red);color:#fff;border-bottom:8px solid var(--yellow)}
+.masthead-inner{max-width:1200px;margin:0 auto;padding:18px 16px 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px}
+.masthead h1{margin:0;font-size:clamp(28px,6vw,44px);font-weight:900;letter-spacing:-.5px;line-height:1.1}
+.masthead .slogan{margin:0;color:var(--yellow);font-weight:800;font-size:clamp(14px,2.6vw,18px)}
+.masthead .dm-date{margin-left:auto;text-align:right;font-weight:800}
+.masthead .dm-date .d{display:block;font-size:clamp(20px,4vw,30px);line-height:1.1}
+.masthead .dm-date .t{display:block;color:var(--yellow);font-size:14px}
+.price-strip{background:var(--ink);color:var(--yellow);text-align:center;font-weight:700;font-size:14px;padding:7px 12px}
+
+main{max-width:1200px;margin:0 auto;padding:16px}
+h2.section{font-size:22px;font-weight:900;margin:26px 0 10px;border-left:8px solid var(--red);padding-left:10px}
+.note{color:var(--muted);font-size:14px}
+.error{background:#fff;border:2px solid var(--red);border-radius:12px;padding:16px;font-weight:700}
+
+/* ── controls ────────────────────────────────── */
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.controls label{font-size:13px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.controls .grow{flex:1 1 200px}
+input,select{padding:10px;border:2px solid var(--red);border-radius:8px;font-size:16px;background:#fff;color:var(--ink);max-width:100%}
+input[type="search"]{width:100%}
+
+/* ── product DM grid ─────────────────────────── */
+.dm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:359px){.dm-grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:640px){.dm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:1024px){.dm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.pcard{appearance:none;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--yellow-deep);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;min-width:0;transition:transform .12s ease,box-shadow .12s ease}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(169,18,18,.16)}
+.pcard .media{position:relative;aspect-ratio:4/3;background:linear-gradient(150deg,#fff3cf,#ffe9a8 55%,#ffd968);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pcard .media img{width:100%;height:100%;object-fit:cover;display:block}
+.placeholder{text-align:center;padding:10px}
+.placeholder .big{display:block;font-size:clamp(26px,6vw,40px);font-weight:900;color:var(--red);line-height:1.15;word-break:keep-all}
+.placeholder .cat{display:inline-block;margin-top:6px;background:#fff;border:2px solid var(--yellow-deep);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:var(--muted)}
+.placeholder .rights{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+.sticker{position:absolute;top:8px;right:8px;background:var(--red);color:var(--yellow);font-weight:900;font-size:13px;border-radius:999px;padding:6px 10px;transform:rotate(6deg);box-shadow:0 3px 8px rgba(0,0,0,.2);max-width:80%}
+.promo-badge{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--yellow);font-weight:900;font-size:12px;border-radius:6px;padding:4px 8px}
+.pcard .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.pcard .ko{font-size:clamp(19px,4.4vw,24px);font-weight:900;line-height:1.2;word-break:keep-all}
+.pcard .zh{font-size:15px;font-weight:700;color:#4a4033}
+.pcard .unit{font-size:13px;color:var(--muted);font-weight:700}
+.pcard .price-row{margin-top:auto;padding-top:8px;border-top:2px dashed var(--line)}
+.pcard .price{color:var(--red);font-size:clamp(24px,5.6vw,34px);font-weight:900;letter-spacing:-.5px;line-height:1.05}
+.pcard .price .won{font-size:.55em;font-weight:900}
+.pcard .was{color:var(--muted);text-decoration:line-through;font-weight:700;font-size:14px;margin-right:6px}
+.pcard .price-label{display:inline-block;background:var(--yellow);border-radius:4px;padding:1px 7px;font-size:12px;font-weight:900;color:var(--ink);vertical-align:middle;margin-left:6px}
+.pcard .cta{font-size:13px;font-weight:800;color:var(--red-dark);margin-top:4px}
+
+/* ── archive list ────────────────────────────── */
+.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:479px){.archive-grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1024px){.archive-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lcard{appearance:none;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;min-width:0}
+.lcard:hover{border-color:var(--yellow-deep)}
+.lcard[aria-current="true"]{border-color:var(--red);box-shadow:0 0 0 2px var(--yellow) inset}
+.lcard h3{margin:6px 0 4px;font-size:18px;font-weight:900}
+.badge{display:inline-block;background:var(--yellow);border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px;margin-right:4px}
+.badge.red{background:var(--red);color:#fff}
+
+/* ── detail ──────────────────────────────────── */
+.back-btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer}
+.detail-hero{background:#fff;border:2px solid var(--yellow-deep);border-radius:14px;padding:18px;margin:14px 0}
+.detail-hero h2{margin:0 0 4px;font-size:clamp(26px,6vw,38px);font-weight:900}
+.panel{background:#fff;border:2px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.panel h3{margin:0 0 8px;font-size:19px;font-weight:900}
+.panel ul{margin:6px 0;padding-left:20px}
+.price-big{color:var(--red);font-size:36px;font-weight:900}
+footer{max-width:1200px;margin:0 auto;padding:8px 16px 32px}
 </style>
 </head>
 <body>
-<header><h1>오늘의 한국 마트</h1><p>歷史教材 Archive · 每天逛一次韓國超市</p></header>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>오늘의 한국 마트</h1>
+      <p class="slogan">每天逛一次韓國超市，每天學會一點真正用得到的韓文。</p>
+    </div>
+    <p class="dm-date" id="dmDate" aria-live="polite"></p>
+  </div>
+  <div class="price-strip">本 DM 價格為教學示範價，非真實售價或促銷 · 點商品看學習內容</div>
+</header>
+
 <main>
-<div id="listView">
-<div class="controls">
-<input id="q" type="search" placeholder="搜尋韓文、中文、拼音…">
-<select id="year"><option value="">全部年份</option></select>
-<select id="month"><option value="">全部月份</option></select>
-<select id="theme"><option value="">全部主題</option></select>
-<select id="level"><option value="">全部程度</option></select>
-</div>
-<div class="grid" id="grid"></div>
-<p class="note" id="empty" hidden>沒有符合的教材。</p>
-</div>
-<div id="detailView" hidden>
-<button id="back">← 回歷史教材</button>
-<div id="detail"></div>
-</div>
+  <!-- Daily DM (product-first) -->
+  <section id="dmView" aria-label="每日 DM">
+    <div class="controls">
+      <label class="grow">選擇日期教材
+        <select id="lessonSelect" aria-label="選擇日期教材"></select>
+      </label>
+    </div>
+    <div id="dmStatus" aria-live="polite"><p class="note">教材載入中…</p></div>
+    <div class="dm-grid" id="dmGrid"></div>
+
+    <h2 class="section">歷史教材封存</h2>
+    <div class="controls" role="search">
+      <label class="grow">搜尋
+        <input id="q" type="search" placeholder="搜尋韓文、中文、拼音…">
+      </label>
+      <label>年份<select id="year"><option value="">全部年份</option></select></label>
+      <label>月份<select id="month"><option value="">全部月份</option></select></label>
+      <label>主題<select id="theme"><option value="">全部主題</option></select></label>
+      <label>程度<select id="level"><option value="">全部程度</option></select></label>
+    </div>
+    <div class="archive-grid" id="archiveGrid"></div>
+    <p class="note" id="archiveEmpty" hidden>沒有符合的教材。</p>
+  </section>
+
+  <!-- Product / lesson detail -->
+  <section id="detailView" hidden aria-label="學習詳細內容">
+    <button class="back-btn" id="backBtn" type="button">← 回每日 DM</button>
+    <div id="detail"></div>
+  </section>
 </main>
+
+<footer>
+  <p class="note">教材為不可變歷史封存（lesson.json 快照與 content hash 不因瀏覽而改變）。商品照片權利未驗證者不公開嵌入，僅於詳細頁保留來源歸屬。價格為教學示範價。</p>
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-const BASE="https://raw.githubusercontent.com/ergeargwer/korean-learning-archive/main/";
-let lessons=[];
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function load(){
-  const r=await fetch(BASE+"index.json"); const data=await r.json(); lessons=data.lessons||[];
-  const fill=(id,vals)=>{[...new Set(vals)].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$(id).appendChild(o)})};
-  fill("year",lessons.map(l=>l.date.slice(0,4))); fill("month",lessons.map(l=>l.date.slice(5,7)));
-  fill("theme",lessons.map(l=>l.theme)); fill("level",lessons.map(l=>l.level));
-  render();
+"use strict";
+/*PURE-START*/
+/* Pure, testable helpers + HTML string builders. No DOM access in this block.
+   tests/viewer.test.mjs extracts and exercises exactly this code. */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const fmtNum = n => Number(n).toLocaleString("en-US");
+
+/* A promotion badge may render ONLY for an explicitly verified promotion:
+   status verified + https source + verification timestamp + currently valid
+   period + sane prices. Anything missing/invalid -> null (no badge). */
+function validatePromotion(promo, now = new Date()) {
+  if (!promo || typeof promo !== "object") return null;
+  if (promo.status !== "verified") return null;
+  if (typeof promo.sourceUrl !== "string" || !/^https:\/\//.test(promo.sourceUrl)) return null;
+  if (typeof promo.currency !== "string" || !promo.currency.trim()) return null;
+  const verifiedAt = Date.parse(promo.verifiedAt);
+  const from = Date.parse(promo.validFrom);
+  const until = Date.parse(promo.validUntil);
+  if (![verifiedAt, from, until].every(Number.isFinite)) return null;
+  const t = now.getTime();
+  if (t < from || t > until) return null;
+  const original = Number(promo.originalPrice);
+  const sale = Number(promo.salePrice);
+  if (!Number.isFinite(original) || !Number.isFinite(sale)) return null;
+  if (!(sale > 0 && original > sale)) return null;
+  return {
+    currency: promo.currency.trim(),
+    originalPrice: original,
+    salePrice: sale,
+    sourceUrl: promo.sourceUrl,
+    verifiedAt: promo.verifiedAt,
+    validFrom: promo.validFrom,
+    validUntil: promo.validUntil,
+    scope: typeof promo.scope === "string" ? promo.scope : (typeof promo.store === "string" ? promo.store : "")
+  };
 }
-function render(){
-  const q=$("q").value.trim().toLowerCase();
-  const list=lessons.filter(l=>
-    (!$("year").value||l.date.startsWith($("year").value))&&
-    (!$("month").value||l.date.slice(5,7)===$("month").value)&&
-    (!$("theme").value||l.theme===$("theme").value)&&
-    (!$("level").value||l.level===$("level").value)&&
-    (!q||(l.title+" "+(l.keywords||[]).join(" ")).toLowerCase().includes(q)));
-  $("empty").hidden=list.length>0;
-  $("grid").innerHTML=list.map((l,i)=>`<article class="card" data-url="${esc(l.lesson_url)}">
-    <span class="badge">${esc(l.date)}</span> <span class="badge">${esc(l.level)}</span>
-    <h2>${esc(l.title)}</h2>
-    <p>商品 ${l.product_count} 件 · 單字 ${l.vocabulary_count} 個</p>
-    <p class="note">content_hash ${esc((l.content_hash||"").slice(0,12))}…</p></article>`).join("");
-  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openLesson(c.dataset.url));
+
+/* Image may render ONLY when the manifest confirms publication permission for
+   that exact local asset. Unverified rights or unpublished status -> placeholder.
+   The external imageSource URL is never used as a public image asset. */
+const APPROVED_RIGHTS = new Set(["approved", "licensed", "owned", "public_domain", "cc0", "generated_for_this_app"]);
+function imageDecision(product, manifest) {
+  const media = (manifest && Array.isArray(manifest.media)) ? manifest.media : [];
+  const entry = media.find(m => m && product && m.path === product.image) || null;
+  if (!entry) return { render: false, reason: "no-manifest-entry", entry: null };
+  if (!APPROVED_RIGHTS.has(String(entry.rights_status || "").toLowerCase()))
+    return { render: false, reason: "rights-" + (entry.rights_status || "unknown"), entry };
+  if (entry.publication_status !== "published")
+    return { render: false, reason: "not-published", entry };
+  return { render: true, reason: "published", entry };
 }
-async function openLesson(url){
-  const r=await fetch(BASE+url); const l=await r.json();
-  $("listView").hidden=true; $("detailView").hidden=false; window.scrollTo(0,0);
-  const products=(l.products||[]).map(p=>`<section class="product">
-    <span class="sticker">${esc(p.sticker||"")}</span>
-    <h2>${esc(p.korean)}（${esc(p.chinese)}）</h2>
-    <p>${esc(p.categoryKo)} · ${esc(p.categoryZh)}｜${esc(p.romanization)}</p>
-    <p>${esc(p.pronunciation||"")}</p>
-    <p class="price">${Number(p.teachingPrice).toLocaleString()}원</p>
-    <p class="note">${esc(p.unit)} · 教學示範價，非真實促銷</p>
-    <p>${esc(p.description)}</p>
-    <p class="note">圖片待授權同步，來源：<a href="${esc(p.imageSource)}" target="_blank" rel="noopener">${esc(p.imageSource)}</a></p>
-    <h3>관련 단어 · 相關單字</h3>
-    <ul>${(p.related||[]).map(w=>`<li>${esc(w.korean)}（${esc(w.romanization)}）— ${esc(w.chinese)}${w.pronunciation?" "+esc(w.pronunciation):""}</li>`).join("")}</ul>
+
+/* Stickers carrying promotional claims are suppressed unless a verified
+   promotion backs them; teaching prices must never look like a sale. */
+const PROMO_CLAIM = /特價|限時|優惠|折扣|sale|%\s*off/i;
+function stickerText(product, promo) {
+  const s = typeof product.sticker === "string" ? product.sticker.trim() : "";
+  if (!s) return "";
+  if (!promo && PROMO_CLAIM.test(s)) return "";
+  return s;
+}
+
+/* Card model: teaching price is always labelled 教學示範價; the fictional
+   originalPrice is never exposed. Verified promotion replaces the price block. */
+function cardModel(product, manifest, now = new Date()) {
+  const promo = validatePromotion(product && product.promotion, now);
+  const img = imageDecision(product, manifest);
+  return {
+    id: product.id,
+    korean: product.korean || "",
+    chinese: product.chinese || "",
+    unit: product.unit || "",
+    categoryKo: product.categoryKo || "",
+    categoryZh: product.categoryZh || "",
+    imageAlt: product.imageAlt || product.korean || "",
+    imagePath: img.render ? product.image : null,
+    sticker: stickerText(product, promo),
+    promo,
+    price: promo ? promo.salePrice : Number(product.teachingPrice),
+    priceLabel: promo ? "驗證促銷價" : "教學示範價"
+  };
+}
+
+function renderCard(product, manifest, base, now = new Date()) {
+  const m = cardModel(product, manifest, now);
+  const media = m.imagePath
+    ? `<img src="${esc(base + m.imagePath)}" alt="${esc(m.imageAlt)}" data-alt="${esc(m.imageAlt)}" data-ko="${esc(m.korean)}" loading="lazy" onerror="this.outerHTML=window.__placeholderHTML(this.dataset)">`
+    : `<div class="placeholder" role="img" aria-label="${esc(m.imageAlt)}（圖片待授權）">
+         <span class="big" lang="ko">${esc(m.korean)}</span>
+         <span class="cat">${esc(m.categoryKo)} · ${esc(m.categoryZh)}</span>
+         <span class="rights">圖片待授權，暫以文字呈現</span>
+       </div>`;
+  const promoBadge = m.promo ? `<span class="promo-badge">驗證促銷</span>` : "";
+  const sticker = m.sticker ? `<span class="sticker" lang="ko">${esc(m.sticker)}</span>` : "";
+  const was = m.promo ? `<span class="was">${esc(fmtNum(m.promo.originalPrice))}</span>` : "";
+  const price = Number.isFinite(m.price) ? fmtNum(m.price) : "—";
+  return `<button type="button" class="pcard" data-product-id="${esc(m.id)}"
+      aria-label="${esc(m.korean)} ${esc(m.chinese)}，${esc(m.priceLabel)} ${esc(price)}원，點開學習內容">
+    <span class="media">${media}${promoBadge}${sticker}</span>
+    <span class="body">
+      <span class="ko" lang="ko">${esc(m.korean)}</span>
+      <span class="zh">${esc(m.chinese)}</span>
+      <span class="unit">${esc(m.unit)}</span>
+      <span class="price-row">${was}<span class="price">${esc(price)}<span class="won">원</span></span><span class="price-label">${esc(m.priceLabel)}</span></span>
+      <span class="cta">點開學韓文 →</span>
+    </span>
+  </button>`;
+}
+
+function placeholderHTML(dataset) {
+  return `<div class="placeholder" role="img" aria-label="${esc(dataset.alt || "")}（圖片載入失敗）">
+    <span class="big" lang="ko">${esc(dataset.ko || "")}</span>
+    <span class="rights">圖片載入失敗，暫以文字呈現</span></div>`;
+}
+
+function sortLessonsDesc(lessons) {
+  return [...(lessons || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+
+function filterLessons(lessons, f) {
+  const q = (f.q || "").trim().toLowerCase();
+  return (lessons || []).filter(l =>
+    (!f.year || String(l.date).startsWith(f.year)) &&
+    (!f.month || String(l.date).slice(5, 7) === f.month) &&
+    (!f.theme || l.theme === f.theme) &&
+    (!f.level || l.level === f.level) &&
+    (!q || (l.title + " " + (l.keywords || []).join(" ")).toLowerCase().includes(q)));
+}
+
+/* Full learning detail for one product + the whole lesson. Every archived
+   content field is preserved here; originalPrice is never shown as a former
+   price, and the image source is attribution only (not an embedded asset). */
+function renderProductDetail(lesson, product, manifest, base, now = new Date()) {
+  const m = cardModel(product, manifest, now);
+  const img = imageDecision(product, manifest);
+  const price = Number.isFinite(m.price) ? fmtNum(m.price) : "—";
+  const promoInfo = m.promo
+    ? `<p class="note">驗證促銷：${esc(fmtNum(m.promo.originalPrice))} → ${esc(fmtNum(m.promo.salePrice))} ${esc(m.promo.currency)}` +
+      `${m.promo.scope ? "（" + esc(m.promo.scope) + "）" : ""}，效期 ${esc(m.promo.validFrom)} ～ ${esc(m.promo.validUntil)}，` +
+      `查證於 ${esc(m.promo.verifiedAt)}，來源：<a href="${esc(m.promo.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(m.promo.sourceUrl)}</a></p>`
+    : `<p class="note">教學示範價，非真實售價或促銷；教材中的對照數字為虛構，不作為原價或折扣依據。</p>`;
+  const imageInfo = img.render
+    ? `<p><img src="${esc(base + product.image)}" alt="${esc(m.imageAlt)}" style="max-width:100%;border-radius:12px"></p>`
+    : `<p class="note">商品圖片權利狀態：${esc(img.entry ? (img.entry.rights_status || "unknown") : "未記錄")}，尚未取得公開發布授權，因此不嵌入圖片。` +
+      (product.imageSource
+        ? `來源歸屬：<a href="${esc(product.imageSource)}" target="_blank" rel="noopener noreferrer">${esc(product.imageSource)}</a>`
+        : "") + `</p>`;
+  const related = (product.related || []).map(w =>
+    `<li><span lang="ko">${esc(w.korean)}</span>（${esc(w.romanization)}）— ${esc(w.chinese)}${w.pronunciation ? " " + esc(w.pronunciation) : ""}</li>`).join("");
+  const s = product.sentence || {};
+  return `<article class="detail-hero">
+    <span class="badge red">${esc(lesson.lesson_date)}</span><span class="badge">${esc(lesson.title)}</span>
+    <h2><span lang="ko">${esc(product.korean)}</span>（${esc(product.chinese)}）</h2>
+    <p>${esc(product.categoryKo)} · ${esc(product.categoryZh)}｜${esc(product.romanization)}</p>
+    <p>${esc(product.pronunciation || "")}</p>
+    <p><span class="price-big">${esc(price)}원</span> <span class="price-label">${esc(m.priceLabel)}</span>
+       <span class="note">${esc(product.unit)}</span></p>
+    ${promoInfo}
+    <p>${esc(product.description)}</p>
+    ${imageInfo}
+    <p class="note">發音音檔待同步至公開封存。</p>
+    <h3>관련 단어 · 相關單字</h3><ul>${related}</ul>
     <h3>실용 문장 · 實用句</h3>
-    <p><strong>${esc(p.sentence.korean)}</strong>（${esc(p.sentence.romanization)}）— ${esc(p.sentence.chinese)}</p>
-    <p>${esc(p.sentence.grammar)}</p><p class="note">${esc(p.sentence.scenario)}｜音檔待同步</p>
-  </section>`).join("");
-  const conv=(l.conversations||[]).map(c=>`<section class="product"><h2>오늘의 표현 · ${esc(c.titleZh)}</h2>
-    ${c.lines.map(x=>`<p><strong>${esc(x.speaker)}（${esc(x.speakerZh)}）</strong>：${esc(x.korean)}（${esc(x.romanization)}）— ${esc(x.chinese)}</p>`).join("")}
-    <p>${esc(c.note)}</p><p class="note">音檔待同步</p></section>`).join("");
-  const vocab=`<section class="product"><h2>단어장 · 本課單字</h2><ul>${(l.vocabulary||[]).map(v=>`<li>${esc(v.korean)}（${esc(v.romanization)}）— ${esc(v.chinese_traditional)} · ${esc(v.category)}</li>`).join("")}</ul></section>`;
-  $("detail").innerHTML=`<h1>${esc(l.title)}</h1><p>${esc(l.lesson_date)} · ${esc(l.difficulty||l.level)}</p><p class="note">${esc(l.price_notice||"")}</p>${products}${conv}${vocab}`;
+    <p><strong lang="ko">${esc(s.korean)}</strong>（${esc(s.romanization)}）— ${esc(s.chinese)}</p>
+    <p>${esc(s.grammar)}</p><p class="note">${esc(s.scenario)}</p>
+  </article>`;
 }
-$("back").onclick=()=>{$("detailView").hidden=true;$("listView").hidden=false};
-["q","year","month","theme","level"].forEach(id=>$(id).addEventListener("input",render));
-load().catch(e=>{$("empty").hidden=false;$("empty").textContent="教材索引載入失敗："+e.message});
+
+function renderLessonSections(lesson, base, urls) {
+  const conv = (lesson.conversations || []).map(c => `<section class="panel">
+    <h3>오늘의 표현 · ${esc(c.titleZh)}（<span lang="ko">${esc(c.titleKo)}</span>）</h3>
+    ${(c.lines || []).map(x => `<p><strong><span lang="ko">${esc(x.speaker)}</span>（${esc(x.speakerZh)}）</strong>：<span lang="ko">${esc(x.korean)}</span>（${esc(x.romanization)}）— ${esc(x.chinese)}</p>`).join("")}
+    <p>${esc(c.note)}</p><p class="note">會話音檔待同步至公開封存。</p></section>`).join("");
+  const vocab = `<section class="panel"><h3>단어장 · 本課單字</h3><ul>${(lesson.vocabulary || []).map(v =>
+    `<li><span lang="ko">${esc(v.korean)}</span>（${esc(v.romanization)}）— ${esc(v.chinese_traditional)} · ${esc(v.category)}` +
+    `${v.example_korean ? `<br><span lang="ko">${esc(v.example_korean)}</span> ${esc(v.example_chinese || "")}` : ""}` +
+    `${v.grammar_notes ? `<br><span class="note">${esc(v.grammar_notes)}</span>` : ""}</li>`).join("")}</ul></section>`;
+  const grammar = (lesson.grammar || []).length ? `<section class="panel"><h3>문법 · 文法</h3>${lesson.grammar.map(g =>
+    `<p><strong lang="ko">${esc(g.sentence_korean)}</strong><br>${esc(g.grammar)}<br><span class="note">${esc(g.scenario)}</span></p>`).join("")}</section>` : "";
+  const pron = (lesson.pronunciation || []).length ? `<section class="panel"><h3>발음 · 發音筆記</h3><ul>${lesson.pronunciation.map(p =>
+    `<li><span lang="ko">${esc(p.text)}</span>${p.note ? " — " + esc(p.note) : ""}</li>`).join("")}</ul>
+    <p class="note">音檔待同步至公開封存。</p></section>` : "";
+  const quiz = (lesson.quiz || []).length ? `<section class="panel"><h3>퀴즈 · 本課測驗</h3>${lesson.quiz.map((q, i) =>
+    `<p><strong>${i + 1}. ${esc(q.kind)}</strong> ${esc(q.prompt)}<br><span class="note">${(q.options || []).map(esc).join(" ／ ")}</span></p>`).join("")}</section>` : "";
+  const links = urls ? `<section class="panel"><h3>封存檔案</h3><p class="note">
+    content_hash ${esc(lesson.content_hash || "")}<br>
+    <a href="${esc(base + urls.lesson_url)}" target="_blank" rel="noopener noreferrer">lesson.json</a> ·
+    <a href="${esc(base + urls.markdown_url)}" target="_blank" rel="noopener noreferrer">lesson.md</a> ·
+    <a href="${esc(base + urls.manifest_url)}" target="_blank" rel="noopener noreferrer">manifest.json</a></p></section>` : "";
+  return `<p class="note">${esc(lesson.price_notice || "")} · ${esc(lesson.difficulty || lesson.level || "")}</p>` +
+    conv + vocab + grammar + pron + quiz + links;
+}
+/*PURE-END*/
+
+/* ── DOM glue ─────────────────────────────────── */
+const BASE = "https://raw.githubusercontent.com/ergeargwer/korean-learning-archive/main/";
+const $ = id => document.getElementById(id);
+window.__placeholderHTML = placeholderHTML;
+
+let lessons = [];        // index entries, newest first
+let currentEntry = null; // selected index entry
+let currentLesson = null;
+let currentManifest = null;
+const lessonCache = new Map();
+
+async function fetchJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
+  return r.json();
+}
+
+async function loadLesson(entry) {
+  if (!lessonCache.has(entry.lesson_id)) {
+    const [lesson, manifest] = await Promise.all([
+      fetchJSON(BASE + entry.lesson_url),
+      fetchJSON(BASE + entry.manifest_url).catch(() => null) // missing manifest -> placeholders, never break
+    ]);
+    lessonCache.set(entry.lesson_id, { lesson, manifest });
+  }
+  return lessonCache.get(entry.lesson_id);
+}
+
+function renderDM() {
+  const { lesson, manifest } = { lesson: currentLesson, manifest: currentManifest };
+  $("dmDate").innerHTML =
+    `<span class="d">${esc(lesson.lesson_date)}</span><span class="t">${esc(lesson.title)}</span>`;
+  $("dmStatus").innerHTML =
+    `<p class="note">${esc(lesson.theme_zh || lesson.theme || "")} · ${esc(lesson.difficulty || lesson.level || "")} · 商品 ${(lesson.products || []).length} 件，點商品看學習內容。</p>`;
+  $("dmGrid").innerHTML = (lesson.products || []).map(p => renderCard(p, manifest, BASE)).join("");
+  document.querySelectorAll(".pcard").forEach(card =>
+    card.addEventListener("click", () => openProduct(card.dataset.productId)));
+}
+
+function renderArchive() {
+  const list = filterLessons(lessons, {
+    q: $("q").value, year: $("year").value, month: $("month").value,
+    theme: $("theme").value, level: $("level").value
+  });
+  $("archiveEmpty").hidden = list.length > 0;
+  $("archiveGrid").innerHTML = list.map(l => `<button type="button" class="lcard" data-lesson-id="${esc(l.lesson_id)}"
+      aria-current="${currentEntry && l.lesson_id === currentEntry.lesson_id}">
+      <span class="badge red">${esc(l.date)}</span><span class="badge">${esc(l.level)}</span>
+      <h3>${esc(l.title)}</h3>
+      <span class="note">商品 ${esc(l.product_count)} 件 · 單字 ${esc(l.vocabulary_count)} 個<br>
+      content_hash ${esc(String(l.content_hash || "").slice(0, 12))}…</span>
+    </button>`).join("");
+  document.querySelectorAll(".lcard").forEach(c =>
+    c.addEventListener("click", () => selectLesson(c.dataset.lessonId, true)));
+}
+
+async function selectLesson(lessonId, scrollTop) {
+  const entry = lessons.find(l => l.lesson_id === lessonId) || lessons[0];
+  if (!entry) return;
+  currentEntry = entry;
+  $("lessonSelect").value = entry.lesson_id;
+  $("dmStatus").innerHTML = `<p class="note">教材載入中…</p>`;
+  try {
+    const { lesson, manifest } = await loadLesson(entry);
+    currentLesson = lesson; currentManifest = manifest;
+    showDM();
+    renderDM(); renderArchive();
+    if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (e) {
+    $("dmGrid").innerHTML = "";
+    $("dmStatus").innerHTML = `<p class="error">教材載入失敗：${esc(e.message)}。請稍後重新整理，或從下方歷史封存選擇其他教材。</p>`;
+    renderArchive();
+  }
+}
+
+function openProduct(productId) {
+  const product = (currentLesson.products || []).find(p => p.id === productId);
+  if (!product) return;
+  $("detail").innerHTML =
+    renderProductDetail(currentLesson, product, currentManifest, BASE) +
+    renderLessonSections(currentLesson, BASE, currentEntry);
+  $("dmView").hidden = true;
+  $("detailView").hidden = false;
+  window.scrollTo(0, 0);
+  $("backBtn").focus();
+  history.replaceState(null, "", "#" + currentEntry.date + "/" + product.id);
+}
+
+function showDM() {
+  $("detailView").hidden = true;
+  $("dmView").hidden = false;
+}
+
+$("backBtn").addEventListener("click", () => {
+  showDM();
+  history.replaceState(null, "", "#" + (currentEntry ? currentEntry.date : ""));
+});
+$("lessonSelect").addEventListener("change", e => selectLesson(e.target.value, false));
+["q", "year", "month", "theme", "level"].forEach(id =>
+  $(id).addEventListener("input", renderArchive));
+
+(async function init() {
+  try {
+    const data = await fetchJSON(BASE + "index.json");
+    lessons = sortLessonsDesc(data.lessons || []);
+    if (!lessons.length) throw new Error("索引中沒有教材");
+    $("lessonSelect").innerHTML = lessons.map(l =>
+      `<option value="${esc(l.lesson_id)}">${esc(l.date)} · ${esc(l.title)}</option>`).join("");
+    const fill = (id, vals) => [...new Set(vals)].sort().forEach(v => {
+      const o = document.createElement("option"); o.value = v; o.textContent = v; $(id).appendChild(o);
+    });
+    fill("year", lessons.map(l => String(l.date).slice(0, 4)));
+    fill("month", lessons.map(l => String(l.date).slice(5, 7)));
+    fill("theme", lessons.map(l => l.theme));
+    fill("level", lessons.map(l => l.level));
+
+    // Deep link: #YYYY-MM-DD or #YYYY-MM-DD/product-id
+    const [datePart, productPart] = location.hash.replace(/^#/, "").split("/");
+    const target = lessons.find(l => l.date === datePart) || lessons[0];
+    await selectLesson(target.lesson_id, false);
+    if (productPart && currentLesson) openProduct(productPart);
+  } catch (e) {
+    $("dmStatus").innerHTML = `<p class="error">教材索引載入失敗：${esc(e.message)}。請檢查網路後重新整理。</p>`;
+  }
+})();
 </script>
 </body>
 </html>
