@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-17T16:58:31.032Z",
+  "vocabulary_count": 13,
+  "vocabulary": [
+    {
+      "vocabulary_id": 5,
+      "vocab_key": "dalda",
+      "korean": "달다",
+      "chinese_traditional": "甜",
+      "romanization": "dalda",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "형용사",
+      "category": "과일",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 8,
+      "vocab_key": "dwaejigogi",
+      "korean": "돼지고기",
+      "chinese_traditional": "豬肉",
+      "romanization": "dwaejigogi",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "정육",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 4,
+      "vocab_key": "eolmayeyo",
+      "korean": "얼마예요?",
+      "chinese_traditional": "多少錢？",
+      "romanization": "eolmayeyo",
+      "pronunciation": null,
+      "pronunciation_audio": "eolmayeyo.mp3",
+      "part_of_speech": "표현",
+      "category": "회화",
+      "example_korean": "감귤 얼마예요?",
+      "example_chinese": "柑橘多少錢？",
+      "grammar_notes": "얼마예요? 是問價錢的萬用句，換掉商品名就能用。",
+      "role": "conversation",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 1,
+      "vocab_key": "gamgyul",
+      "korean": "감귤",
+      "chinese_traditional": "柑橘",
+      "romanization": "gamgyul",
+      "pronunciation": "감귤 [감귤]，귤 的 ㅠ 是「yu」音，唸 gamgyul",
+      "pronunciation_audio": "gamgyul.mp3",
+      "part_of_speech": "명사",
+      "category": "과일",
+      "example_korean": "감귤이 달아요.",
+      "example_chinese": "柑橘很甜。",
+      "grammar_notes": "감귤 + 이（主詞助詞，字尾有收音 받침 用 이）+ 달아요（달다 的禮貌形）。감귤이 連音唸 [감규리]，달아요 唸 [다라요]。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 9,
+      "vocab_key": "gupda",
+      "korean": "굽다",
+      "chinese_traditional": "烤",
+      "romanization": "gupda",
+      "pronunciation": "[굽따]",
+      "pronunciation_audio": null,
+      "part_of_speech": "동사",
+      "category": "정육",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 13,
+      "vocab_key": "gyeoul",
+      "korean": "겨울",
+      "chinese_traditional": "冬天",
+      "romanization": "gyeoul",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 3,
+      "vocab_key": "hoppang",
+      "korean": "호빵",
+      "chinese_traditional": "蒸包子（紅豆包）",
+      "romanization": "hoppang",
+      "pronunciation": "호빵 [호빵]，빵 是緊音 pp，唸 hoppang",
+      "pronunciation_audio": "hoppang.mp3",
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": "호빵 하나 주세요.",
+      "example_chinese": "請給我一個包子。",
+      "grammar_notes": "하나 = 一個（固有數詞，數東西用）；주세요 = 請給我。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 7,
+      "vocab_key": "kkeopjil",
+      "korean": "껍질",
+      "chinese_traditional": "果皮",
+      "romanization": "kkeopjil",
+      "pronunciation": "[껍찔]",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "과일",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 11,
+      "vocab_key": "pat",
+      "korean": "팥",
+      "chinese_traditional": "紅豆",
+      "romanization": "pat",
+      "pronunciation": "[팓]",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 2,
+      "vocab_key": "samgyeopsal",
+      "korean": "삼겹살",
+      "chinese_traditional": "五花肉",
+      "romanization": "samgyeopsal",
+      "pronunciation": "삼겹살 [삼겹쌀]，겹 的收音 ㅂ 後面 살 緊音化唸 [쌀]",
+      "pronunciation_audio": "samgyeopsal.mp3",
+      "part_of_speech": "명사",
+      "category": "정육",
+      "example_korean": "삼겹살 이인분 주세요.",
+      "example_chinese": "請給我兩人份五花肉。",
+      "grammar_notes": "이인분 = 2인분（二 이 + 人份 인분，菜單上常寫數字）；주세요 = 請給我，點餐萬用句尾。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 6,
+      "vocab_key": "sida",
+      "korean": "시다",
+      "chinese_traditional": "酸",
+      "romanization": "sida",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "형용사",
+      "category": "과일",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 10,
+      "vocab_key": "ssam",
+      "korean": "쌈",
+      "chinese_traditional": "包菜（生菜包肉）",
+      "romanization": "ssam",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "정육",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 12,
+      "vocab_key": "ttatteuthada",
+      "korean": "따뜻하다",
+      "chinese_traditional": "溫暖",
+      "romanization": "ttatteuthada",
+      "pronunciation": "[따뜨타다]",
+      "pronunciation_audio": null,
+      "part_of_speech": "형용사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17",
+          "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    }
+  ]
+}

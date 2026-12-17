@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vocabulary Index",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "vocabulary_count",
+    "vocabulary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "vocabulary_count": {
+      "type": "integer"
+    },
+    "vocabulary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "vocabulary_id",
+          "vocab_key",
+          "korean",
+          "chinese_traditional",
+          "romanization",
+          "lessons"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

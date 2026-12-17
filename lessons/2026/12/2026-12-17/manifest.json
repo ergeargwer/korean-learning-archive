@@ -1,0 +1,182 @@
+{
+  "lesson_id": "sample-winter-01",
+  "lesson_date": "2026-12-17",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "content_hash": "602e6a0aa89fbd6c1e602ec3b8c7d533d5e0a7b1e05670d02e92585108733b5e",
+  "created_at": "2026-12-17T16:54:53.930Z",
+  "files": [
+    {
+      "path": "lessons/2026/12/2026-12-17/lesson.json",
+      "mime_type": "application/json",
+      "size_bytes": 18198,
+      "sha256": "5b0630049faf4910d0316faad7a36ff307c2eeeaa61c06f9d817078ab5dce0a8",
+      "purpose": "lesson_snapshot"
+    },
+    {
+      "path": "lessons/2026/12/2026-12-17/lesson.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 4659,
+      "sha256": "faec99fff7ab9cba29f6a75ce29bcd40305e974bfff0cf54f8403ff5e6521b4f",
+      "purpose": "lesson_markdown"
+    }
+  ],
+  "media": [
+    {
+      "path": "assets/audio/conv-1.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 51812,
+      "sha256": "a03a696a20014b2b20e76e67b1260f1f35b5d299438e8189fd936c65ab813ea8",
+      "purpose": "conversation_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "감귤 얼마예요?",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/conv-2.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 51428,
+      "sha256": "ac6988b84ba7d2d18c08d90e68cc20e91867f2ebbfefc0ce0ef3bf3564b49cef",
+      "purpose": "conversation_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "칠천구백 원이에요.",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/conv-3.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 42212,
+      "sha256": "5b9fc4a0d4017c07a436084362b042774319492b5b9f716c9fa9178640eb4b4c",
+      "purpose": "conversation_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "봉투 주세요.",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/conv-4.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 45668,
+      "sha256": "03c912f3f35371503fe999f86d173c109e8585a66786b8c65d74d78d0b394e69",
+      "purpose": "conversation_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "네, 여기 있어요.",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/eolmayeyo.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 36068,
+      "sha256": "a95432c8e2940c1191e67b419da31c479fa170aa8c87ae4fe4743a7d64db5303",
+      "purpose": "pronunciation_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "얼마예요?",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/gamgyul.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 34532,
+      "sha256": "183af162df1e7bd2d3e7a30e67fda06c814490f8bb15b7a21bc8be554a1a77d6",
+      "purpose": "pronunciation_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "감귤",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/hoppang.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 33380,
+      "sha256": "77c8cc4ce4d29e5c875d6f9163511ecefe6bb9fb380de108b64d7407ec897927",
+      "purpose": "pronunciation_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "호빵",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/samgyeopsal.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 38372,
+      "sha256": "fc63e9369b158c757066d21dc500e5310e3a9721d3ac5d2c2b043b975cf05c15",
+      "purpose": "pronunciation_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "삼겹살",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/sentence-gamgyul.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 46052,
+      "sha256": "2dedaa319fb1d670579e2f5ffbe5996b6fe3f0f27aaacdc8e9267fe160b20f9b",
+      "purpose": "sentence_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "감귤이 달아요.",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/sentence-hoppang.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 56420,
+      "sha256": "d769c45f66e1712820ccbb8f38e8605474145d79c04d42822aa094b24c64c381",
+      "purpose": "sentence_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "호빵 하나 주세요.",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/audio/sentence-samgyeopsal.mp3",
+      "mime_type": "audio/mpeg",
+      "size_bytes": 63332,
+      "sha256": "47efb1d47be31940e3d47ac802c4fb6e3653d7be014b7c17dfdf466f28f62aec",
+      "purpose": "sentence_audio",
+      "source": "Generated with the bundled Korean TTS for this lesson's fixed text (Phase 1/1.5)",
+      "rights_status": "generated_for_this_app",
+      "spoken_text": "삼겹살 이인분 주세요.",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/products/gamgyul.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 106011,
+      "sha256": "83f2b6ead45098eac9d00f16ba07ef42c477d5beca1c79ad8bef25f7daa6d262",
+      "purpose": "product_image",
+      "source": "https://img.fril.jp/img/388459954/l/1096106183.jpg?1608215092",
+      "rights_status": "unverified",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/products/hoppang.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 275976,
+      "sha256": "72d57e292ac4f92f36e185a8c5b9a5d8128ca96df09a478bc84c93aa0d52216d",
+      "purpose": "product_image",
+      "source": "https://www.beyondkimchee.com/hoppang/",
+      "rights_status": "unverified",
+      "publication_status": "not_published_pending_rights_or_sync"
+    },
+    {
+      "path": "assets/products/samgyeopsal.webp",
+      "mime_type": "image/webp",
+      "size_bytes": 94856,
+      "sha256": "cbabc4d473f8cd9b5f6830a748cd0f525b166d927193913ec8cd7a161f265a54",
+      "purpose": "product_image",
+      "source": "https://www.tastekoreanfood.com/ja/ingredients/samugyopusaru",
+      "rights_status": "unverified",
+      "publication_status": "not_published_pending_rights_or_sync"
+    }
+  ],
+  "media_total_bytes": 976119,
+  "warnings": [
+    "Product photos rights_status=unverified: not redistributed in public archive.",
+    "Audio binaries not yet synced to public archive."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lesson Snapshot",
+  "type": "object",
+  "required": [
+    "lesson_id",
+    "lesson_date",
+    "schema_version",
+    "content_version",
+    "title",
+    "products",
+    "vocabulary_ids",
+    "conversations",
+    "content_hash"
+  ],
+  "properties": {
+    "lesson_id": {
+      "type": "string"
+    },
+    "lesson_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "content_version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "products": {
+      "type": "array"
+    },
+    "vocabulary_ids": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "vocabulary": {
+      "type": "array"
+    },
+    "conversations": {
+      "type": "array"
+    },
+    "grammar": {
+      "type": "array"
+    },
+    "pronunciation": {
+      "type": "array"
+    },
+    "source_metadata": {
+      "type": "object"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": true
+}

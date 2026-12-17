@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 한국 마트 · 歷史教材</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","Noto Sans KR",system-ui,sans-serif;background:#fff7e6;color:#222}
+header{background:#d92323;color:#fff;padding:20px 16px}header h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#ffe45c;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+input,select{padding:10px;border:2px solid #d92323;border-radius:8px;font-size:16px;background:#fff}
+input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:2px solid #f2c94c;border-radius:12px;padding:16px;cursor:pointer}
+.card h2{margin:0 0 6px;font-size:20px}.badge{display:inline-block;background:#ffe45c;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}
+.price{color:#d92323;font-size:26px;font-weight:900}
+.product{background:#fff;border:2px solid #eee;border-radius:12px;padding:16px;margin:12px 0}
+.sticker{display:inline-block;background:#d92323;color:#ffe45c;font-weight:900;border-radius:50%;padding:10px 8px;transform:rotate(-8deg);font-size:13px}
+.note{color:#666;font-size:14px}button{background:#d92323;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:16px;cursor:pointer}
+a{color:#b71c1c;word-break:break-all}
+@media(max-width:480px){header h1{font-size:22px}.price{font-size:22px}}
+</style>
+</head>
+<body>
+<header><h1>오늘의 한국 마트</h1><p>歷史教材 Archive · 每天逛一次韓國超市</p></header>
+<main>
+<div id="listView">
+<div class="controls">
+<input id="q" type="search" placeholder="搜尋韓文、中文、拼音…">
+<select id="year"><option value="">全部年份</option></select>
+<select id="month"><option value="">全部月份</option></select>
+<select id="theme"><option value="">全部主題</option></select>
+<select id="level"><option value="">全部程度</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note" id="empty" hidden>沒有符合的教材。</p>
+</div>
+<div id="detailView" hidden>
+<button id="back">← 回歷史教材</button>
+<div id="detail"></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let lessons=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(){
+  const r=await fetch("../index.json"); const data=await r.json(); lessons=data.lessons||[];
+  const fill=(id,vals)=>{[...new Set(vals)].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$(id).appendChild(o)})};
+  fill("year",lessons.map(l=>l.date.slice(0,4))); fill("month",lessons.map(l=>l.date.slice(5,7)));
+  fill("theme",lessons.map(l=>l.theme)); fill("level",lessons.map(l=>l.level));
+  render();
+}
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=lessons.filter(l=>
+    (!$("year").value||l.date.startsWith($("year").value))&&
+    (!$("month").value||l.date.slice(5,7)===$("month").value)&&
+    (!$("theme").value||l.theme===$("theme").value)&&
+    (!$("level").value||l.level===$("level").value)&&
+    (!q||(l.title+" "+(l.keywords||[]).join(" ")).toLowerCase().includes(q)));
+  $("empty").hidden=list.length>0;
+  $("grid").innerHTML=list.map((l,i)=>`<article class="card" data-url="${esc(l.lesson_url)}">
+    <span class="badge">${esc(l.date)}</span> <span class="badge">${esc(l.level)}</span>
+    <h2>${esc(l.title)}</h2>
+    <p>商品 ${l.product_count} 件 · 單字 ${l.vocabulary_count} 個</p>
+    <p class="note">content_hash ${esc((l.content_hash||"").slice(0,12))}…</p></article>`).join("");
+  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openLesson(c.dataset.url));
+}
+async function openLesson(url){
+  const r=await fetch("../"+url); const l=await r.json();
+  $("listView").hidden=true; $("detailView").hidden=false; window.scrollTo(0,0);
+  const products=(l.products||[]).map(p=>`<section class="product">
+    <span class="sticker">${esc(p.sticker||"")}</span>
+    <h2>${esc(p.korean)}（${esc(p.chinese)}）</h2>
+    <p>${esc(p.categoryKo)} · ${esc(p.categoryZh)}｜${esc(p.romanization)}</p>
+    <p>${esc(p.pronunciation||"")}</p>
+    <p class="price">${Number(p.teachingPrice).toLocaleString()}원</p>
+    <p class="note">${esc(p.unit)} · 教學示範價，非真實促銷</p>
+    <p>${esc(p.description)}</p>
+    <p class="note">圖片待授權同步，來源：<a href="${esc(p.imageSource)}" target="_blank" rel="noopener">${esc(p.imageSource)}</a></p>
+    <h3>관련 단어 · 相關單字</h3>
+    <ul>${(p.related||[]).map(w=>`<li>${esc(w.korean)}（${esc(w.romanization)}）— ${esc(w.chinese)}${w.pronunciation?" "+esc(w.pronunciation):""}</li>`).join("")}</ul>
+    <h3>실용 문장 · 實用句</h3>
+    <p><strong>${esc(p.sentence.korean)}</strong>（${esc(p.sentence.romanization)}）— ${esc(p.sentence.chinese)}</p>
+    <p>${esc(p.sentence.grammar)}</p><p class="note">${esc(p.sentence.scenario)}｜音檔待同步</p>
+  </section>`).join("");
+  const conv=(l.conversations||[]).map(c=>`<section class="product"><h2>오늘의 표현 · ${esc(c.titleZh)}</h2>
+    ${c.lines.map(x=>`<p><strong>${esc(x.speaker)}（${esc(x.speakerZh)}）</strong>：${esc(x.korean)}（${esc(x.romanization)}）— ${esc(x.chinese)}</p>`).join("")}
+    <p>${esc(c.note)}</p><p class="note">音檔待同步</p></section>`).join("");
+  const vocab=`<section class="product"><h2>단어장 · 本課單字</h2><ul>${(l.vocabulary||[]).map(v=>`<li>${esc(v.korean)}（${esc(v.romanization)}）— ${esc(v.chinese_traditional)} · ${esc(v.category)}</li>`).join("")}</ul></section>`;
+  $("detail").innerHTML=`<h1>${esc(l.title)}</h1><p>${esc(l.lesson_date)} · ${esc(l.difficulty||l.level)}</p><p class="note">${esc(l.price_notice||"")}</p>${products}${conv}${vocab}`;
+}
+$("back").onclick=()=>{$("detailView").hidden=true;$("listView").hidden=false};
+["q","year","month","theme","level"].forEach(id=>$(id).addEventListener("input",render));
+load().catch(e=>{$("empty").hidden=false;$("empty").textContent="教材索引載入失敗："+e.message});
+</script>
+</body>
+</html>
