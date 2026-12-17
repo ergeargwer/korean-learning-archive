@@ -1,5 +1,8 @@
 // Archive Viewer tests: exercise the exact pure-function block shipped in
 // docs/index.html against the real archived lesson + manifest.
+// Dense supermarket DM layout: no teaching-price label / disclaimer, no
+// learning CTA, product images not blocked by rights_status, category
+// sections, existing stickers shown, no invented promo claims.
 // Run: node --test tests/viewer.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -12,8 +15,9 @@ const pure = html.split("/*PURE-START*/")[1].split("/*PURE-END*/")[0];
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(pure + `
-;this.__api = { esc, validatePromotion, imageDecision, cardModel, renderCard,
-  renderProductDetail, renderLessonSections, filterLessons, sortLessonsDesc, placeholderHTML };`, ctx);
+;this.__api = { esc, validatePromotion, imageSources, manifestEntry, cardModel,
+  renderCard, renderDMSections, groupByCategory, renderProductDetail,
+  renderLessonSections, filterLessons, sortLessonsDesc, placeholderHTML };`, ctx);
 const api = ctx.__api;
 
 const index = JSON.parse(readFileSync(new URL("index.json", root), "utf8"));
@@ -35,54 +39,74 @@ test("cards are generated from lesson JSON for every product", () => {
     assert.ok(card.includes(p.korean), p.id);
     assert.ok(card.includes(p.chinese), p.id);
     assert.ok(card.includes(p.unit), p.id);
+    assert.ok(card.includes(p.categoryKo) && card.includes(p.categoryZh), p.id);
     assert.ok(card.includes(`data-product-id="${p.id}"`), p.id);
+    assert.ok(card.startsWith('<button type="button" class="pcard"'), "whole card is a button: " + p.id);
   }
 });
 
-test("teaching price is labelled and never presented as a promotion", () => {
+test("dense DM card: reference price, existing sticker, no labels or CTA", () => {
   for (const p of lesson.products) {
     const card = api.renderCard(p, manifest, BASE, NOW);
-    assert.ok(card.includes("教學示範價"), p.id);
     assert.ok(card.includes(Number(p.teachingPrice).toLocaleString("en-US")), p.id);
+    assert.ok(card.includes('class="price"'), "prominent price: " + p.id);
+    assert.ok(card.includes(p.sticker), "existing sticker shown: " + p.id);
+    assert.ok(!card.includes("教學示範價"), p.id);
+    assert.ok(!card.includes("點開學韓文"), p.id);
     assert.ok(!card.includes(Number(p.originalPrice).toLocaleString("en-US")), "originalPrice leaked: " + p.id);
     assert.ok(!/特價|SALE|限時優惠|折扣|%/.test(card), "promo claim leaked: " + p.id);
-    // main DM card must not carry learning content (visible text; the
-    // data-product-id attribute legitimately equals the romanization slug)
-    const visible = card.replace(/data-product-id="[^"]*"/, "");
+    // visible text only: ids and image paths legitimately contain the slug
+    const visible = card.replace(/(?:data-[a-z-]+|src|alt|aria-label)="[^"]*"/g, "");
     assert.ok(!visible.includes(p.romanization), "romanization on card: " + p.id);
     assert.ok(!card.includes(p.description), "description on card: " + p.id);
   }
+  // shipped page carries no teaching-price label or disclaimer banner at all
+  assert.ok(!html.includes("教學示範價"));
+  assert.ok(!html.includes("點開學韓文"));
+  assert.ok(!html.includes("price-strip"));
 });
 
-test("unverified images are not embedded; placeholder renders instead", () => {
+test("product images are not blocked by unverified rights_status", () => {
   for (const p of lesson.products) {
-    const d = api.imageDecision(p, manifest);
-    assert.equal(d.render, false, p.id);
+    assert.equal(api.manifestEntry(p, manifest).rights_status, "unverified", p.id);
     const card = api.renderCard(p, manifest, BASE, NOW);
-    assert.ok(!card.includes("<img"), "img embedded: " + p.id);
-    assert.ok(!card.includes(p.imageSource), "source URL embedded: " + p.id);
-    assert.ok(card.includes("圖片待授權"), p.id);
-    assert.ok(card.includes(p.imageAlt), "alt text present: " + p.id);
+    assert.ok(card.includes("<img"), "img rendered despite unverified: " + p.id);
+    assert.ok(card.includes(BASE + p.image), "archived local asset first: " + p.id);
+    assert.ok(card.includes(p.imageAlt), "alt text: " + p.id);
+    assert.ok(card.includes("onerror"), "fallback chain wired: " + p.id);
   }
+  // direct image source joins the fallback chain; web-page source does not
+  const gamgyul = lesson.products.find(p => p.id === "gamgyul");
+  assert.deepEqual([...api.imageSources(gamgyul, BASE)], [BASE + gamgyul.image, gamgyul.imageSource]);
+  for (const id of ["samgyeopsal", "hoppang"]) {
+    const p = lesson.products.find(x => x.id === id);
+    assert.deepEqual([...api.imageSources(p, BASE)], [BASE + p.image], id);
+    assert.ok(!api.renderCard(p, manifest, BASE, NOW).includes(p.imageSource),
+      "web-page source not used as img src: " + id);
+  }
+  // missing image fields / manifest never break rendering
+  const bare = { ...gamgyul, image: "", imageSource: "" };
+  assert.ok(api.renderCard(bare, null, BASE, NOW).includes("placeholder"));
+  assert.ok(api.renderCard(gamgyul, null, BASE, NOW).includes("<img"));
+  assert.ok(api.placeholderHTML({ alt: "x", ko: "감귤", cat: "과일 · 水果" }).includes("감귤"));
 });
 
-test("missing manifest / missing image entry falls back to placeholder", () => {
-  const p = lesson.products[0];
-  assert.equal(api.imageDecision(p, null).render, false);
-  assert.equal(api.imageDecision(p, { media: [] }).render, false);
-  assert.ok(api.renderCard(p, null, BASE, NOW).includes("圖片待授權"));
-  assert.ok(api.placeholderHTML({ alt: "x", ko: "감귤" }).includes("圖片載入失敗"));
-});
-
-test("only manifest-confirmed published assets render as images", () => {
-  const p = lesson.products[0];
-  const ok = { media: [{ path: p.image, rights_status: "licensed", publication_status: "published" }] };
-  assert.equal(api.imageDecision(p, ok).render, true);
-  assert.ok(api.renderCard(p, ok, BASE, NOW).includes("<img"));
-  const unpublished = { media: [{ path: p.image, rights_status: "licensed", publication_status: "not_published_pending_rights_or_sync" }] };
-  assert.equal(api.imageDecision(p, unpublished).render, false);
-  const unverified = { media: [{ path: p.image, rights_status: "unverified", publication_status: "published" }] };
-  assert.equal(api.imageDecision(p, unverified).render, false);
+test("category sections group products, preserve order, never empty", () => {
+  const groups = api.groupByCategory(lesson.products);
+  assert.deepEqual([...groups.map(g => g.categoryKo)], ["과일", "정육", "간식"]);
+  assert.ok(groups.every(g => g.products.length > 0));
+  const dm = api.renderDMSections(lesson, manifest, BASE, NOW);
+  for (const frag of ["과일", "水果", "정육", "肉品", "간식", "點心", "cat-head", "dm-grid"])
+    assert.ok(dm.includes(frag), frag);
+  assert.ok(dm.indexOf("과일") < dm.indexOf("감귤"), "section head before its cards");
+  // same-category products merge into one section; uncategorized gets no head
+  const merged = api.groupByCategory([
+    { categoryKo: "과일", categoryZh: "水果" }, { categoryKo: "과일", categoryZh: "水果" }, {}
+  ]);
+  assert.equal(merged.length, 2);
+  assert.equal(merged[0].products.length, 2);
+  const noCat = api.renderDMSections({ products: [{ ...lesson.products[0], categoryKo: "", categoryZh: "" }] }, manifest, BASE, NOW);
+  assert.ok(!noCat.includes("cat-head"));
 });
 
 const validPromo = {
@@ -98,10 +122,9 @@ test("verified in-period promotion validates and renders a badge", () => {
   const card = api.renderCard(p, manifest, BASE, NOW);
   assert.ok(card.includes("驗證促銷"));
   assert.ok(card.includes("7,900"));
-  assert.ok(!card.includes("教學示範價"));
 });
 
-test("invalid promotions never render a badge", () => {
+test("invalid promotions never render a badge or invented claims", () => {
   const cases = [
     undefined, null, {},
     { ...validPromo, status: "unverified" },
@@ -117,9 +140,7 @@ test("invalid promotions never render a badge", () => {
   for (const promo of cases) {
     assert.equal(api.validatePromotion(promo, NOW), null, JSON.stringify(promo));
     const p = { ...lesson.products[0], promotion: promo };
-    const card = api.renderCard(p, manifest, BASE, NOW);
-    assert.ok(!card.includes("驗證促銷"), JSON.stringify(promo));
-    assert.ok(card.includes("教學示範價"), JSON.stringify(promo));
+    assert.ok(!api.renderCard(p, manifest, BASE, NOW).includes("驗證促銷"), JSON.stringify(promo));
   }
 });
 
@@ -130,15 +151,16 @@ test("promotional sticker claims are suppressed without verified promotion", () 
   assert.ok(api.renderCard(ok, manifest, BASE, NOW).includes("겨울 제철!"));
 });
 
-test("product detail preserves full learning content and attribution", () => {
+test("product detail preserves full learning content, image and attribution", () => {
   for (const p of lesson.products) {
     const d = api.renderProductDetail(lesson, p, manifest, BASE, NOW);
     for (const frag of [p.korean, p.chinese, p.romanization, p.pronunciation, p.description,
-                        p.sentence.korean, p.sentence.grammar, "教學示範價", "unverified"])
+                        p.sentence.korean, p.sentence.grammar, "unverified"])
       assert.ok(d.includes(frag), `${p.id} missing ${frag}`);
+    assert.ok(d.includes("<img"), "detail image: " + p.id);
     assert.ok(d.includes(p.imageSource), "attribution link: " + p.id);
     assert.ok(d.includes('rel="noopener noreferrer"'), p.id);
-    assert.ok(!d.includes("<img"), "unverified img in detail: " + p.id);
+    assert.ok(!d.includes("教學示範價"), p.id);
     for (const w of p.related) assert.ok(d.includes(w.korean), p.id);
   }
 });
@@ -152,6 +174,7 @@ test("lesson sections preserve conversations, vocabulary, grammar, pronunciation
   assert.ok(s.includes(lesson.quiz[0].prompt));
   assert.ok(s.includes(lesson.content_hash));
   assert.ok(s.includes(entry.lesson_url) && s.includes(entry.markdown_url) && s.includes(entry.manifest_url));
+  assert.ok(!s.includes("教學示範價"), "price_notice not rendered as a disclaimer");
 });
 
 test("archive search and filters work; latest lesson sorts first", () => {
@@ -166,23 +189,28 @@ test("archive search and filters work; latest lesson sorts first", () => {
   assert.equal(api.filterLessons(fake, { theme: "봄 장보기" }).length, 1);
   assert.equal(api.filterLessons(fake, { level: "beginner" }).length, 2);
   assert.equal(api.filterLessons(fake, { q: "없는것" }).length, 0);
-  // real index: search finds the archived lesson
   assert.equal(api.filterLessons(index.lessons, { q: "감귤" }).length, 1);
 });
 
 test("dynamic text is escaped", () => {
-  const p = { ...lesson.products[0], korean: '<script>alert(1)</script>', chinese: '"><img src=x>' };
+  const p = { ...lesson.products[0], korean: '<script>alert(1)</script>', chinese: '"><img src=x onerror=alert(1)>' };
   const card = api.renderCard(p, manifest, BASE, NOW);
   assert.ok(!card.includes("<script>alert"));
-  assert.ok(!card.includes('"><img'));
+  assert.ok(!card.includes('"><img src=x'));
   assert.ok(card.includes("&lt;script&gt;"));
 });
 
-test("responsive grid breakpoints are present in shipped CSS", () => {
-  assert.ok(html.includes("grid-template-columns:repeat(2,minmax(0,1fr))")); // mobile 2-col
-  assert.ok(html.includes("@media (max-width:359px)"));                     // tiny -> 1 col
-  assert.ok(html.includes("@media (min-width:640px)"));                     // tablet 3-col
-  assert.ok(html.includes("@media (min-width:1024px)"));                    // desktop 4-col
-  assert.ok(html.includes("aspect-ratio:4/3"));
+test("dense responsive grid breakpoints are present in shipped CSS", () => {
+  assert.ok(html.includes("grid-template-columns:repeat(2,minmax(0,1fr))")); // mobile 2-col default
+  assert.ok(html.includes("@media (min-width:640px)"));                      // tablet
+  assert.ok(html.includes("grid-template-columns:repeat(3,minmax(0,1fr))")); // tablet 3-col
+  assert.ok(html.includes("@media (min-width:1024px)"));                     // desktop
+  assert.ok(html.includes("grid-template-columns:repeat(4,minmax(0,1fr))")); // desktop 4-col
+  assert.ok(html.includes("@media (min-width:1280px)"));                     // wide desktop
+  assert.ok(html.includes("grid-template-columns:repeat(5,minmax(0,1fr))")); // wide 5-col
+  assert.ok(html.includes("gap:6px"));                                       // tight gaps
+  assert.ok(html.includes("aspect-ratio:16/10"));                            // image does not dominate
+  assert.ok(html.includes("border-radius:6px"));                             // no oversized e-commerce tiles
   assert.ok(html.includes(":focus-visible"));
+  assert.ok(!html.includes("max-width:359px"), "mobile stays 2-column");
 });
