@@ -95,10 +95,18 @@ test("category sections group products, preserve order, never empty", () => {
   const groups = api.groupByCategory(lesson.products);
   assert.deepEqual([...groups.map(g => g.categoryKo)], ["과일", "정육", "간식"]);
   assert.ok(groups.every(g => g.products.length > 0));
+  // 3 products, one per category: one filled grid, category as card bar,
+  // no full-width section heads leaving empty grid tracks (density fix)
   const dm = api.renderDMSections(lesson, manifest, BASE, NOW);
-  for (const frag of ["과일", "水果", "정육", "肉品", "간식", "點心", "cat-head", "dm-grid"])
+  for (const frag of ["과일", "水果", "정육", "肉品", "간식", "點心", "cat-bar", "dm-grid--fill", 'data-count="3"'])
     assert.ok(dm.includes(frag), frag);
-  assert.ok(dm.indexOf("과일") < dm.indexOf("감귤"), "section head before its cards");
+  assert.ok(!dm.includes("cat-head"), "no sparse single-card sections");
+  assert.equal((dm.match(/class="pcard"/g) || []).length, 3);
+  // larger multi-product lessons keep category sections
+  const many = { products: [...lesson.products, ...lesson.products.map(p => ({ ...p, id: p.id + "-2" }))] };
+  const dmMany = api.renderDMSections(many, manifest, BASE, NOW);
+  assert.ok(dmMany.includes("cat-head"), "sections kept for 6 products in 3 categories");
+  assert.ok(dmMany.indexOf("과일") < dmMany.indexOf("감귤"), "section head before its cards");
   // same-category products merge into one section; uncategorized gets no head
   const merged = api.groupByCategory([
     { categoryKo: "과일", categoryZh: "水果" }, { categoryKo: "과일", categoryZh: "水果" }, {}
@@ -106,7 +114,7 @@ test("category sections group products, preserve order, never empty", () => {
   assert.equal(merged.length, 2);
   assert.equal(merged[0].products.length, 2);
   const noCat = api.renderDMSections({ products: [{ ...lesson.products[0], categoryKo: "", categoryZh: "" }] }, manifest, BASE, NOW);
-  assert.ok(!noCat.includes("cat-head"));
+  assert.ok(!noCat.includes("cat-head")); assert.ok(!noCat.includes("cat-bar"));
 });
 
 const validPromo = {
@@ -213,4 +221,17 @@ test("dense responsive grid breakpoints are present in shipped CSS", () => {
   assert.ok(html.includes("border-radius:6px"));                             // no oversized e-commerce tiles
   assert.ok(html.includes(":focus-visible"));
   assert.ok(!html.includes("max-width:359px"), "mobile stays 2-column");
+});
+
+test("LOVE MART header banner is the DM masthead", () => {
+  assert.ok(html.includes("<title>LOVE MART 樂夫超市"));
+  assert.ok(html.includes('class="masthead-banner" src="assets/love-mart-header.jpg"'));
+  assert.ok(html.includes('alt="LOVE MART 樂夫超市'));
+  assert.ok(html.includes("object-fit:cover"));            // height-controlled banner
+  assert.ok(html.includes("height:clamp(150px,42vw,380px)"));
+  assert.ok(html.includes('id="announce"'));               // date/theme strip kept below header
+  assert.ok(!html.includes('id="dmDate"'));                // old text masthead removed
+  const jpg = readFileSync(new URL("docs/assets/love-mart-header.jpg", root));
+  assert.ok(jpg.length > 20000 && jpg.length < 400000, "optimized header image size");
+  assert.equal(jpg[0], 0xff); assert.equal(jpg[1], 0xd8);  // JPEG magic
 });
