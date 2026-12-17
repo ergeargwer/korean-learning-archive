@@ -93,3 +93,17 @@ content_hash 三處一致：`602e6a0aa89fbd6c1e602ec3b8c7d533d5e0a7b1e05670d02e9
 - 音檔二進位仍未同步至公開封存（詳細頁標待同步，無假播放入口）。
 
 停止於本 feature，不自動開始下一 phase。
+
+---
+
+## Update 2026-12-18 — LOVE MART header banner + density fill fix
+
+用戶提供標頭圖片（紅底「LOVE 樂夫超市 LOVE MART」中英文店名、代言人抱大蔥比讚、대파도 특가!、오늘도 LOVE 마트!），指定用作 DM 標頭；同時套用密度修正（商品少／每類一件時單一填滿 grid＋卡片分類條，商品多維持分類分區）。
+
+- 圖片：原圖 1284×642、325KB，最佳化（品質 82、progressive、去 EXIF、不放大）為 `docs/assets/love-mart-header.jpg` 1284×642、162KB，完整保留店名與代言人。
+- Masthead：文字標題改全寬 banner 圖（max-width 1400px 置中、高度 clamp(150px,42vw,380px)、object-fit cover、object-position 50% 22% 保店名與代言人臉可見），alt 含「LOVE MART 樂夫超市」，sr-only h1 與 `<title>` 同步 LOVE MART 樂夫超市；日期·主題·程度公告條保留於標頭下方。
+- 密度修正：1–5 件或每類單件時 `.dm-grid--fill` 填滿列寬（3 件手機 2 欄、≥640px 3 欄），分類改卡片頂部彩色條；多商品同類多件維持分區。
+- 未改封存 lesson/index/manifest/vocabulary/schemas 與 content hash；未碰 Messenger、SQLite、Phase 2.3；搜尋篩選、歷史選擇器、整卡點擊、價格與圖片規則不變。
+- 測試：`node --test tests/viewer.test.mjs` **14/14 PASS**（新增標頭 banner 斷言：title、img src/alt、高度受控、公告條保留、舊文字 masthead 移除、圖片大小與 JPEG magic）。
+- 實作 commit `441ae55` 已 push main；Pages 部署驗證（build＋curl 頁面與標頭圖）結果記錄於交付回報。
+- AC 更新：AC-01 密度結構已修正（填滿 grid），實際視覺仍 NOT VERIFIED（無瀏覽器實測）；AC-09 點擊、AC-11 三寬度維持 NOT VERIFIED；其餘 AC 狀態不變。
