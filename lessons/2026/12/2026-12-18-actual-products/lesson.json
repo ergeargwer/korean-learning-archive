@@ -1,0 +1,981 @@
+{
+  "lesson_id": "love-mart-actual-products-01",
+  "lesson_date": "2026-12-18",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "title": "진짜 인기 상품 · 真實熱門商品",
+  "theme": "진짜 인기 상품",
+  "theme_zh": "真實熱門商品",
+  "level": "beginner",
+  "difficulty": "초급 · 初級",
+  "price_notice": "教學示範價，非真實促銷 (fictional teaching prices, not real promotions)",
+  "products": [
+    {
+      "id": "cheongdam-dandokjutaek",
+      "brand": {
+        "ko": "강남구 청담동",
+        "zh": "首爾江南區清潭洞",
+        "en": "Gangnam-gu Cheongdam-dong"
+      },
+      "korean": "청담동 단독주택",
+      "chinese": "清潭洞獨棟宅",
+      "romanization": "cheongdamdong dandokjutaek",
+      "pronunciation": "단독주택 [단독쭈택]，주 緊音化唸 [쭈]；청담동 唸 cheongdamdong",
+      "categoryKo": "주거",
+      "categoryZh": "住宅",
+      "image": "assets/products/cheongdam-dandokjutaek.jpg",
+      "imageAlt": "原創高級獨棟宅外觀 AI 示意圖",
+      "imageSource": "AI 生成示意圖，非實際商品照片",
+      "sticker": "강남 한 채!",
+      "unit": "1채",
+      "teachingPrice": 9500000000,
+      "hook": "超市賣江南獨棟宅？一채到底幾十億…",
+      "description": "江南區清潭洞的獨棟宅是韓國豪宅話題常客。집 是房子，단독주택 是獨棟住宅；價格為教學示範價，量級參考公開實거래報導。",
+      "related": [
+        {
+          "korean": "집",
+          "chinese": "房子",
+          "romanization": "jip"
+        },
+        {
+          "korean": "방",
+          "chinese": "房間",
+          "romanization": "bang"
+        },
+        {
+          "korean": "거실",
+          "chinese": "客廳",
+          "romanization": "geosil"
+        }
+      ],
+      "social": {
+        "badge": "SNS 화제",
+        "reason": "網友常討論的理由是江南清潭洞地段稀有、獨棟宅價格量級驚人，公開實거래整理曾出現 66평 約 95억 원 的案例，讓人忍不住點開看。",
+        "sources": [
+          {
+            "label": "청담동 단독주택 실거래 정리",
+            "url": "https://zippoom.com/%EB%B6%80%EB%8F%99%EC%82%B0/%EC%84%9C%EC%9A%B8-%EA%B0%95%EB%82%A8%EA%B5%AC-%EC%B2%AD%EB%8B%B4%EB%8F%99-105-1/8ciqng/%EB%A7%A4%EB%A7%A4/66%ED%8F%89"
+          },
+          {
+            "label": "청담동 건물 매매 매물",
+            "url": "https://realty.daangn.com/articles/4324541"
+          },
+          {
+            "label": "청담 명품거리 부동산 보도",
+            "url": "https://www.newsis.com/view/?id=NISX20261128_0003887213"
+          }
+        ],
+        "checked_at": "2026-12-18"
+      },
+      "sentence": {
+        "korean": "청담동 단독주택은 얼마예요?",
+        "chinese": "清潭洞獨棟宅多少錢？",
+        "romanization": "cheongdamdong dandokjutaegeun eolmayeyo",
+        "grammar": "얼마예요? = 多少錢？；은 是主題助詞。",
+        "scenario": "看豪宅話題、問價格時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "eoeojodeon-hanjeongpan",
+      "brand": {
+        "ko": "나이키",
+        "zh": "Nike",
+        "en": "Nike"
+      },
+      "korean": "에어조던 1 한정판",
+      "chinese": "Air Jordan 1 限量版",
+      "romanization": "eoeojodeon il hanjeongpan",
+      "pronunciation": "한정판 [한정판]，판 收音 ㄴ 輕收；에어조던 唸 eoeojodeon",
+      "categoryKo": "패션",
+      "categoryZh": "服飾",
+      "image": "assets/products/eoeojodeon-hanjeongpan.jpg",
+      "imageAlt": "無 logo 紅黑白高筒球鞋 AI 示意圖",
+      "imageSource": "AI 生成示意圖，非實際商品照片",
+      "sticker": "한정판!",
+      "unit": "1켤레",
+      "teachingPrice": 1710000,
+      "hook": "一雙鞋為什麼能炒到原價好幾倍？",
+      "description": "Nike Air Jordan 1 限量聯名款是球鞋圈話題王。운동화 是運動鞋，한정판 是限量版；價格為教學示範價，量級參考公開轉售報導。",
+      "related": [
+        {
+          "korean": "운동화",
+          "chinese": "運動鞋",
+          "romanization": "undonghwa"
+        },
+        {
+          "korean": "한정판",
+          "chinese": "限量版",
+          "romanization": "hanjeongpan"
+        },
+        {
+          "korean": "리셀",
+          "chinese": "轉售",
+          "romanization": "risel"
+        }
+      ],
+      "social": {
+        "badge": "網友激推",
+        "reason": "網友常推的理由是聯名與限量帶來的稀有感和收藏話題，公開報導曾記錄某聯名款發售價約 18.9만 원、轉售行情約 171만 원，引發社群熱議。",
+        "sources": [
+          {
+            "label": "에어조던1 한정판 리셀 보도",
+            "url": "https://marketinsight.hankyung.com/article/2021092064077"
+          },
+          {
+            "label": "나이키 한정판 리셀 보도",
+            "url": "https://www.news1.kr/industry/distribution/4973033"
+          },
+          {
+            "label": "리셀 시장 트렌드 정리",
+            "url": "https://rnasterpiece.com/%EB%A6%AC%EC%85%80-%EC%8B%9E%EC%9E%A5-%ED%8A%B8%EB%A0%8C%EB%93%9C/"
+          }
+        ],
+        "checked_at": "2026-12-18"
+      },
+      "sentence": {
+        "korean": "에어조던 1 한정판 있어요?",
+        "chinese": "有 Air Jordan 1 限量版嗎？",
+        "romanization": "eoeojodeon il hanjeongpan isseoyo",
+        "grammar": "있어요? = 有嗎？；한정판 = 限量版。",
+        "scenario": "在球鞋店問限量款時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "keuraibeibi",
+      "brand": {
+        "ko": "팝마트",
+        "zh": "泡泡瑪特",
+        "en": "POP MART"
+      },
+      "korean": "크라이베이비",
+      "chinese": "哭娃 CRYBABY",
+      "romanization": "keuraibeibi",
+      "pronunciation": "크라이베이비 [크라이베이비]，크 的 ㅡ 短促，唸 keuraibeibi",
+      "categoryKo": "완구",
+      "categoryZh": "潮玩",
+      "image": "assets/products/keuraibeibi.jpg",
+      "imageAlt": "原創哭臉絨毛玩偶 AI 示意圖",
+      "imageSource": "AI 生成示意圖，非實際商品照片",
+      "sticker": "귀여워요!",
+      "unit": "1개",
+      "teachingPrice": 29000,
+      "hook": "哭著臉的娃娃，為什麼大家搶著掛包包？",
+      "description": "泡泡瑪特哭娃是潮玩圈熱門角色，掛在包包上很吸睛。인형 是玩偶，키링 是鑰匙圈吊飾。",
+      "related": [
+        {
+          "korean": "인형",
+          "chinese": "玩偶",
+          "romanization": "inhyeong"
+        },
+        {
+          "korean": "키링",
+          "chinese": "鑰匙圈吊飾",
+          "romanization": "kiring"
+        },
+        {
+          "korean": "수집",
+          "chinese": "收藏",
+          "romanization": "sujip"
+        }
+      ],
+      "social": {
+        "badge": "SNS 화제",
+        "reason": "網友常推的理由是哭臉造型反差萌、掛包拍照辨識度高，韓國門市開幕與限量販售常在社群引發討論，公開報導也曾記錄販售快速售完。",
+        "sources": [
+          {
+            "label": "팝마트 코리아 Instagram",
+            "url": "https://www.instagram.com/p/DgoadzSgfcf/"
+          },
+          {
+            "label": "크라이베이비 완판 보도",
+            "url": "https://www.asiatoday.co.kr/kn/view.php?key=20251017010005717"
+          },
+          {
+            "label": "Marie Claire Korea Instagram",
+            "url": "https://www.instagram.com/reel/Dg_lp94AVrS/"
+          }
+        ],
+        "checked_at": "2026-12-18"
+      },
+      "sentence": {
+        "korean": "크라이베이비 키링 주세요.",
+        "chinese": "請給我哭娃鑰匙圈吊飾。",
+        "romanization": "keuraibeibi kiring juseyo",
+        "grammar": "키링 = 鑰匙圈吊飾；주세요 = 請給我。",
+        "scenario": "在潮玩店買吊飾時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "teseulla-modeul-wai",
+      "brand": {
+        "ko": "테슬라",
+        "zh": "Tesla",
+        "en": "Tesla"
+      },
+      "korean": "모델 Y",
+      "chinese": "Model Y",
+      "romanization": "modeul wai",
+      "pronunciation": "모델 [모델]，Y 在韓文常唸 와이，連起來 modeul wai",
+      "categoryKo": "자동차",
+      "categoryZh": "汽車",
+      "image": "assets/products/teseulla-modeul-wai.jpg",
+      "imageAlt": "無廠徽白色電動休旅車 AI 示意圖",
+      "imageSource": "AI 生成示意圖，非實際商品照片",
+      "sticker": "전기차!",
+      "unit": "1대",
+      "teachingPrice": 49990000,
+      "hook": "韓國人為什麼瘋買這台電動車？",
+      "description": "Tesla Model Y 是韓國電動車話題中心。자동차 是汽車，전기차 是電動車；價格為教學示範價，量級參考公開報導的入門價格。",
+      "related": [
+        {
+          "korean": "자동차",
+          "chinese": "汽車",
+          "romanization": "jadongcha"
+        },
+        {
+          "korean": "전기차",
+          "chinese": "電動車",
+          "romanization": "jeongicha"
+        },
+        {
+          "korean": "충전",
+          "chinese": "充電",
+          "romanization": "chungjeon"
+        }
+      ],
+      "social": {
+        "badge": "網友激推",
+        "reason": "網友與報導常提的理由是價格競爭力、充電使用成本與對自動駕駛功能的期待，2026 年韓國銷售報導顯示它成為市場焦點。",
+        "sources": [
+          {
+            "label": "모델Y 韓國銷售報導",
+            "url": "https://www.edaily.co.kr/News/Read?newsId=01876166645675240&mediaCodeNo=257"
+          },
+          {
+            "label": "모델Y 累積銷售報導",
+            "url": "https://www.joongang.co.kr/article/25484333"
+          },
+          {
+            "label": "테슬라 韓國市場分析",
+            "url": "https://www.autotribune.co.kr/news/articleView.html?idxno=48038"
+          }
+        ],
+        "checked_at": "2026-12-18"
+      },
+      "sentence": {
+        "korean": "모델 Y를 충전해야 해요.",
+        "chinese": "要幫 Model Y 充電。",
+        "romanization": "modeul waireul chungjeonhaeya haeyo",
+        "grammar": "충전하다（充電）+ -아/어야 해요 = 必須、得做。",
+        "scenario": "開電動車、找充電站時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "biseupokeu-naengjanggo",
+      "brand": {
+        "ko": "삼성",
+        "zh": "三星",
+        "en": "Samsung"
+      },
+      "korean": "비스포크 냉장고",
+      "chinese": "Bespoke 冰箱",
+      "romanization": "biseupokeu naengjanggo",
+      "pronunciation": "냉장고 [냉장고]，장 收音 ㅇ；비스포크 唸 biseupokeu",
+      "categoryKo": "가전",
+      "categoryZh": "家電",
+      "image": "assets/products/biseupokeu-naengjanggo.jpg",
+      "imageAlt": "無品牌米白色四門冰箱 AI 示意圖",
+      "imageSource": "AI 生成示意圖，非實際商品照片",
+      "sticker": "색깔 예뻐요!",
+      "unit": "1대",
+      "teachingPrice": 2990000,
+      "hook": "冰箱也能挑顏色配廚房？",
+      "description": "Samsung Bespoke 冰箱以面板顏色與大容量受歡迎。냉장고 是冰箱，가전 是家電。",
+      "related": [
+        {
+          "korean": "냉장고",
+          "chinese": "冰箱",
+          "romanization": "naengjanggo"
+        },
+        {
+          "korean": "가전",
+          "chinese": "家電",
+          "romanization": "gajeon"
+        },
+        {
+          "korean": "채소",
+          "chinese": "蔬菜",
+          "romanization": "chaeso"
+        }
+      ],
+      "social": {
+        "badge": "網友激推",
+        "reason": "網友常推的理由是容量大、運轉安靜，面板顏色能配合廚房風格，社群與購買後記常提到外觀讓廚房變明亮。",
+        "sources": [
+          {
+            "label": "삼성 비스포크 냉장고 후기 정리",
+            "url": "https://review.smithlab.co.kr/appliance/samsung-bespoke-4door-fridge/"
+          },
+          {
+            "label": "Instagram 使用者後記影片",
+            "url": "https://www.instagram.com/reel/Dg6p1A5Br3m/"
+          },
+          {
+            "label": "비스포크 냉장고 구매평 모음",
+            "url": "https://www.alzzabaegi.com/view.html?mall=11st&mid=6904555851&page=7"
+          }
+        ],
+        "checked_at": "2026-12-18"
+      },
+      "sentence": {
+        "korean": "비스포크 냉장고 색깔이 예뻐요.",
+        "chinese": "Bespoke 冰箱的顏色很漂亮。",
+        "romanization": "biseupokeu naengjanggo saekkkari yeppeoyo",
+        "grammar": "색깔 = 顏色；예쁘다（漂亮）→ 예뻐요。",
+        "scenario": "在家電區挑冰箱顏色時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "beuromteun-jajeongeo",
+      "brand": {
+        "ko": "브롬톤",
+        "zh": "Brompton",
+        "en": "Brompton"
+      },
+      "korean": "브롬톤 C라인",
+      "chinese": "Brompton C Line 折疊車",
+      "romanization": "beuromteun ssilain",
+      "pronunciation": "브롬톤 [브롬톤]，롬 收音 ㅁ；자전거 唸 jajeongeo",
+      "categoryKo": "레저",
+      "categoryZh": "休閒運動",
+      "image": "assets/products/beuromteun-jajeongeo.jpg",
+      "imageAlt": "無品牌小輪折疊自行車 AI 示意圖",
+      "imageSource": "AI 生成示意圖，非實際商品照片",
+      "sticker": "접어서 가요!",
+      "unit": "1대",
+      "teachingPrice": 2500000,
+      "hook": "折起來能帶進電梯的車，騎起來怎樣？",
+      "description": "Brompton C Line 是經典折疊車，通勤與旅行都方便。자전거 是自行車，접다 是折疊。",
+      "related": [
+        {
+          "korean": "자전거",
+          "chinese": "自行車",
+          "romanization": "jajeongeo"
+        },
+        {
+          "korean": "접다",
+          "chinese": "折疊",
+          "romanization": "jeopda"
+        },
+        {
+          "korean": "헬멧",
+          "chinese": "安全帽",
+          "romanization": "helmet"
+        }
+      ],
+      "social": {
+        "badge": "網友激推",
+        "reason": "網友常推的理由是三折後體積小、能帶進電梯與大眾運輸，經典外型也讓拍照與改裝話題不斷。",
+        "sources": [
+          {
+            "label": "브롬톤 C라인 실사용 후기",
+            "url": "https://inmystory.tistory.com/210"
+          },
+          {
+            "label": "브롬톤 라이딩 후기",
+            "url": "https://kospi.donkiugi.com/wpblog/1107551/"
+          },
+          {
+            "label": "브롬톤 커뮤니티 토론",
+            "url": "https://www.inven.co.kr/board/webzine/2097/2308433?iskin=esports"
+          }
+        ],
+        "checked_at": "2026-12-18"
+      },
+      "sentence": {
+        "korean": "브롬톤을 접어서 지하철을 타요.",
+        "chinese": "把 Brompton 折起來搭地鐵。",
+        "romanization": "beuromteuneul jeobeoseo jihacheoreul tayo",
+        "grammar": "접다（折疊）→ 접어서；타다 = 搭、騎。",
+        "scenario": "折疊車通勤、搭大眾運輸時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    }
+  ],
+  "vocabulary_ids": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "vocabulary": [
+    {
+      "vocabulary_id": 14,
+      "vocab_key": "cheongdam-dandokjutaek",
+      "korean": "청담동 단독주택",
+      "chinese_traditional": "清潭洞獨棟宅",
+      "romanization": "cheongdamdong dandokjutaek",
+      "pronunciation": "단독주택 [단독쭈택]，주 緊音化唸 [쭈]；청담동 唸 cheongdamdong",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "주거",
+      "example_korean": "청담동 단독주택은 얼마예요?",
+      "example_chinese": "清潭洞獨棟宅多少錢？",
+      "grammar_notes": "얼마예요? = 多少錢？；은 是主題助詞。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 15,
+      "vocab_key": "jip",
+      "korean": "집",
+      "chinese_traditional": "房子",
+      "romanization": "jip",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "주거",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 16,
+      "vocab_key": "bang",
+      "korean": "방",
+      "chinese_traditional": "房間",
+      "romanization": "bang",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "주거",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 17,
+      "vocab_key": "geosil",
+      "korean": "거실",
+      "chinese_traditional": "客廳",
+      "romanization": "geosil",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "주거",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 18,
+      "vocab_key": "eoeojodeon-hanjeongpan",
+      "korean": "에어조던 1 한정판",
+      "chinese_traditional": "Air Jordan 1 限量版",
+      "romanization": "eoeojodeon il hanjeongpan",
+      "pronunciation": "한정판 [한정판]，판 收音 ㄴ 輕收；에어조던 唸 eoeojodeon",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "패션",
+      "example_korean": "에어조던 1 한정판 있어요?",
+      "example_chinese": "有 Air Jordan 1 限量版嗎？",
+      "grammar_notes": "있어요? = 有嗎？；한정판 = 限量版。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 19,
+      "vocab_key": "undonghwa",
+      "korean": "운동화",
+      "chinese_traditional": "運動鞋",
+      "romanization": "undonghwa",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "패션",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 20,
+      "vocab_key": "hanjeongpan",
+      "korean": "한정판",
+      "chinese_traditional": "限量版",
+      "romanization": "hanjeongpan",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "패션",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 21,
+      "vocab_key": "risel",
+      "korean": "리셀",
+      "chinese_traditional": "轉售",
+      "romanization": "risel",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "패션",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 22,
+      "vocab_key": "keuraibeibi",
+      "korean": "크라이베이비",
+      "chinese_traditional": "哭娃 CRYBABY",
+      "romanization": "keuraibeibi",
+      "pronunciation": "크라이베이비 [크라이베이비]，크 的 ㅡ 短促，唸 keuraibeibi",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "완구",
+      "example_korean": "크라이베이비 키링 주세요.",
+      "example_chinese": "請給我哭娃鑰匙圈吊飾。",
+      "grammar_notes": "키링 = 鑰匙圈吊飾；주세요 = 請給我。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 23,
+      "vocab_key": "inhyeong",
+      "korean": "인형",
+      "chinese_traditional": "玩偶",
+      "romanization": "inhyeong",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "완구",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 24,
+      "vocab_key": "kiring",
+      "korean": "키링",
+      "chinese_traditional": "鑰匙圈吊飾",
+      "romanization": "kiring",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "완구",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 25,
+      "vocab_key": "sujip",
+      "korean": "수집",
+      "chinese_traditional": "收藏",
+      "romanization": "sujip",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "완구",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 26,
+      "vocab_key": "teseulla-modeul-wai",
+      "korean": "모델 Y",
+      "chinese_traditional": "Model Y",
+      "romanization": "modeul wai",
+      "pronunciation": "모델 [모델]，Y 在韓文常唸 와이，連起來 modeul wai",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "자동차",
+      "example_korean": "모델 Y를 충전해야 해요.",
+      "example_chinese": "要幫 Model Y 充電。",
+      "grammar_notes": "충전하다（充電）+ -아/어야 해요 = 必須、得做。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 27,
+      "vocab_key": "jadongcha",
+      "korean": "자동차",
+      "chinese_traditional": "汽車",
+      "romanization": "jadongcha",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "자동차",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 28,
+      "vocab_key": "jeongicha",
+      "korean": "전기차",
+      "chinese_traditional": "電動車",
+      "romanization": "jeongicha",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "자동차",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 29,
+      "vocab_key": "chungjeon",
+      "korean": "충전",
+      "chinese_traditional": "充電",
+      "romanization": "chungjeon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "자동차",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 30,
+      "vocab_key": "biseupokeu-naengjanggo",
+      "korean": "비스포크 냉장고",
+      "chinese_traditional": "Bespoke 冰箱",
+      "romanization": "biseupokeu naengjanggo",
+      "pronunciation": "냉장고 [냉장고]，장 收音 ㅇ；비스포크 唸 biseupokeu",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "가전",
+      "example_korean": "비스포크 냉장고 색깔이 예뻐요.",
+      "example_chinese": "Bespoke 冰箱的顏色很漂亮。",
+      "grammar_notes": "색깔 = 顏色；예쁘다（漂亮）→ 예뻐요。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 31,
+      "vocab_key": "naengjanggo",
+      "korean": "냉장고",
+      "chinese_traditional": "冰箱",
+      "romanization": "naengjanggo",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "가전",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 32,
+      "vocab_key": "gajeon",
+      "korean": "가전",
+      "chinese_traditional": "家電",
+      "romanization": "gajeon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "가전",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 33,
+      "vocab_key": "chaeso",
+      "korean": "채소",
+      "chinese_traditional": "蔬菜",
+      "romanization": "chaeso",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "가전",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 34,
+      "vocab_key": "beuromteun-jajeongeo",
+      "korean": "브롬톤 C라인",
+      "chinese_traditional": "Brompton C Line 折疊車",
+      "romanization": "beuromteun ssilain",
+      "pronunciation": "브롬톤 [브롬톤]，롬 收音 ㅁ；자전거 唸 jajeongeo",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "레저",
+      "example_korean": "브롬톤을 접어서 지하철을 타요.",
+      "example_chinese": "把 Brompton 折起來搭地鐵。",
+      "grammar_notes": "접다（折疊）→ 접어서；타다 = 搭、騎。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 35,
+      "vocab_key": "jajeongeo",
+      "korean": "자전거",
+      "chinese_traditional": "自行車",
+      "romanization": "jajeongeo",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "레저",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 36,
+      "vocab_key": "jeopda",
+      "korean": "접다",
+      "chinese_traditional": "折疊",
+      "romanization": "jeopda",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "동사",
+      "category": "레저",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 37,
+      "vocab_key": "helmet",
+      "korean": "헬멧",
+      "chinese_traditional": "安全帽",
+      "romanization": "helmet",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "레저",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    }
+  ],
+  "conversations": [
+    {
+      "titleKo": "진짜 인기 상품",
+      "titleZh": "真實熱門商品：為什麼紅",
+      "lines": [
+        {
+          "speaker": "손님",
+          "speakerZh": "客人",
+          "korean": "크라이베이비 있어요?",
+          "chinese": "有哭娃嗎？",
+          "romanization": "keuraibeibi isseoyo"
+        },
+        {
+          "speaker": "점원",
+          "speakerZh": "店員",
+          "korean": "네, SNS에서 인기예요.",
+          "chinese": "有，在社群上很熱門。",
+          "romanization": "ne, SNSeseo ingiyeyo"
+        },
+        {
+          "speaker": "손님",
+          "speakerZh": "客人",
+          "korean": "에어조던 한정판도 주세요.",
+          "chinese": "也請給我 Air Jordan 限量版。",
+          "romanization": "eoeojodeon hanjeongpando juseyo"
+        },
+        {
+          "speaker": "점원",
+          "speakerZh": "店員",
+          "korean": "네, 여기 있어요.",
+          "chinese": "好的，在這裡。",
+          "romanization": "ne, yeogi isseoyo"
+        }
+      ],
+      "note": "인기예요 = 很熱門；한정판 = 限量版。"
+    }
+  ],
+  "grammar": [
+    {
+      "product_id": "cheongdam-dandokjutaek",
+      "sentence_korean": "청담동 단독주택은 얼마예요?",
+      "grammar": "얼마예요? = 多少錢？；은 是主題助詞。",
+      "scenario": "看豪宅話題、問價格時就這樣說。"
+    },
+    {
+      "product_id": "eoeojodeon-hanjeongpan",
+      "sentence_korean": "에어조던 1 한정판 있어요?",
+      "grammar": "있어요? = 有嗎？；한정판 = 限量版。",
+      "scenario": "在球鞋店問限量款時就這樣說。"
+    },
+    {
+      "product_id": "keuraibeibi",
+      "sentence_korean": "크라이베이비 키링 주세요.",
+      "grammar": "키링 = 鑰匙圈吊飾；주세요 = 請給我。",
+      "scenario": "在潮玩店買吊飾時就這樣說。"
+    },
+    {
+      "product_id": "teseulla-modeul-wai",
+      "sentence_korean": "모델 Y를 충전해야 해요.",
+      "grammar": "충전하다（充電）+ -아/어야 해요 = 必須、得做。",
+      "scenario": "開電動車、找充電站時就這樣說。"
+    },
+    {
+      "product_id": "biseupokeu-naengjanggo",
+      "sentence_korean": "비스포크 냉장고 색깔이 예뻐요.",
+      "grammar": "색깔 = 顏色；예쁘다（漂亮）→ 예뻐요。",
+      "scenario": "在家電區挑冰箱顏色時就這樣說。"
+    },
+    {
+      "product_id": "beuromteun-jajeongeo",
+      "sentence_korean": "브롬톤을 접어서 지하철을 타요.",
+      "grammar": "접다（折疊）→ 접어서；타다 = 搭、騎。",
+      "scenario": "折疊車通勤、搭大眾運輸時就這樣說。"
+    }
+  ],
+  "pronunciation": [
+    {
+      "text": "청담동 단독주택",
+      "audio": null,
+      "note": "단독주택 [단독쭈택]，주 緊音化唸 [쭈]；청담동 唸 cheongdamdong"
+    },
+    {
+      "text": "청담동 단독주택은 얼마예요?",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "에어조던 1 한정판",
+      "audio": null,
+      "note": "한정판 [한정판]，판 收音 ㄴ 輕收；에어조던 唸 eoeojodeon"
+    },
+    {
+      "text": "에어조던 1 한정판 있어요?",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "크라이베이비",
+      "audio": null,
+      "note": "크라이베이비 [크라이베이비]，크 的 ㅡ 短促，唸 keuraibeibi"
+    },
+    {
+      "text": "크라이베이비 키링 주세요.",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "모델 Y",
+      "audio": null,
+      "note": "모델 [모델]，Y 在韓文常唸 와이，連起來 modeul wai"
+    },
+    {
+      "text": "모델 Y를 충전해야 해요.",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "비스포크 냉장고",
+      "audio": null,
+      "note": "냉장고 [냉장고]，장 收音 ㅇ；비스포크 唸 biseupokeu"
+    },
+    {
+      "text": "비스포크 냉장고 색깔이 예뻐요.",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "브롬톤 C라인",
+      "audio": null,
+      "note": "브롬톤 [브롬톤]，롬 收音 ㅁ；자전거 唸 jajeongeo"
+    },
+    {
+      "text": "브롬톤을 접어서 지하철을 타요.",
+      "audio": null,
+      "note": null
+    }
+  ],
+  "quiz": [],
+  "source_metadata": {
+    "origin": "Actual social-popular products regenerated 2026-12-18 at user correction, replacing generic house/car/fridge/sofa/sneakers/bicycle in the active catalog. Earlier generic lesson snapshot remains archived untouched but withdrawn from active index.",
+    "price_policy": "Teaching demo prices; magnitudes referenced from public reports where noted. No promotion claimed.",
+    "social_verification": "Each product carries social.sources and checked_at 2026-12-18 via social.search/browser.search.",
+    "image_sources": [
+      {
+        "product_id": "cheongdam-dandokjutaek",
+        "source": "AI generated unbranded illustration, not actual product photo (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "eoeojodeon-hanjeongpan",
+        "source": "AI generated unbranded illustration, not actual product photo (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "keuraibeibi",
+        "source": "AI generated unbranded illustration, not actual product photo (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "teseulla-modeul-wai",
+        "source": "AI generated unbranded illustration, not actual product photo (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "biseupokeu-naengjanggo",
+        "source": "AI generated unbranded illustration, not actual product photo (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "beuromteun-jajeongeo",
+        "source": "AI generated unbranded illustration, not actual product photo (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      }
+    ]
+  },
+  "created_at": "2026-12-18T07:35:00.000Z",
+  "content_hash": "5038c76361b52ddf2e15a85625e053c459dcc615ccf5a9615ef6e6a3c0620269"
+}

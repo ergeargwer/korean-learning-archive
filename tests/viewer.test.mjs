@@ -45,14 +45,16 @@ test("cards are generated from lesson JSON for every product", () => {
   }
 });
 
-test("dense DM card: reference price, existing sticker, no labels or CTA", () => {
+test("dense DM card: reference price, sticker, hook + tap pill, no price label", () => {
   for (const p of lesson.products) {
     const card = api.renderCard(p, manifest, BASE, NOW);
     assert.ok(card.includes(Number(p.teachingPrice).toLocaleString("en-US")), p.id);
     assert.ok(card.includes('class="price"'), "prominent price: " + p.id);
     assert.ok(card.includes(p.sticker), "existing sticker shown: " + p.id);
     assert.ok(!card.includes("教學示範價"), p.id);
-    assert.ok(!card.includes("點開學韓文"), p.id);
+    // curiosity hook + explicit tap pill on every card (2026-12-18 spec)
+    assert.ok(card.includes('class="hook"'), "hook: " + p.id);
+    assert.ok(card.includes('class="tap-pill"'), "tap pill: " + p.id);
     assert.ok(!card.includes(Number(p.originalPrice).toLocaleString("en-US")), "originalPrice leaked: " + p.id);
     assert.ok(!/特價|SALE|限時優惠|折扣|%/.test(card), "promo claim leaked: " + p.id);
     // visible text only: ids and image paths legitimately contain the slug
@@ -60,10 +62,10 @@ test("dense DM card: reference price, existing sticker, no labels or CTA", () =>
     assert.ok(!visible.includes(p.romanization), "romanization on card: " + p.id);
     assert.ok(!card.includes(p.description), "description on card: " + p.id);
   }
-  // DM cards carry no teaching-price label/disclaimer; the phrase only
-  // exists in edition data validation (price_notice), never rendered.
-  assert.ok(!html.includes("價格為教學示範價"));
-  assert.ok(!html.includes("點開學韓文"));
+  // DM cards carry no teaching-price label; the disclaimer lives only
+  // in the detail-page social-proof box, never on a card.
+  assert.ok(html.includes("왜 인기예요?"), "social tap pill shipped");
+  assert.ok(html.includes("눌러서 알아보기"), "generic tap pill shipped");
   assert.ok(!html.includes("price-strip"));
 });
 

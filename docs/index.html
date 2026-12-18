@@ -59,8 +59,9 @@ input,select{padding:6px 8px;border:2px solid var(--red);border-radius:4px;font-
 }
 .cat-bar{display:block;color:#fff;font-size:12px;font-weight:900;padding:2px 8px;letter-spacing:.02em}
 
-.pcard{appearance:none;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--yellow-deep);border-radius:6px;padding:0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;min-width:0}
-.pcard:hover{border-color:var(--red)}
+.pcard{appearance:none;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--yellow-deep);border-radius:6px;padding:0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;min-width:0;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.pcard:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 6px 14px rgba(168,18,18,.18)}
+.pcard:active{transform:scale(.985);box-shadow:0 2px 6px rgba(168,18,18,.16)}
 .pcard .media{position:relative;aspect-ratio:16/10;background:linear-gradient(150deg,#fff3cf,#ffe9a8 55%,#ffd968);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pcard .media img{width:100%;height:100%;object-fit:cover;display:block}
 .placeholder{text-align:center;padding:6px}
@@ -76,6 +77,15 @@ input,select{padding:6px 8px;border:2px solid var(--red);border-radius:4px;font-
 .pcard .price{color:var(--red);font-size:clamp(23px,5.4vw,31px);font-weight:900;letter-spacing:-.5px;line-height:1}
 .pcard .price .won{font-size:.52em;font-weight:900}
 .pcard .was{color:var(--muted);text-decoration:line-through;font-weight:700;font-size:13px;margin-right:5px}
+.pcard .brand{font-size:11px;font-weight:900;color:var(--red-dark);letter-spacing:.02em;line-height:1.25}
+.pcard .hook{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35;margin-top:2px}
+.social-badge{position:absolute;top:5px;left:5px;z-index:1;background:var(--red);color:#fff;border:2px solid #fff;font-weight:900;font-size:11.5px;border-radius:999px;padding:3px 8px;transform:rotate(-5deg);box-shadow:0 2px 5px rgba(0,0,0,.28);max-width:72%}
+.pcard .tap-pill{align-self:flex-start;margin-top:5px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px;line-height:1.3}
+.hook-line{font-size:16px;font-weight:900;color:var(--red-dark);margin:6px 0 2px}
+.social-reason{background:#fff3cf;border:2px solid var(--yellow-deep);border-radius:8px;padding:9px 11px;margin:8px 0}
+.social-reason h3{margin:0 0 4px;font-size:16px;font-weight:900;color:var(--red-dark)}
+.social-reason p{margin:4px 0}
+.social-reason .src{font-size:12px;color:var(--muted);font-weight:700}
 
 .badge{display:inline-block;background:var(--yellow);border-radius:999px;padding:1px 8px;font-weight:800;font-size:12px;margin-right:4px}
 .badge.red{background:var(--red);color:#fff}
@@ -327,6 +337,28 @@ function stickerText(product, promo) {
   return s;
 }
 
+/* Curiosity hooks (2026-12-18 user spec: 增加點擊了解的慾望). Every
+   card carries one product-specific teaser question whose answer is on
+   the detail page. New lessons carry `hook` in the archived product;
+   legacy products (archived before hooks existed) use this display-
+   layer map so their snapshots stay untouched. */
+const PRODUCT_HOOKS = {
+  gamgyul: "冬天橘子為什麼一箱一箱買？甜不甜，先問這句…",
+  samgyeopsal: "一個人吃烤肉，幾人份怎麼說才不尷尬？",
+  hoppang: "熱櫃裡冒著煙的包子，裡面到底包什麼？"
+};
+function productHook(product) {
+  if (product && typeof product.hook === "string" && product.hook.trim())
+    return product.hook.trim();
+  const id = product && (product.product_id || product.id);
+  return PRODUCT_HOOKS[id] || "";
+}
+function socialBadgeText(product) {
+  const b = product && (product.socialBadge ||
+    (product.social && product.social.badge));
+  return typeof b === "string" && b.trim() ? b.trim() : "";
+}
+
 /* Card model: price is the archived teachingPrice shown as a rough
    reference price with no label; the recorded originalPrice is never
    exposed. A verified promotion, if one ever exists, replaces the price. */
@@ -342,6 +374,10 @@ function cardModel(product, manifest, base, now = new Date()) {
     imageAlt: product.imageAlt || product.korean || "",
     imageSrcs: imageSources(product, base),
     sticker: stickerText(product, promo),
+    brandKo: product.brandKo || (product.brand && product.brand.ko) || "",
+    brandZh: product.brandZh || (product.brand && (product.brand.zh || product.brand.en)) || "",
+    hook: productHook(product),
+    socialBadge: socialBadgeText(product),
     promo,
     price: promo ? promo.salePrice : Number(product.price ?? product.teachingPrice)
   };
@@ -378,6 +414,14 @@ function categoryColorIndex(categoryKo, categoryZh) {
 function renderCard(product, manifest, base, now = new Date(), catIndex = -1) {
   const m = cardModel(product, manifest, base, now);
   const promoBadge = m.promo ? `<span class="promo-badge">驗證促銷</span>` : "";
+  const socialBadge = m.socialBadge
+    ? `<span class="social-badge" lang="ko">${esc(m.socialBadge)}</span>` : "";
+  const brand = (m.brandKo || m.brandZh)
+    ? `<span class="brand"><span lang="ko">${esc(m.brandKo)}</span>${m.brandZh ? " · " + esc(m.brandZh) : ""}</span>` : "";
+  const hook = m.hook ? `<span class="hook">${esc(m.hook)}</span>` : "";
+  const tapPill = m.socialBadge
+    ? `<span class="tap-pill"><span lang="ko">왜 인기예요?</span> 點開看為什麼紅 →</span>`
+    : `<span class="tap-pill"><span lang="ko">눌러서 알아보기</span> 點開看答案 →</span>`;
   const sticker = m.sticker ? `<span class="sticker" lang="ko">${esc(m.sticker)}</span>` : "";
   const was = m.promo ? `<span class="was">${esc(fmtNum(m.promo.originalPrice))}</span>` : "";
   const price = Number.isFinite(m.price) ? fmtNum(m.price) : "—";
@@ -389,12 +433,14 @@ function renderCard(product, manifest, base, now = new Date(), catIndex = -1) {
     (product.learning_content_version ? ` data-learning-content-version="${esc(product.learning_content_version)}"` : "");
   return `<button type="button" class="pcard" data-product-id="${esc(m.id)}"${canonicalAttrs}
       aria-label="${esc(m.korean)} ${esc(m.chinese)} ${esc(price)}원">
-    ${catBar}<span class="media">${imgTag(m)}${promoBadge}${sticker}</span>
+    ${catBar}<span class="media">${imgTag(m)}${socialBadge}${promoBadge}${sticker}</span>
     <span class="body">
-      <span class="ko" lang="ko">${esc(m.korean)}</span>
+      ${brand}<span class="ko" lang="ko">${esc(m.korean)}</span>
       <span class="zh">${esc(m.chinese)}</span>
+      ${hook}
       <span class="meta">${esc(meta)}</span>
       <span class="price-row">${was}<span class="price">${esc(price)}<span class="won">원</span></span></span>
+      ${tapPill}
     </span>
   </button>`;
 }
@@ -561,6 +607,9 @@ function extractLearningContent(lesson, product) {
     grammar: (lesson.grammar || []).filter(g => slugifyId(g.product_id) === productId),
     audio_references: audioRefs,
     level: lesson.level || null,
+    ...(product.brand ? { brand: product.brand } : {}),
+    ...(product.hook ? { hook: product.hook } : {}),
+    ...(product.social ? { social_proof: product.social } : {}),
     publication_status: "published",
     source_lesson_id: lesson.lesson_id || null,
     source_lesson_date: lesson.lesson_date || null
@@ -625,6 +674,10 @@ function displayEntry(product, lesson, registry, entryPoint, order) {
     categoryKo: product.categoryKo || "",
     categoryZh: product.categoryZh || "",
     sticker: product.sticker || "",
+    brandKo: product.brandKo || (product.brand && product.brand.ko) || "",
+    brandZh: product.brandZh || (product.brand && (product.brand.zh || product.brand.en)) || "",
+    hook: productHook(product),
+    socialBadge: socialBadgeText(product),
     display_order: order,
     selection_date: lesson.lesson_date || null,
     source_lesson_id: lesson.lesson_id || null
@@ -1008,186 +1061,187 @@ const PRODUCT_LESSON_LINES = {
     ],
     dialogueNote: "겨울（冬天）便利商店熱櫃的常客；데워 드릴까요? 是店員問「要加熱嗎？」的固定句，買便當也聽得到。"
   },
-  jip: {
+  "cheongdam-dandokjutaek": {
     examples: [
-      { korean: "이 집은 방이 세 개예요.", chinese: "這棟房子有三個房間。", romanization: "i jibeun bangi se gaeyeyo", note: "집 + 은（主題助詞）；방이 세 개예요 = 有三個房間。집은 連音唸 [지븐]。" },
-      { korean: "거실이 넓어요.", chinese: "客廳很寬敞。", romanization: "geosiri neolbeoyo", note: "거실 = 客廳；넓다（寬敞）→ 넓어요。거실이 連音唸 [거시리]。" },
-      { korean: "집을 사고 싶어요.", chinese: "想買房子。", romanization: "jibeul sago sipeoyo", note: "사다（買）+ -고 싶어요 = 想做某事；집을 連音唸 [지블]。" }
+      { korean: "청담동 단독주택은 얼마예요?", chinese: "清潭洞獨棟宅多少錢？", romanization: "cheongdamdong dandokjutaegeun eolmayeyo", note: "얼마예요? = 多少錢？問價萬用句。" },
+      { korean: "이 집은 거실이 넓어요.", chinese: "這棟房子客廳很寬敞。", romanization: "i jibeun geosiri neolbeoyo", note: "집 = 房子；거실 = 客廳；넓어요 = 寬敞。" },
+      { korean: "방이 몇 개예요?", chinese: "房間有幾間？", romanization: "bangi myeot gaeyeyo", note: "방 = 房間；몇 개 = 幾個。" }
     ],
-    dialogueTitle: "買房子：連房子也賣",
+    dialogueTitle: "看江南獨棟宅：多少錢",
     dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "집도 팔아요?", chinese: "連房子也賣嗎？", romanization: "jipdo parayo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 이 집은 거실이 넓어요.", chinese: "是的，這棟房子客廳很寬敞。", romanization: "ne, i jibeun geosiri neolbeoyo" },
-      { speaker: "손님", speakerZh: "客人", korean: "방은 몇 개예요?", chinese: "房間有幾間？", romanization: "bangeun myeot gaeyeyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "세 개예요.", chinese: "三間。", romanization: "se gaeyeyo" }
+      { speaker: "손님", speakerZh: "客人", korean: "청담동 단독주택도 팔아요?", chinese: "連清潭洞獨棟宅也賣嗎？", romanization: "cheongdamdong dandokjutaekdo parayo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 강남 한 채예요.", chinese: "是的，是江南的一棟。", romanization: "ne, gangnam han chaeyeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "얼마예요?", chinese: "多少錢？", romanization: "eolmayeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "아주 비싸요.", chinese: "非常貴。", romanization: "aju bissayo" }
     ],
-    dialogueNote: "數房子用量詞 채（집 한 채 = 一棟房子）；이사 是搬家，搬家公司叫 이삿짐센터。"
+    dialogueNote: "數房子用量詞 채；단독주택 = 獨棟住宅，집 是房子總稱。"
   },
-  jadongcha: {
+  "eoeojodeon-hanjeongpan": {
     examples: [
-      { korean: "자동차를 운전할 수 있어요.", chinese: "我會開車。", romanization: "jadongchareul unjeonhal su isseoyo", note: "운전하다（駕駛）+ -ㄹ 수 있어요 = 能夠、會做某事。" },
-      { korean: "주차장이 어디예요?", chinese: "停車場在哪裡？", romanization: "juchajangi eodiyeyo", note: "주차장 = 停車場；어디예요? = 在哪裡？問路萬用句。" },
-      { korean: "기름을 넣어야 해요.", chinese: "要加油了。", romanization: "gireumeul neoeoya haeyo", note: "기름 = 油；넣다（放入）+ -아/어야 해요 = 必須、得做。" }
+      { korean: "에어조던 1 한정판 있어요?", chinese: "有 Air Jordan 1 限量版嗎？", romanization: "eoeojodeon il hanjeongpan isseoyo", note: "한정판 = 限量版；있어요? = 有嗎？" },
+      { korean: "운동화 크기가 맞아요?", chinese: "運動鞋尺寸合嗎？", romanization: "undonghwa keugiga majayo", note: "운동화 = 運動鞋；크기 = 尺寸。" },
+      { korean: "리셀 가격이 비싸요.", chinese: "轉售價格很貴。", romanization: "risel gagyeogi bissayo", note: "리셀 = 轉售；가격 = 價格。" }
     ],
-    dialogueTitle: "買汽車：可以試乘嗎",
+    dialogueTitle: "買限量球鞋：還有嗎",
     dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "자동차도 팔아요?", chinese: "連汽車也賣嗎？", romanization: "jadongchado parayo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 시승도 할 수 있어요.", chinese: "是的，也可以試乘。", romanization: "ne, siseungdo hal su isseoyo" },
-      { speaker: "손님", speakerZh: "客人", korean: "주차장은 어디예요?", chinese: "停車場在哪裡？", romanization: "juchajangeun eodiyeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "에어조던 한정판 있어요?", chinese: "有 Air Jordan 限量版嗎？", romanization: "eoeojodeon hanjeongpan isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 한 켤레 있어요.", chinese: "有，還有一雙。", romanization: "ne, han kyeolle isseoyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "크기가 어떻게 돼요?", chinese: "尺寸是幾號？", romanization: "keugiga eotteoke dwaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "이백육십이에요.", chinese: "260（mm）。", romanization: "ibaengnyuksibieyo" }
+    ],
+    dialogueNote: "數鞋子用量詞 켤레；한정판 = 限量版，리셀 = 轉售。"
+  },
+  keuraibeibi: {
+    examples: [
+      { korean: "크라이베이비 키링 주세요.", chinese: "請給我哭娃鑰匙圈吊飾。", romanization: "keuraibeibi kiring juseyo", note: "키링 = 鑰匙圈吊飾；주세요 = 請給我。" },
+      { korean: "인형이 귀여워요.", chinese: "玩偶很可愛。", romanization: "inhyeongi gwiyeowoyo", note: "인형 = 玩偶；귀엽다（可愛）→ 귀여워요。" },
+      { korean: "수집하고 싶어요.", chinese: "想收藏。", romanization: "sujiphago sipeoyo", note: "수집하다（收藏）+ -고 싶어요 = 想做…" }
+    ],
+    dialogueTitle: "買哭娃：掛包包",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "크라이베이비 있어요?", chinese: "有哭娃嗎？", romanization: "keuraibeibi isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 키링도 있어요.", chinese: "有，也有鑰匙圈吊飾。", romanization: "ne, kiringdo isseoyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "하나 주세요.", chinese: "請給我一個。", romanization: "hana juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "인형 = 玩偶；수집 = 收藏，潮玩圈常用詞。"
+  },
+  "teseulla-modeul-wai": {
+    examples: [
+      { korean: "모델 Y를 충전해야 해요.", chinese: "要幫 Model Y 充電。", romanization: "modeul waireul chungjeonhaeya haeyo", note: "충전하다（充電）+ -아/어야 해요 = 必須。" },
+      { korean: "전기차가 조용해요.", chinese: "電動車很安靜。", romanization: "jeongichaga joyonghaeyo", note: "전기차 = 電動車；조용하다 = 安靜。" },
+      { korean: "자동차를 운전해요.", chinese: "開車。", romanization: "jadongchareul unjeonhaeyo", note: "자동차 = 汽車；운전하다 = 駕駛。" }
+    ],
+    dialogueTitle: "看 Model Y：要充電",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "모델 Y도 팔아요?", chinese: "連 Model Y 也賣嗎？", romanization: "modeul waido parayo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 전기차예요.", chinese: "是的，是電動車。", romanization: "ne, jeongichayeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "충전은 어디서 해요?", chinese: "在哪裡充電？", romanization: "chungjeoneun eodiseo haeyo" },
       { speaker: "점원", speakerZh: "店員", korean: "뒤에 있어요.", chinese: "在後面。", romanization: "dwie isseoyo" }
     ],
-    dialogueNote: "數車輛、機器用量詞 대（자동차 한 대 = 一輛車）；口語常把 자동차 簡稱 차。"
+    dialogueNote: "자동차 = 汽車總稱；전기차 = 電動車，충전 = 充電。"
   },
-  naengjanggo: {
+  "biseupokeu-naengjanggo": {
     examples: [
-      { korean: "냉장고에 우유가 있어요.", chinese: "冰箱裡有牛奶。", romanization: "naengjanggoe uyuga isseoyo", note: "냉장고 + 에（場所助詞）+ 우유가 있어요（有牛奶）；있어요 表存在。" },
-      { korean: "얼음이 필요해요.", chinese: "需要冰塊。", romanization: "eoreumi piryohaeyo", note: "얼음 = 冰塊；필요하다（需要）→ 필요해요。얼음이 連音唸 [어르미]。" },
-      { korean: "채소를 냉장고에 보관해요.", chinese: "把蔬菜保存在冰箱裡。", romanization: "chaesoreul naengjanggoe bogwanhaeyo", note: "채소 = 蔬菜；보관하다 = 保存、保管。" }
+      { korean: "비스포크 냉장고 색깔이 예뻐요.", chinese: "Bespoke 冰箱的顏色很漂亮。", romanization: "biseupokeu naengjanggo saekkkari yeppeoyo", note: "색깔 = 顏色；예뻐요 = 漂亮。" },
+      { korean: "냉장고에 채소가 많아요.", chinese: "冰箱裡有很多蔬菜。", romanization: "naengjanggoe chaesoga manayo", note: "채소 = 蔬菜；많아요 = 很多。" },
+      { korean: "가전 코너가 어디예요?", chinese: "家電區在哪裡？", romanization: "gajeon koneoga eodiyeyo", note: "가전 = 家電；어디예요? = 在哪裡？" }
     ],
-    dialogueTitle: "買冰箱：放得下蔬菜嗎",
+    dialogueTitle: "買 Bespoke 冰箱：挑顏色",
     dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "냉장고가 커요?", chinese: "冰箱大嗎？", romanization: "naengjanggoga keoyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 채소도 많이 들어가요.", chinese: "是的，蔬菜也放得下很多。", romanization: "ne, chaesodo mani deureogayo" },
-      { speaker: "손님", speakerZh: "客人", korean: "얼음도 만들 수 있어요?", chinese: "也能製冰嗎？", romanization: "eoreumdo mandeul su isseoyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 만들 수 있어요.", chinese: "是的，可以製冰。", romanization: "ne, mandeul su isseoyo" }
+      { speaker: "손님", speakerZh: "客人", korean: "비스포크 냉장고 있어요?", chinese: "有 Bespoke 冰箱嗎？", romanization: "biseupokeu naengjanggo isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 색깔을 고를 수 있어요.", chinese: "有，可以挑顏色。", romanization: "ne, saekkkareul goreul su isseoyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "채소도 많이 들어가요?", chinese: "蔬菜也放得下很多嗎？", romanization: "chaesodo mani deureogayo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 커요.", chinese: "是的，很大。", romanization: "ne, keoyo" }
     ],
-    dialogueNote: "가전 是 가전제품（家電產品）的簡稱；크다（大）↔ 작다（小）是一組。"
+    dialogueNote: "냉장고 = 冰箱；가전 = 家電（가전제품 簡稱）。"
   },
-  sopa: {
+  "beuromteun-jajeongeo": {
     examples: [
-      { korean: "소파에 앉으세요.", chinese: "請坐在沙發上。", romanization: "sopae anjeuseyo", note: "앉다（坐）+ -(으)세요 = 禮貌的請託；앉다 唸 [안따]。" },
-      { korean: "소파가 편해요.", chinese: "沙發很舒服。", romanization: "sopaga pyeonhaeyo", note: "편하다（舒服）→ 편해요；形容家具、椅子都好用。" },
-      { korean: "쿠션이 부드러워요.", chinese: "靠墊很柔軟。", romanization: "kusyeoni budeureowoyo", note: "쿠션 = 靠墊；부드럽다（柔軟）→ 부드러워요（ㅂ 不規則變化）。" }
+      { korean: "브롬톤을 접어서 지하철을 타요.", chinese: "把 Brompton 折起來搭地鐵。", romanization: "beuromteuneul jeobeoseo jihacheoreul tayo", note: "접다（折疊）→ 접어서；타다 = 搭。" },
+      { korean: "자전거를 타고 공원에 가요.", chinese: "騎自行車去公園。", romanization: "jajeongeoreul tago gongwone gayo", note: "자전거 = 自行車；타고 = 騎著。" },
+      { korean: "헬멧을 꼭 쓰세요.", chinese: "一定要戴安全帽。", romanization: "helmeteul kkok sseuseyo", note: "헬멧 = 安全帽；꼭 = 一定。" }
     ],
-    dialogueTitle: "買沙發：坐坐看",
+    dialogueTitle: "買 Brompton：折起來帶走",
     dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "소파에 앉아 봐도 돼요?", chinese: "可以坐在沙發上試試看嗎？", romanization: "sopae anja bwado dwaeyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 편하게 앉으세요.", chinese: "可以，請舒服地坐。", romanization: "ne, pyeonhage anjeuseyo" },
-      { speaker: "손님", speakerZh: "客人", korean: "정말 편해요!", chinese: "真的很舒服！", romanization: "jeongmal pyeonhaeyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "쿠션도 같이 드릴게요.", chinese: "靠墊也一起給您。", romanization: "kusyeondo gachi deurilgeyo" }
-    ],
-    dialogueNote: "-아/어 봐도 돼요? = 可以試試看嗎？試穿、試吃、試坐都用這一句。"
-  },
-  undonghwa: {
-    examples: [
-      { korean: "운동화를 신고 달려요.", chinese: "穿著運動鞋跑步。", romanization: "undonghwareul singo dallyeoyo", note: "신다（穿鞋）+ -고 表先後順序；달리다（跑步）→ 달려요。" },
-      { korean: "크기가 맞아요?", chinese: "尺寸合嗎？", romanization: "keugiga majayo", note: "크기 = 尺寸、大小；맞다 = 合適、合身。" },
-      { korean: "가벼워서 편해요.", chinese: "輕便又舒服。", romanization: "gabyeowoseo pyeonhaeyo", note: "가볍다（輕）+ -아서（因為）→ 가벼워서；편해요 = 舒服。" }
-    ],
-    dialogueTitle: "買運動鞋：穿幾號",
-    dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "운동화 있어요?", chinese: "有運動鞋嗎？", romanization: "undonghwa isseoyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 크기가 어떻게 되세요?", chinese: "有，您穿幾號？", romanization: "ne, keugiga eotteoke doeseyo" },
-      { speaker: "손님", speakerZh: "客人", korean: "이백육십이에요.", chinese: "260（mm）。", romanization: "ibaengnyuksibieyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "신어 보세요.", chinese: "請試穿。", romanization: "sineo boseyo" }
-    ],
-    dialogueNote: "數鞋子用量詞 켤레（一雙）；韓國鞋號用 mm，260 就是 이백육십。"
-  },
-  jajeongeo: {
-    examples: [
-      { korean: "자전거를 타고 공원에 가요.", chinese: "騎自行車去公園。", romanization: "jajeongeoreul tago gongwone gayo", note: "타다（騎、搭）+ -고 表交通方式；공원 + 에 = 到公園。" },
-      { korean: "헬멧을 꼭 쓰세요.", chinese: "一定要戴安全帽。", romanization: "helmeteul kkok sseuseyo", note: "헬멧 = 安全帽；꼭 = 一定、務必；쓰다 = 戴（帽子）。" },
-      { korean: "바퀴가 커요.", chinese: "輪子很大。", romanization: "bakwiga keoyo", note: "바퀴 = 輪子；크다（大）→ 커요。" }
-    ],
-    dialogueTitle: "買自行車：可以騎騎看",
-    dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "자전거도 팔아요?", chinese: "連自行車也賣嗎？", romanization: "jajeongeodo parayo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 타 봐도 돼요.", chinese: "是的，可以騎騎看。", romanization: "ne, ta bwado dwaeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "브롬톤 C라인 있어요?", chinese: "有 Brompton C Line 嗎？", romanization: "beuromteun ssilain isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 접어서 가져갈 수 있어요.", chinese: "有，可以折起來帶走。", romanization: "ne, jeobeoseo gajyeogal su isseoyo" },
       { speaker: "손님", speakerZh: "客人", korean: "헬멧도 있어요?", chinese: "也有安全帽嗎？", romanization: "helmetdo isseoyo" },
       { speaker: "점원", speakerZh: "店員", korean: "네, 같이 드릴게요.", chinese: "有，一起給您。", romanization: "ne, gachi deurilgeyo" }
     ],
-    dialogueNote: "타다 騎自行車、搭公車都用；數自行車和汽車一樣用量詞 대。"
+    dialogueNote: "자전거 = 自行車；접다 = 折疊，折疊車叫 접이식 자전거。"
   },
-  gwaja: {
+  heonibeoteochip: {
     examples: [
-      { korean: "과자 한 봉지 주세요.", chinese: "請給我一包餅乾。", romanization: "gwaja han bongji juseyo", note: "한 봉지 = 一包（봉지 數袋裝的量詞）；주세요 = 請給我。" },
-      { korean: "과자가 바삭해요.", chinese: "餅乾很酥脆。", romanization: "gwajaga basakhaeyo", note: "바삭하다（酥脆）→ 바삭해요；形容餅乾、炸雞都好用。" },
-      { korean: "간식으로 과자를 먹어요.", chinese: "把餅乾當零食吃。", romanization: "gansigeuro gwajareul meogeoyo", note: "간식 = 零食、點心；-으로 = 當作、以…身分。" }
+      { korean: "허니버터칩 한 봉지 주세요.", chinese: "請給我一包蜂蜜奶油洋芋片。", romanization: "heonibeoteochip han bongji juseyo", note: "한 봉지 = 一包；주세요 = 請給我。" },
+      { korean: "꿀 맛이 나요.", chinese: "有蜂蜜的味道。", romanization: "kkul masi nayo", note: "꿀 = 蜂蜜；맛이 나요 = 有…的味道。" },
+      { korean: "이 과자 인기예요.", chinese: "這款餅乾很熱門。", romanization: "i gwaja ingiyeyo", note: "과자 = 餅乾零食；인기예요 = 很熱門。" }
     ],
-    dialogueTitle: "買餅乾：要酥脆的",
+    dialogueTitle: "買蜂蜜奶油洋芋片：為什麼紅",
     dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "과자 있어요?", chinese: "有餅乾嗎？", romanization: "gwaja isseoyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 바삭한 과자예요.", chinese: "有，是酥脆的餅乾。", romanization: "ne, basakhan gwajayeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "허니버터칩 있어요?", chinese: "有蜂蜜奶油洋芋片嗎？", romanization: "heonibeoteochip isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 꿀과 버터 맛이에요.", chinese: "有，是蜂蜜和奶油口味。", romanization: "ne, kkulgwa beoteo masieyo" },
       { speaker: "손님", speakerZh: "客人", korean: "한 봉지 주세요.", chinese: "請給我一包。", romanization: "han bongji juseyo" },
       { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
     ],
-    dialogueNote: "과자 泛指餅乾類零食；數袋裝用量詞 봉지。간식 是零食、點心的總稱。"
+    dialogueNote: "과자 是餅乾零食總稱；꿀（蜂蜜）+ 버터（奶油）就是 허니버터 的意思。"
   },
-  chokollit: {
+  "kkobukchip-choko": {
     examples: [
-      { korean: "초콜릿이 달콤해요.", chinese: "巧克力甜滋滋的。", romanization: "chokollisi dalkomhaeyo", note: "달콤하다（甜滋滋）→ 달콤해요；초콜릿이 連音唸 [초콜리시]。" },
-      { korean: "초콜릿을 선물로 줘요.", chinese: "把巧克力當禮物送人。", romanization: "chokolliseul seonmullo jwoyo", note: "선물 = 禮物；-로 = 當作；주다（給）→ 줘요。" },
-      { korean: "카카오 맛이 진해요.", chinese: "可可味很濃。", romanization: "kakao masi jinhaeyo", note: "카카오 = 可可；맛 = 味道；진하다 = 濃。" }
+      { korean: "꼬북칩이 바삭해요.", chinese: "烏龜脆片很酥脆。", romanization: "kkobukchipi basakhaeyo", note: "바삭하다（酥脆）→ 바삭해요。" },
+      { korean: "초콜릿 맛이에요.", chinese: "是巧克力口味。", romanization: "chokollit masieyo", note: "초콜릿 = 巧克力；맛 = 口味。" },
+      { korean: "네 겹이라서 재미있어요.", chinese: "因為有四層，所以很有趣。", romanization: "ne gyeobiraseo jaemiisseoyo", note: "네 겹 = 四層；-이라서 = 因為是…" }
     ],
-    dialogueTitle: "買巧克力：要送禮",
+    dialogueTitle: "買烏龜脆片：四層口感",
     dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "초콜릿 주세요.", chinese: "請給我巧克力。", romanization: "chokollit juseyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "선물용이에요?", chinese: "是要送禮的嗎？", romanization: "seonmullyongieyo" },
-      { speaker: "손님", speakerZh: "客人", korean: "네, 포장해 주세요.", chinese: "是的，請幫我包裝。", romanization: "ne, pojanghae juseyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 알겠어요.", chinese: "好的，知道了。", romanization: "ne, algesseoyo" }
-    ],
-    dialogueNote: "-용 = 用的、專用的（선물용 = 送禮用）；포장해 주세요 = 請幫我包裝，買禮物時很好用。"
-  },
-  jelli: {
-    examples: [
-      { korean: "젤리가 쫄깃해요.", chinese: "軟糖很Q彈。", romanization: "jelliga jjolgitaeyo", note: "쫄깃하다（Q彈）→ 쫄깃해요；形容年糕、軟糖的口感。" },
-      { korean: "과일 젤리 주세요.", chinese: "請給我水果軟糖。", romanization: "gwail jelli juseyo", note: "과일 = 水果；口味放商品名前就可以。" },
-      { korean: "젤리를 씹어 먹어요.", chinese: "嚼著軟糖吃。", romanization: "jellireul ssibeo meogeoyo", note: "씹다（嚼）→ 씹어；-아/어 먹어요 = 做來吃。씹다 唸 [씹따]。" }
-    ],
-    dialogueTitle: "買軟糖：什麼口味",
-    dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "젤리 있어요?", chinese: "有軟糖嗎？", romanization: "jelli isseoyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 과일 맛이에요.", chinese: "有，是水果口味的。", romanization: "ne, gwail masieyo" },
-      { speaker: "손님", speakerZh: "客人", korean: "쫄깃해요?", chinese: "Q彈嗎？", romanization: "jjolgitaeyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 아주 쫄깃해요.", chinese: "是的，非常Q彈。", romanization: "ne, aju jjolgitaeyo" }
-    ],
-    dialogueNote: "맛 = 口味、味道（과일 맛 = 水果口味）；韓國超商軟糖口味很多，포도（葡萄）最經典。"
-  },
-  ripseutik: {
-    examples: [
-      { korean: "립스틱 색깔이 예뻐요.", chinese: "口紅的顏色很漂亮。", romanization: "ripseutik saekkkari yeppeoyo", note: "색깔 = 顏色；예쁘다（漂亮）→ 예뻐요。색깔이 連音唸 [색까리]。" },
-      { korean: "거울을 봐요.", chinese: "照鏡子。", romanization: "geoureul bwayo", note: "거울 = 鏡子；보다（看）→ 봐요。거울을 連音唸 [거우를]。" },
-      { korean: "입술이 건조해요.", chinese: "嘴唇很乾。", romanization: "ipsuri geonjohayo", note: "입술 = 嘴唇；건조하다 = 乾燥。입술이 連音唸 [입수리]。" }
-    ],
-    dialogueTitle: "買口紅：試顏色",
-    dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "립스틱 있어요?", chinese: "有口紅嗎？", romanization: "ripseutik isseoyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 어떤 색깔 좋아하세요?", chinese: "有，您喜歡什麼顏色？", romanization: "ne, eotteon saekkkal joahaseyo" },
-      { speaker: "손님", speakerZh: "客人", korean: "빨간색 주세요.", chinese: "請給我紅色的。", romanization: "ppalgansaek juseyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "거울 보세요.", chinese: "請照鏡子看看。", romanization: "geoul boseyo" }
-    ],
-    dialogueNote: "어떤 = 哪種、什麼樣的；빨간색 = 紅色。화장품 是化妝品總稱，韓國美妝很出名。"
-  },
-  seonkeurim: {
-    examples: [
-      { korean: "선크림을 발라야 해요.", chinese: "要擦防曬霜。", romanization: "seonkeurimeul baraya haeyo", note: "바르다（塗抹）+ -아/어야 해요 = 必須、得做。" },
-      { korean: "햇빛이 강해요.", chinese: "陽光很強。", romanization: "haetbisi ganghaeyo", note: "햇빛 = 陽光；강하다 = 強。햇빛 唸 [햇삗]、햇빛이 連音 [햇비시]。" },
-      { korean: "피부가 하얘요.", chinese: "皮膚很白。", romanization: "pibuga hayaeyo", note: "피부 = 皮膚；하얗다（白）→ 하얘요。" }
-    ],
-    dialogueTitle: "買防曬霜：夏天必備",
-    dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "선크림 주세요.", chinese: "請給我防曬霜。", romanization: "seonkeurim juseyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "햇빛이 강해서 필요해요.", chinese: "陽光很強，所以需要喔。", romanization: "haetbisi ganghaeseo piryohaeyo" },
-      { speaker: "손님", speakerZh: "客人", korean: "피부에 좋아요?", chinese: "對皮膚好嗎？", romanization: "pibue joayo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 순해요.", chinese: "是的，很溫和。", romanization: "ne, sunhaeyo" }
-    ],
-    dialogueNote: "바르다 擦防曬、擦保養品、塗口紅都用；-아서/어서 = 因為（강해서 = 因為很強）。"
-  },
-  maseukeupaek: {
-    examples: [
-      { korean: "얼굴에 마스크팩을 붙여요.", chinese: "把面膜貼在臉上。", romanization: "eolgure maseukeupaegeul buchyeoyo", note: "얼굴 = 臉；붙이다（貼上）→ 붙여요。얼굴에 連音唸 [얼구레]。" },
-      { korean: "피부가 촉촉해요.", chinese: "皮膚很水潤。", romanization: "pibuga chokchokhaeyo", note: "촉촉하다（水潤）→ 촉촉해요；保養品廣告最常聽到的詞。" },
-      { korean: "마스크팩 한 장 주세요.", chinese: "請給我一片面膜。", romanization: "maseukeupaek han jang juseyo", note: "한 장 = 一片（장 數薄片的量詞，紙、面膜都用）。" }
-    ],
-    dialogueTitle: "買面膜：幾片",
-    dialogue: [
-      { speaker: "손님", speakerZh: "客人", korean: "마스크팩 있어요?", chinese: "有面膜嗎？", romanization: "maseukeupaek isseoyo" },
-      { speaker: "점원", speakerZh: "店員", korean: "네, 몇 장 필요하세요?", chinese: "有，需要幾片？", romanization: "ne, myeot jang piryohaseyo" },
-      { speaker: "손님", speakerZh: "客人", korean: "열 장 주세요.", chinese: "請給我十片。", romanization: "yeol jang juseyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "꼬북칩 초코츄러스맛 있어요?", chinese: "有烏龜脆片巧克力吉拿棒口味嗎？", romanization: "kkobukchip chokochyureoseumat isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 네 겹이라서 바삭해요.", chinese: "有，因為是四層，所以很酥脆。", romanization: "ne, ne gyeobiraseo basakhaeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "한 봉지 주세요.", chinese: "請給我一包。", romanization: "han bongji juseyo" },
       { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
     ],
-    dialogueNote: "數面膜、紙張用量詞 장（一片 = 한 장、十片 = 열 장）；韓國面膜常一片一片賣。"
+    dialogueNote: "겹 = 層（네 겹 = 四層）；맛 放口味後面，초코츄러스맛 就是巧克力吉拿棒口味。"
+  },
+  bananamatuyu: {
+    examples: [
+      { korean: "바나나맛우유 하나 주세요.", chinese: "請給我一瓶香蕉風味牛奶。", romanization: "bananamatuyu hana juseyo", note: "하나 = 一個；주세요 = 請給我。" },
+      { korean: "우유가 달콤해요.", chinese: "牛奶甜滋滋的。", romanization: "uyuga dalkomhaeyo", note: "우유 = 牛奶；달콤하다（甜滋滋）→ 달콤해요。" },
+      { korean: "바나나 맛을 좋아해요.", chinese: "我喜歡香蕉口味。", romanization: "banana maseul joahaeyo", note: "좋아하다（喜歡）→ 좋아해요；맛을 連音唸 [마슬]。" }
+    ],
+    dialogueTitle: "買香蕉牛奶：經典一瓶",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "바나나맛우유 있어요?", chinese: "有香蕉風味牛奶嗎？", romanization: "bananamatuyu isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 차갑게 드릴까요?", chinese: "有，要冰的嗎？", romanization: "ne, chagapge deurilkkayo" },
+      { speaker: "손님", speakerZh: "客人", korean: "네, 하나 주세요.", chinese: "好，請給我一瓶。", romanization: "ne, hana juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "바나나（香蕉）+ 맛（味道）+ 우유（牛奶）；차갑게 = 冰冰地，買飲料常聽到。"
+  },
+  "malgeunssal-seonkeurim": {
+    examples: [
+      { korean: "맑은쌀 선크림 있어요?", chinese: "有清米防曬霜嗎？", romanization: "malgeunssal seonkeurim isseoyo", note: "있어요? = 有嗎？指定產品詢問就這樣說。" },
+      { korean: "선크림을 발라요.", chinese: "擦防曬霜。", romanization: "seonkeurimeul barayo", note: "바르다（塗抹）→ 발라요；擦保養品都用這個動詞。" },
+      { korean: "피부가 촉촉해요.", chinese: "皮膚很水潤。", romanization: "pibuga chokchokhaeyo", note: "피부 = 皮膚；촉촉하다（水潤）→ 촉촉해요。" }
+    ],
+    dialogueTitle: "買防曬霜：像乳液一樣",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "맑은쌀 선크림 있어요?", chinese: "有清米防曬霜嗎？", romanization: "malgeunssal seonkeurim isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 쌀 성분이 들어 있어요.", chinese: "有，含有米的成分。", romanization: "ne, ssal seongbuni deureo isseoyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "피부에 순해요?", chinese: "對皮膚溫和嗎？", romanization: "pibue sunhaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 촉촉해요.", chinese: "是的，很水潤。", romanization: "ne, chokchokhaeyo" }
+    ],
+    dialogueNote: "쌀 = 米；선크림 是防曬霜。순하다 = 溫和，美妝櫃常聽到的形容詞。"
+  },
+  "maseukeu-pit-kusyeon": {
+    examples: [
+      { korean: "마스크 핏 레드 쿠션 색깔이 많아요.", chinese: "Mask Fit 紅氣墊的顏色很多。", romanization: "maseukeu pit redeu kusyeon saekkkari manayo", note: "색깔 = 顏色；많아요 = 很多。" },
+      { korean: "쿠션을 톡톡 발라요.", chinese: "輕拍塗抹氣墊粉餅。", romanization: "kusyeoneul toktok barayo", note: "톡톡 = 輕拍的樣子；바르다 = 塗抹。" },
+      { korean: "화장품 코너가 어디예요?", chinese: "化妝品區在哪裡？", romanization: "hwajangpum koneoga eodiyeyo", note: "화장품 = 化妝品；어디예요? = 在哪裡？" }
+    ],
+    dialogueTitle: "買氣墊粉餅：挑色號",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "마스크 핏 레드 쿠션 있어요?", chinese: "有 Mask Fit 紅氣墊嗎？", romanization: "maseukeu pit redeu kusyeon isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 어떤 색깔 찾으세요?", chinese: "有，您找什麼顏色？", romanization: "ne, eotteon saekkkal chajeuseyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "밝은 색 주세요.", chinese: "請給我亮一點的顏色。", romanization: "balgeun saek juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "쿠션 = 氣墊粉餅；어떤 색깔 = 什麼顏色，挑色號時很好用。"
+  },
+  "rip-seulliping-maseukeu": {
+    examples: [
+      { korean: "밤에 립 슬리핑 마스크를 발라요.", chinese: "晚上塗唇部晚安膜。", romanization: "bame rip seulliping maseukeureul barayo", note: "밤 + 에 = 在晚上；바르다 → 발라요。" },
+      { korean: "입술이 촉촉해요.", chinese: "嘴唇很水潤。", romanization: "ipsuri chokchokhaeyo", note: "입술 = 嘴唇；촉촉하다 → 촉촉해요。입술이 連音 [입수리]。" },
+      { korean: "자기 전에 발라요.", chinese: "睡前塗。", romanization: "jagi jeone barayo", note: "자기 전에 = 睡覺之前；전 = 之前。" }
+    ],
+    dialogueTitle: "買唇部晚安膜：睡前塗",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "립 슬리핑 마스크 있어요?", chinese: "有唇部晚安膜嗎？", romanization: "rip seulliping maseukeu isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 밤에 바르는 거예요.", chinese: "有，是晚上塗的。", romanization: "ne, bame bareuneun geoyeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "입술이 건조해요.", chinese: "我的嘴唇很乾。", romanization: "ipsuri geonjohayo" },
+      { speaker: "점원", speakerZh: "店員", korean: "자기 전에 발라 보세요.", chinese: "請睡前塗塗看。", romanization: "jagi jeone balla boseyo" }
+    ],
+    dialogueNote: "입술 = 嘴唇；자기 전에 = 睡前。건조하다 = 乾燥，和 촉촉하다 相反。"
   }
+
 };
 /* Quiz rules (2026-12-18 user spec): exactly 10 questions, 10 points
    each, stamp only at a perfect 100. Every Korean segment in a prompt
@@ -1466,12 +1520,26 @@ function renderCanonicalDetail(content, entry, manifest, base, now = new Date(),
   const pron = (content.pronunciation_notes || []).map(x =>
     `<p>${esc(x.note || "")}</p>`).join("");
   const lesson = buildProductLesson(content, entry, allContents);
+  const hook = content.hook || productHook(entry);
+  const social = content.social_proof || null;
+  const brand = content.brand || null;
+  const brandLine = brand
+    ? `<p class="brand" style="font-weight:900;color:var(--red-dark)"><span lang="ko">${esc(brand.ko || "")}</span>${brand.zh || brand.en ? " · " + esc(brand.zh || brand.en) : ""}</p>` : "";
+  const socialBox = social ? `<section class="social-reason" aria-label="網友激推原因">
+    <h3><span lang="ko">${esc(social.badge || "SNS 화제")}</span> · 網友激推原因</h3>
+    <p>${esc(social.reason || "")}</p>
+    ${(social.sources || []).length ? `<p class="src">查證來源（${esc(social.checked_at || "")}）：${social.sources.map(x =>
+      `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label || x.url)}</a>`).join(" · ")}</p>` : ""}
+    <p class="src">網友感受轉述，非功效保證；價格為教學示範價，非真實促銷。商品圖為 AI 生成示意圖，非實際包裝。</p>
+  </section>` : "";
   const audioRefs = (content.audio_references || []).length
     ? `<p class="canonical-ids">音檔參照：${content.audio_references.map(esc).join(" · ")}（播放使用瀏覽器韓文語音）</p>` : "";
   return `<article class="detail-hero">
     <span class="badge red">${esc(entry.selection_date || content.source_lesson_date || "")}</span><span class="badge">${esc(content.level || "")}</span>
-    <h2><span lang="ko">${esc(content.korean)}</span>（${esc(content.chinese_traditional)}） ${speakBtnsHTML(content.korean)}</h2>
+    ${brandLine}<h2><span lang="ko">${esc(content.korean)}</span>（${esc(content.chinese_traditional)}） ${speakBtnsHTML(content.korean)}</h2>
     <p>${esc(entry.categoryKo)} · ${esc(entry.categoryZh)}｜${esc(content.romanization)}</p>
+    ${hook ? `<p class="hook-line">${esc(hook)}</p>` : ""}
+    ${socialBox}
     ${pron}
     <p><span class="price-big">${esc(price)}원</span> <span class="note">${esc(entry.unit)}</span></p>
     <p>${esc(content.description || "")}</p>

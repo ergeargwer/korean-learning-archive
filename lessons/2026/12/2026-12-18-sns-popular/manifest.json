@@ -1,0 +1,88 @@
+{
+  "lesson_id": "love-mart-sns-popular-01",
+  "lesson_date": "2026-12-18",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "content_hash": "5de5e33071053a41e6fe06c5353133c2dc693ed1a3dd0d1de0740b014904ff47",
+  "created_at": "2026-12-18T07:30:00.000Z",
+  "files": [
+    {
+      "path": "lessons/2026/12/2026-12-18-sns-popular/lesson.json",
+      "mime_type": "application/json",
+      "size_bytes": 34292,
+      "sha256": "1884e27d10f409e18e1f0fa8d429f3de73cd4801151264f98ff3de575e7dda1a",
+      "purpose": "lesson_snapshot"
+    },
+    {
+      "path": "lessons/2026/12/2026-12-18-sns-popular/lesson.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 11243,
+      "sha256": "bbc7c4f65793953aa2749786ebd58c1f0523b3bd50591071102dac428818d0cf",
+      "purpose": "lesson_markdown"
+    }
+  ],
+  "media": [
+    {
+      "path": "assets/products/heonibeoteochip.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 209863,
+      "sha256": "6d70aa91b572cfdd37678312e29f0483515d891ad3ba713f278ab51df4f4a925",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/kkobukchip-choko.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 236820,
+      "sha256": "3706a0e36c04d6f552d5dff7e812ba3267a4993ff2d239243d7f98a89dd0cf21",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/bananamatuyu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 69671,
+      "sha256": "0a1264cfdd43ba044d9d02c2011e0384286b323d4d61e7f9b97b192471702f25",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/malgeunssal-seonkeurim.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 86176,
+      "sha256": "535638ed985ca1362c6627bf61d1b52c70f9889677223a7e14822f925cb1cc11",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/maseukeu-pit-kusyeon.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 71624,
+      "sha256": "ee5bd7c913d35bbaa6854a86739934d1fa6493bcda7254a81c50785e10da2a1f",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/rip-seulliping-maseukeu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 84534,
+      "sha256": "9d7ff0dab070dad2e6d3b20c8a1224894a757acaee683309dbd7e29cdcf1d1a2",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    }
+  ],
+  "warnings": [],
+  "media_total_bytes": 758688
+}

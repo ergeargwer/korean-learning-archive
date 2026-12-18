@@ -467,3 +467,48 @@ rejected).
 NOT VERIFIED: in-browser viewing of the 15 cards/images and
 390/768/1440px layout (no browser in this environment); images were
 visually checked as files.
+
+## Addendum 2026-12-18 — Social-popular actual products + curiosity hooks
+
+User corrections on 2026-12-18 superseded generic textbook products.
+Active Complete DM fallback remains 15: original 3
+(감귤/삼겹살/호빵) + 6 actual products + 3 snacks + 3 beauty.
+The earlier generic lessons
+(`love-mart-everything-01`, `love-mart-snacks-beauty-01`) remain archived
+untouched on disk/history but are withdrawn from `index.json`, so they no
+longer appear in Complete DM or Daily Special. New immutable lessons:
+`love-mart-sns-popular-01` and `love-mart-actual-products-01`.
+Vocabulary/canonical indexes were regenerated from active lessons only
+(61 vocabulary entries, 15 canonical products); original 3 canonical
+versions unchanged.
+
+Snacks/beauty: 해태 허니버터칩, 오리온 꼬북칩 초코츄러스맛,
+빙그레 바나나맛우유, 조선미녀 맑은쌀 선크림,
+티르티르 마스크 핏 레드 쿠션, 라네즈 립 슬리핑 마스크 EX.
+Actual products: 강남구 청담동 단독주택, 나이키 에어조던 1 한정판,
+팝마트 크라이베이비, 테슬라 모델 Y, 삼성 비스포크 냉장고,
+브롬톤 C라인. Each carries brand, hook, social badge,
+netizen-recommendation reason with at least two checked sources
+(`social.sources`, checked 2026-12-18), related category vocabulary,
+practical sentence, curated examples/dialogue and the fixed
+10-question/100-point stamp quiz. Prices are teaching demo prices;
+magnitudes for house/shoes/car reference public reports noted in lesson
+data. Images are AI-generated unbranded category illustrations, not
+actual packaging/product photos (no swoosh, no character copy, no car
+badge).
+
+Curiosity hooks: every one of the 15 cards has a product-specific hook
+and tap pill (`왜 인기예요? 點開看為什麼紅 →` for social products,
+`눌러서 알아보기 點開看答案 →` otherwise), hover/press feedback, and
+the detail page shows the recommendation-reason box in the first
+screen before examples/dialogue/quiz. Complete/Daily cards remain
+byte-identical through the single DM format path. Daily Special still
+rotates exactly 3 from the newest lesson. Biweekly edition validation
+unchanged (25-30 required; 15 rejected). Runbook now requires
+social-popular actual products, source verification, hooks, and bans
+textbook generic products.
+
+Tests: 59/59 PASS (canonical, catalog-expansion, edition,
+lesson-stamp, viewer). NOT VERIFIED: live browser click/hover feel and
+speech listening on device; 감귤 external photo rights remain
+unverified (pre-existing, not changed in this batch).

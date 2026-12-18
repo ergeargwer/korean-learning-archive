@@ -19,7 +19,7 @@ vm.createContext(ctx);
 vm.runInContext(pure + `
 ;this.__api = { buildCanonicalRegistry, buildDailySnapshot,
   buildCompleteCatalog, buildProductLesson, renderDMFormat,
-  renderEditionBanner, selectCompleteEntries, imageSources,
+  renderEditionBanner, selectCompleteEntries, imageSources, renderCanonicalDetail,
   aiImageOverride, validateEdition, sortLessonsDesc };`, ctx);
 const api = ctx.__api;
 const plain = v => JSON.parse(JSON.stringify(v));
@@ -31,9 +31,15 @@ const lessons = index.lessons.map(e =>
   JSON.parse(readFileSync(new URL(e.lesson_url, root), "utf8")));
 const registry = api.buildCanonicalRegistry(lessons);
 const catalog = api.buildCompleteCatalog(lessons, registry);
-const NEW_IDS = ["jip", "jadongcha", "naengjanggo", "sopa", "undonghwa", "jajeongeo"];
-const SNACK_IDS = ["gwaja", "chokollit", "jelli"];
-const BEAUTY_IDS = ["ripseutik", "seonkeurim", "maseukeupaek"];
+const NEW_IDS = ["cheongdam-dandokjutaek", "eoeojodeon-hanjeongpan",
+  "keuraibeibi", "teseulla-modeul-wai", "biseupokeu-naengjanggo",
+  "beuromteun-jajeongeo"];
+const SNACK_IDS = ["heonibeoteochip", "kkobukchip-choko", "bananamatuyu"];
+const BEAUTY_IDS = ["malgeunssal-seonkeurim", "maseukeu-pit-kusyeon",
+  "rip-seulliping-maseukeu"];
+const OLD_GENERIC_IDS = ["jip", "jadongcha", "naengjanggo", "sopa",
+  "undonghwa", "jajeongeo", "gwaja", "chokollit", "jelli",
+  "ripseutik", "seonkeurim", "maseukeupaek"];
 const EXPANSION_IDS = [...NEW_IDS, ...SNACK_IDS, ...BEAUTY_IDS];
 
 test("complete DM fallback shows 15 products incl. snacks + beauty", () => {
@@ -44,8 +50,10 @@ test("complete DM fallback shows 15 products incl. snacks + beauty", () => {
   const cats = NEW_IDS.map(id =>
     catalog.find(e => e.product_id === id).categoryKo);
   assert.equal(new Set(cats).size, 6, "six distinct categories: " + cats);
-  assert.ok(cats.includes("주거") && cats.includes("자동차"),
-    "house and car included");
+  assert.ok(cats.includes("주거") && cats.includes("자동차") &&
+    cats.includes("완구"), "actual house/car/toy included");
+  for (const id of OLD_GENERIC_IDS)
+    assert.ok(!ids.includes(id), "old generic withdrawn: " + id);
   for (const id of SNACK_IDS) {
     const e = catalog.find(x => x.product_id === id);
     assert.equal(e.categoryKo, "간식", id + " snack category");
@@ -64,9 +72,16 @@ test("complete DM fallback shows 15 products incl. snacks + beauty", () => {
   const dm = api.renderDMFormat(selection.entries, null, BASE, NOW);
   assert.ok(dm.includes('data-count="15"'));
   assert.equal((dm.match(/class="pcard"/g) || []).length, 15);
-  for (const ko of ["집", "자동차", "냉장고", "소파", "운동화", "자전거",
-    "과자", "초콜릿", "젤리", "립스틱", "선크림", "마스크팩"])
+  for (const ko of ["청담동 단독주택", "에어조던 1 한정판", "크라이베이비",
+    "모델 Y", "비스포크 냉장고", "브롬톤 C라인", "허니버터칩",
+    "꼬북칩 초코츄러스맛", "바나나맛우유", "맑은쌀 선크림",
+    "마스크 핏 레드 쿠션", "립 슬리핑 마스크 EX"])
     assert.ok(dm.includes(ko), ko);
+  // curiosity hooks + tap pills on all 15; social badges on the 12 actual
+  assert.equal((dm.match(/class="hook"/g) || []).length, 15, "hooks");
+  assert.equal((dm.match(/class="tap-pill"/g) || []).length, 15, "tap pills");
+  assert.equal((dm.match(/class="social-badge"/g) || []).length, 12, "badges");
+  assert.ok(dm.includes("왜 인기예요?"), "social tap pill");
 });
 
 test("backfilled + new products render repo images, never placeholders", () => {
@@ -116,16 +131,24 @@ test("each new product: full content, curated lesson, 10-question quiz", () => {
       assert.ok(!prompts.has(q.prompt), id + " duplicate prompt: " + q.prompt);
       prompts.add(q.prompt);
     }
+    assert.ok(content.brand && content.brand.ko, id + " brand");
+    assert.ok(content.hook, id + " hook");
+    assert.ok(content.social_proof && content.social_proof.reason &&
+      content.social_proof.sources.length >= 2, id + " social proof");
+    const detail = api.renderCanonicalDetail(content, entry, null, BASE, NOW, allContents);
+    assert.ok(detail.includes("網友激推原因"), id + " detail reason");
+    assert.ok(detail.indexOf("網友激推原因") < detail.indexOf("應用例句") ||
+      detail.includes("social-reason"), id + " reason first screen");
   }
   // big-ticket teaching prices format with thousands separators
   const dm = api.renderDMFormat(catalog, null, BASE, NOW);
-  assert.ok(dm.includes("350,000,000"), "house price formatted");
-  assert.ok(dm.includes("29,900,000"), "car price formatted");
+  assert.ok(dm.includes("9,500,000,000"), "house price formatted");
+  assert.ok(dm.includes("49,990,000"), "car price formatted");
 });
 
 test("daily special stays <= 3 rotating picks from the newest lesson", () => {
   const newestEntry = api.sortLessonsDesc(index.lessons)[0];
-  assert.equal(newestEntry.lesson_id, "love-mart-snacks-beauty-01",
+  assert.equal(newestEntry.lesson_id, "love-mart-actual-products-01",
     "same-date tie: later index entry is the newer lesson");
   const newest = lessons.find(l => l.lesson_id === newestEntry.lesson_id);
   const day1 = api.buildDailySnapshot(newest, registry, { date: "2026-12-18" });
@@ -155,8 +178,7 @@ test("archived snapshots untouched; edition rules unchanged", () => {
   const versions = Object.fromEntries(Object.values(registry.products)
     .map(r => [r.product_id, r.current_version]));
   assert.equal(versions.gamgyul, "1.0.0+38c9f4734039");
-  assert.equal(versions.jip, "1.0.0+880a7a7489cc");
-  assert.equal(versions.jajeongeo, "1.0.0+fdc883d76ef5");
+  assert.ok(!versions.jip && !versions.gwaja, "generic withdrawn");
   // a 15-product "edition" is still rejected (25-30 required)
   const bad = api.validateEdition({
     edition_id: "edition-2026-12-21", publish_date: "2026-12-21",

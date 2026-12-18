@@ -1,0 +1,88 @@
+{
+  "lesson_id": "love-mart-actual-products-01",
+  "lesson_date": "2026-12-18",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "content_hash": "5038c76361b52ddf2e15a85625e053c459dcc615ccf5a9615ef6e6a3c0620269",
+  "created_at": "2026-12-18T07:35:00.000Z",
+  "files": [
+    {
+      "path": "lessons/2026/12/2026-12-18-actual-products/lesson.json",
+      "mime_type": "application/json",
+      "size_bytes": 33623,
+      "sha256": "4cc2348b6b8bac5064b145016067a1e737da845aa079de27d7773123eff91e66",
+      "purpose": "lesson_snapshot"
+    },
+    {
+      "path": "lessons/2026/12/2026-12-18-actual-products/lesson.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 10255,
+      "sha256": "32d91d2c80051eb48bf22d027436282d38dd84d4a64aa49309ab5c9208cbaf63",
+      "purpose": "lesson_markdown"
+    }
+  ],
+  "media": [
+    {
+      "path": "assets/products/cheongdam-dandokjutaek.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 180252,
+      "sha256": "5495d732220e99ebcda04248f041e125540ef5f2549ecce7b5de79faf6da17ac",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/eoeojodeon-hanjeongpan.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 95042,
+      "sha256": "bbb708f7ec813bfed2d6e9102316d0308f57398a6b11eaa75a4129dd4fb656d1",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/keuraibeibi.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 66912,
+      "sha256": "7c7aee433855f0406ba03861959becdd58735194cd74fd582d3b803eabae20d1",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/teseulla-modeul-wai.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 48364,
+      "sha256": "44d77c72e0682d0f2672e35b84aea19520cdc38beef61b783e19162491b2a0aa",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/biseupokeu-naengjanggo.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 62261,
+      "sha256": "1b24496cac7d8f2797e5d51131f23984bc2be54187b51b99598f87906c2b69a8",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/beuromteun-jajeongeo.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 56507,
+      "sha256": "53993c8d7593377a5483bc80327e93319670f4c80e2455976b6b2d11e1a38e62",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    }
+  ],
+  "warnings": [],
+  "media_total_bytes": 509338
+}
