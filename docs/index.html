@@ -1661,7 +1661,7 @@ function renderCanonicalDetail(content, entry, manifest, base, now = new Date(),
     <p>${esc(social.reason || "")}</p>
     ${(social.sources || []).length ? `<p class="src">查證來源（${esc(social.checked_at || "")}）：${social.sources.map(x =>
       `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label || x.url)}</a>`).join(" · ")}</p>` : ""}
-    <p class="src">網友感受轉述，非功效保證；價格為教學示範價，非真實促銷。${realProductImage(entry)
+    <p class="src">網友感受轉述，非功效保證。${realProductImage(entry)
       ? "商品圖為來源站實際商品圖，來源標示見下方圖片說明。"
       : "商品圖為 AI 生成示意圖，非實際包裝。"}</p>
   </section>` : "";
