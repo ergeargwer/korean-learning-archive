@@ -1,0 +1,125 @@
+# Phase 3 LOVE MART — Canonical Learning Content Consistency Report
+
+> Scope of this report: **only** the mandatory Canonical Learning Content
+> Consistency requirement (AC-25 ~ AC-33), implemented in the Archive
+> Viewer (`docs/index.html`, repo `ergeargwer/korean-learning-archive`).
+> The Phase 3 main specification (AC-01 ~ AC-24) has **not** been provided
+> yet; no other Phase 3 functionality was implemented or expanded here.
+
+## Audit findings (before implementation)
+
+- One archived lesson: `sample-winter-01`, 2026-12-17, 3 products
+  (`gamgyul` 감귤, `samgyeopsal` 삼겹살, `hoppang` 호빵), content_version
+  `1.0.0`, content_hash `602e6a0a…33b5e` consistent across index / lesson /
+  manifest.
+- Products already carried a stable slug `id`; lesson `grammar[]` entries
+  already referenced `product_id`; vocabulary, conversations, pronunciation
+  and quiz live at lesson level.
+- The viewer had a single DM entry point (selected lesson) and resolved
+  detail directly from the lesson snapshot — no product → learning-content
+  identity layer, no Complete/Daily distinction, no content versioning.
+
+## Architecture
+
+Single source of truth, two entry points:
+
+- **Complete Product DM** (`전체 상품 · 完整商品 DM`): every known product
+  once, at its current published learning-content version.
+- **Daily Special DM** (`오늘의 특가 · 每日精選 DM`): the selected (default
+  latest) lesson's products as a daily selection snapshot.
+- Both render **display entries** that carry only display information
+  (product_id, name, image reference, selected price, unit, category,
+  sticker, display order, selection date) plus a
+  `learning_content_id` + `learning_content_version` reference. Daily
+  selection records contain **no** vocabulary, conversations, grammar,
+  pronunciation or audio, and never generate a separate course.
+- Card clicks from either DM go through the **one** resolution path
+  `resolveLearningContent(registry, ref)`. A mismatched
+  `learning_content_id` or unknown version is an explicit error, never a
+  silent fallback. Detail is rendered from the resolved canonical content
+  (`renderCanonicalDetail`), with product_id / learning_content_id /
+  version / publication status shown in small type for verification.
+- The registry is built at runtime from all archived lesson snapshots
+  (oldest first) and also shipped as a deterministic generated file,
+  `canonical/learning-content-index.json`
+  (regenerate: `node scripts/build-canonical-index.mjs`, which uses the
+  exact pure functions shipped in `docs/index.html`; no timestamps, so
+  regeneration is byte-stable and test-verified).
+- Immutable lesson snapshots, `index.json`, manifest, vocabulary index and
+  content hashes are untouched (SHA-256 verified before/after).
+  Messenger mechanism, local SQLite and the Phase 2.3 review system are
+  untouched.
+
+## ID and version rules
+
+- `product_id`: deterministic slug from archived data
+  (`product.id`, falling back to romanization). Same product in any lesson
+  → same `product_id` (`gamgyul`, `samgyeopsal`, `hoppang`).
+- `learning_content_id`: exactly one per product, `lc-<product_id>`
+  (`lc-gamgyul`, `lc-samgyeopsal`, `lc-hoppang`).
+- `learning_content_version`: `<archived content_version>+<12-hex hash of
+  the canonical content>` (e.g. `1.0.0+38c9f4734039`). Identical content
+  across lessons yields the identical version (no phantom revisions); any
+  content revision yields a new version. Revisions add a version and move
+  `current_version`; historical versions are preserved and historical
+  daily snapshots keep resolving the version they recorded, so they remain
+  reproducible and are never silently rewritten. The Complete DM and the
+  current Daily DM both reference `current_version`, hence the same
+  published version.
+- Canonical content fields (from real archive data; absent fields stay
+  null/[], never invented): Korean name, Revised Romanization, Traditional
+  Chinese, description, pronunciation notes, related vocabulary + related
+  words, shopping conversations, example sentences, grammar (filtered by
+  `product_id`), audio references, level, publication status
+  (`published`), source lesson id/date, version.
+
+## Files changed
+
+- `docs/index.html` — canonical registry/resolution pure functions,
+  Complete/Daily toggle, display-entry rendering, canonical detail.
+  Dense DM layout, LOVE MART header, search/filters, history selector and
+  whole-card click behavior preserved.
+- `canonical/learning-content-index.json` — new generated registry file.
+- `scripts/build-canonical-index.mjs` — deterministic regeneration.
+- `tests/canonical.test.mjs` — new AC-25~33 tests (12 tests).
+- `PHASE_3_LOVE_MART_IMPLEMENTATION_REPORT.md` — this report.
+
+## Test evidence
+
+`node --test tests/canonical.test.mjs tests/viewer.test.mjs` → **26/26
+PASS** (12 new canonical + 14 existing viewer regression). Tests exercise
+the exact pure-function block shipped in `docs/index.html` against the
+real archived lesson, plus a synthetic revised second lesson. Identity is
+asserted on identifiers and deep equality of every learning section —
+not on visual similarity. Covered: stable ids, unique content ids,
+both-entry-point id/version equality and same canonical object, exact
+section identity + identical rendered detail bytes, daily snapshot field
+whitelist/blacklist, no version creation by daily selection, revision
+preserving history, historical snapshot reproducibility, mismatch/unknown
+rejection, identical-content version stability, shipped index file equals
+deterministic regeneration.
+
+## Acceptance criteria AC-25 ~ AC-33
+
+| AC | Status | Evidence |
+|---|---|---|
+| AC-25 stable product_id | PASS | deterministic slug; cross-lesson same id; missing id source throws |
+| AC-26 canonical learning_content_id | PASS | one `lc-<product_id>` per product, unique, present on every version |
+| AC-27 both DMs same learning_content_id | PASS | per-product equality + same resolved object |
+| AC-28 both DMs same version | PASS | per-product version equality; both reference current_version |
+| AC-29 daily selection creates/duplicates no learning content | PASS | display-field whitelist, learning-field blacklist, version set unchanged after snapshot build |
+| AC-30 update creates new version, history preserved | PASS | synthetic revised lesson + `reviseLearningContent`; old version intact, duplicate version rejected |
+| AC-31 historical daily snapshots reproducible | PASS | snapshot recorded before revision still resolves its recorded version/content after revision |
+| AC-32 automated identity/version tests | PASS | `tests/canonical.test.mjs`, 12 tests, shipped index regeneration equality |
+| AC-33 regression: sections identical across entry points | PASS | deep equality of vocabulary/conversations/grammar/pronunciation/audio/examples + identical detail HTML |
+
+NOT VERIFIED: in-browser click-through of the Complete/Daily toggle and
+detail at 390/768/1440px (no browser in this environment; logic, rendered
+HTML and identifiers are test-verified, deployment is curl-verified).
+Phase 3 AC-01 ~ AC-24: not provided, not implemented, not assessed.
+
+## Deployment
+
+- Commit: see git log (`[Mia] Phase 3 canonical learning content consistency (AC-25~33)` + report commit).
+- GitHub Pages: https://ergeargwer.github.io/korean-learning-archive/
+  (build status and HTTP verification recorded at delivery).

@@ -95,6 +95,11 @@ input[type="search"]{width:100%}
 .panel ul{margin:4px 0;padding-left:18px}
 .price-big{color:var(--red);font-size:34px;font-weight:900;line-height:1}
 footer{max-width:1400px;margin:0 auto;padding:4px 10px 20px}
+/* Complete / Daily Special DM entry-point toggle */
+.dm-toggle{display:flex;gap:6px;margin:2px 0 4px}
+.dm-toggle button{flex:1;appearance:none;font:inherit;font-weight:900;font-size:15px;padding:7px 6px;border:2px solid var(--red);border-radius:4px;background:#fff;color:var(--red-dark);cursor:pointer}
+.dm-toggle button[aria-pressed="true"]{background:var(--red);color:#fff}
+.canonical-ids{font-size:11px;color:var(--muted);word-break:break-all}
 </style>
 </head>
 <body>
@@ -111,6 +116,10 @@ footer{max-width:1400px;margin:0 auto;padding:4px 10px 20px}
 <main>
   <!-- Daily DM (dense flyer) -->
   <section id="dmView" aria-label="每日 DM">
+    <div class="dm-toggle" role="group" aria-label="DM 入口切換">
+      <button type="button" id="modeDaily" aria-pressed="true">오늘의 특가 · 每日精選 DM</button>
+      <button type="button" id="modeComplete" aria-pressed="false">전체 상품 · 完整商品 DM</button>
+    </div>
     <div class="controls">
       <label class="grow">選擇日期教材
         <select id="lessonSelect" aria-label="選擇日期教材"></select>
@@ -221,7 +230,7 @@ function stickerText(product, promo) {
 function cardModel(product, manifest, base, now = new Date()) {
   const promo = validatePromotion(product && product.promotion, now);
   return {
-    id: product.id,
+    id: product.product_id || product.id,
     korean: product.korean || "",
     chinese: product.chinese || "",
     unit: product.unit || "",
@@ -231,7 +240,7 @@ function cardModel(product, manifest, base, now = new Date()) {
     imageSrcs: imageSources(product, base),
     sticker: stickerText(product, promo),
     promo,
-    price: promo ? promo.salePrice : Number(product.teachingPrice)
+    price: promo ? promo.salePrice : Number(product.price ?? product.teachingPrice)
   };
 }
 
@@ -262,7 +271,11 @@ function renderCard(product, manifest, base, now = new Date(), catIndex = -1) {
   const meta = [m.unit, [m.categoryKo, m.categoryZh].filter(Boolean).join(" · ")].filter(Boolean).join(" · ");
   const catBar = (catIndex >= 0 && (m.categoryKo || m.categoryZh))
     ? `<span class="cat-bar cat-${catIndex % 6}"><span lang="ko">${esc(m.categoryKo)}</span> ${esc(m.categoryZh)}</span>` : "";
-  return `<button type="button" class="pcard" data-product-id="${esc(m.id)}"
+  const canonicalAttrs =
+    (product.learning_content_id ? ` data-learning-content-id="${esc(product.learning_content_id)}"` : "") +
+    (product.learning_content_version ? ` data-learning-content-version="${esc(product.learning_content_version)}"` : "") +
+    (product.entry_point ? ` data-entry-point="${esc(product.entry_point)}"` : "");
+  return `<button type="button" class="pcard" data-product-id="${esc(m.id)}"${canonicalAttrs}
       aria-label="${esc(m.korean)} ${esc(m.chinese)} ${esc(price)}원">
     ${catBar}<span class="media">${imgTag(m)}${promoBadge}${sticker}</span>
     <span class="body">
@@ -391,6 +404,253 @@ function renderLessonSections(lesson, base, urls) {
   return `<p class="note">${esc(lesson.difficulty || lesson.level || "")}</p>` +
     conv + vocab + grammar + pron + quiz + links;
 }
+
+/* ── Canonical learning content (Phase 3 mandatory consistency, AC-25~33) ──
+   Complete Product DM and Daily Special DM are two entry points onto ONE
+   canonical learning content per product. Daily selection records carry
+   display information + a learning_content_id/version reference only; they
+   never duplicate vocabulary, conversations, grammar, pronunciation or
+   audio, and never generate a separate course. */
+function slugifyId(s) {
+  return String(s ?? "").toLowerCase().trim()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+/* AC-25: stable product_id, deterministic from archived data. The archived
+   product slug (gamgyul, samgyeopsal, hoppang) is the id, so the same
+   product in any lesson resolves to the same product_id. */
+function canonicalProductId(product) {
+  const slug = slugifyId(product && (product.product_id || product.id || product.romanization));
+  if (!slug) throw new Error("product has no stable id source (id/romanization)");
+  return slug;
+}
+/* AC-26: one canonical learning_content_id per product. */
+function canonicalLearningContentId(productId) {
+  return "lc-" + slugifyId(productId);
+}
+function stableStringify(v) {
+  if (v === null || typeof v !== "object") return JSON.stringify(v) ?? "null";
+  if (Array.isArray(v)) return "[" + v.map(stableStringify).join(",") + "]";
+  return "{" + Object.keys(v).sort()
+    .map(k => JSON.stringify(k) + ":" + stableStringify(v[k])).join(",") + "}";
+}
+function contentHashHex(s) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 + c, 0x85ebca6b) >>> 0;
+  }
+  return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+}
+/* Canonical learning content extracted from an archived lesson snapshot.
+   Fields absent from the archive stay null/[] — never invented. */
+function extractLearningContent(lesson, product) {
+  const productId = canonicalProductId(product);
+  const vocab = lesson.vocabulary || [];
+  const relatedKeys = new Set((product.related || []).map(w => slugifyId(w.romanization)));
+  const relatedVocabulary = vocab.filter(v =>
+    slugifyId(v.vocab_key) === productId || relatedKeys.has(slugifyId(v.vocab_key)));
+  const pronunciationNotes = [...new Map([
+    ...(product.pronunciation ? [{ text: product.korean, note: product.pronunciation, audio: product.audio || null }] : []),
+    ...(lesson.pronunciation || []).filter(p =>
+      p.text === product.korean || (product.sentence && p.text === product.sentence.korean))
+  ].map(p => [p.text + "|" + (p.note || "") + "|" + (p.audio || ""), p])).values()];
+  const audioRefs = [...new Set([
+    product.audio, product.sentence && product.sentence.audio,
+    ...pronunciationNotes.map(p => p.audio),
+    ...(lesson.conversations || []).flatMap(c => (c.lines || []).map(l => l.audio)),
+    ...relatedVocabulary.map(v => v.pronunciation_audio && "assets/audio/" + v.pronunciation_audio)
+  ].filter(Boolean))];
+  return {
+    product_id: productId,
+    learning_content_id: canonicalLearningContentId(productId),
+    korean: product.korean || null,
+    romanization: product.romanization || null,
+    chinese_traditional: product.chinese || null,
+    description: product.description || null,
+    pronunciation_notes: pronunciationNotes,
+    related_vocabulary: relatedVocabulary,
+    related_words: product.related || [],
+    conversations: lesson.conversations || [],
+    example_sentences: product.sentence ? [product.sentence] : [],
+    grammar: (lesson.grammar || []).filter(g => slugifyId(g.product_id) === productId),
+    audio_references: audioRefs,
+    level: lesson.level || null,
+    publication_status: "published",
+    source_lesson_id: lesson.lesson_id || null,
+    source_lesson_date: lesson.lesson_date || null
+  };
+}
+/* Explicitly identifiable version: archived content_version + hash of the
+   canonical content itself. Identical content across lessons yields the
+   identical version; any revision yields a new version (AC-28/30). */
+function learningContentVersion(lesson, content) {
+  const base = (lesson && lesson.content_version) || "1.0.0";
+  const { source_lesson_id, source_lesson_date, ...identity } = content;
+  return base + "+" + contentHashHex(stableStringify(identity)).slice(0, 12);
+}
+/* Registry: product_id -> { product_id, learning_content_id,
+   current_version, versions: {version: content}, source_lessons: [...] }.
+   Lessons are folded oldest-first so current_version is the latest
+   published version; earlier versions are preserved, never overwritten. */
+function buildCanonicalRegistry(lessons) {
+  const registry = { products: {} };
+  const ordered = [...(lessons || [])].sort((a, b) =>
+    String(a.lesson_date).localeCompare(String(b.lesson_date)));
+  for (const lesson of ordered) {
+    for (const product of lesson.products || []) {
+      const content = extractLearningContent(lesson, product);
+      const version = learningContentVersion(lesson, content);
+      content.learning_content_version = version;
+      let rec = registry.products[content.product_id];
+      if (!rec) {
+        rec = registry.products[content.product_id] = {
+          product_id: content.product_id,
+          learning_content_id: content.learning_content_id,
+          current_version: version,
+          versions: {},
+          source_lessons: []
+        };
+      }
+      if (!rec.versions[version]) rec.versions[version] = content;
+      rec.current_version = version;
+      if (!rec.source_lessons.some(s => s.lesson_id === lesson.lesson_id))
+        rec.source_lessons.push({ lesson_id: lesson.lesson_id, date: lesson.lesson_date });
+    }
+  }
+  return registry;
+}
+/* Display-only entry shared by both DMs. Carries NO learning content. */
+function displayEntry(product, lesson, registry, entryPoint, order) {
+  const productId = canonicalProductId(product);
+  const rec = registry.products[productId];
+  if (!rec) throw new Error("unknown product_id: " + productId);
+  return {
+    entry_point: entryPoint,
+    product_id: productId,
+    learning_content_id: rec.learning_content_id,
+    learning_content_version: rec.current_version,
+    korean: product.korean || "",
+    chinese: product.chinese || "",
+    image: product.image || null,
+    imageAlt: product.imageAlt || "",
+    imageSource: product.imageSource || null,
+    price: Number(product.teachingPrice),
+    unit: product.unit || "",
+    categoryKo: product.categoryKo || "",
+    categoryZh: product.categoryZh || "",
+    sticker: product.sticker || "",
+    display_order: order,
+    selection_date: lesson.lesson_date || null,
+    source_lesson_id: lesson.lesson_id || null
+  };
+}
+/* AC-29: daily snapshot = display info + canonical reference only. The
+   version recorded is the one current when the selection is created. */
+function buildDailySnapshot(lesson, registry) {
+  return {
+    selection_date: lesson.lesson_date || null,
+    source_lesson_id: lesson.lesson_id || null,
+    entries: (lesson.products || []).map((p, i) =>
+      displayEntry(p, lesson, registry, "daily-special", i))
+  };
+}
+/* Complete DM: every known product once, at its current published version,
+   display info from its most recent archived occurrence. */
+function buildCompleteCatalog(lessons, registry) {
+  const latest = new Map();
+  const ordered = [...(lessons || [])].sort((a, b) =>
+    String(a.lesson_date).localeCompare(String(b.lesson_date)));
+  for (const lesson of ordered)
+    for (const p of lesson.products || []) latest.set(canonicalProductId(p), { p, lesson });
+  return [...latest.values()]
+    .sort((a, b) => canonicalProductId(a.p).localeCompare(canonicalProductId(b.p)))
+    .map(({ p, lesson }, i) => displayEntry(p, lesson, registry, "complete", i));
+}
+/* The ONE resolution path both entry points use (AC-27/28). A reference
+   whose learning_content_id does not match the product's canonical id, or
+   whose version is unknown, is an error — never a silent fallback. */
+function resolveLearningContent(registry, ref) {
+  const rec = registry && registry.products[ref && ref.product_id];
+  if (!rec) throw new Error("unknown product_id: " + (ref && ref.product_id));
+  if (ref.learning_content_id && ref.learning_content_id !== rec.learning_content_id)
+    throw new Error("learning_content_id mismatch for " + ref.product_id +
+      ": " + ref.learning_content_id + " !== " + rec.learning_content_id);
+  const version = ref.learning_content_version || rec.current_version;
+  const content = rec.versions[version];
+  if (!content) throw new Error("unknown learning_content_version " + version +
+    " for " + ref.product_id);
+  return content;
+}
+/* AC-30: revising content adds a new version and moves current_version;
+   historical versions (and snapshots referencing them) stay intact. */
+function reviseLearningContent(registry, productId, newContent, newVersion) {
+  const rec = registry.products[productId];
+  if (!rec) throw new Error("unknown product_id: " + productId);
+  if (rec.versions[newVersion]) throw new Error("version already exists: " + newVersion);
+  rec.versions[newVersion] = { ...newContent, product_id: productId,
+    learning_content_id: rec.learning_content_id, learning_content_version: newVersion };
+  rec.current_version = newVersion;
+  return rec.versions[newVersion];
+}
+/* Deterministic registry document (canonical/learning-content-index.json),
+   generated from archived snapshots; no timestamps, so regeneration is
+   byte-stable and testable. */
+function canonicalIndexDocument(lessons) {
+  const registry = buildCanonicalRegistry(lessons);
+  return {
+    schema_version: "1.0.0",
+    kind: "canonical-learning-content-index",
+    product_count: Object.keys(registry.products).length,
+    products: Object.values(registry.products)
+      .sort((a, b) => a.product_id.localeCompare(b.product_id))
+  };
+}
+/* Detail rendered from the resolved canonical content — identical bytes
+   whichever entry point opened it. Ids shown small for verification. */
+function renderCanonicalDetail(content, entry, manifest, base, now = new Date()) {
+  const displayProduct = { ...entry, id: entry.product_id, teachingPrice: entry.price };
+  const m = cardModel(displayProduct, manifest, base, now);
+  const price = Number.isFinite(m.price) ? fmtNum(m.price) : "—";
+  const related = (content.related_words || []).map(w =>
+    `<li><span lang="ko">${esc(w.korean)}</span>（${esc(w.romanization)}）— ${esc(w.chinese)}${w.pronunciation ? " " + esc(w.pronunciation) : ""}</li>`).join("");
+  const s = (content.example_sentences || [])[0] || {};
+  const pron = (content.pronunciation_notes || []).map(p =>
+    `<p>${esc(p.note || "")}</p>`).join("");
+  return `<article class="detail-hero">
+    <span class="badge red">${esc(entry.selection_date || content.source_lesson_date || "")}</span><span class="badge">${esc(content.level || "")}</span>
+    <h2><span lang="ko">${esc(content.korean)}</span>（${esc(content.chinese_traditional)}）</h2>
+    <p>${esc(entry.categoryKo)} · ${esc(entry.categoryZh)}｜${esc(content.romanization)}</p>
+    ${pron}
+    <p><span class="price-big">${esc(price)}원</span> <span class="note">${esc(entry.unit)}</span></p>
+    <p>${esc(content.description || "")}</p>
+    <p>${imgTag(m, "hero-img")}</p>
+    ${entry.imageSource ? `<p class="note">圖片來源：<a href="${esc(entry.imageSource)}" target="_blank" rel="noopener noreferrer">${esc(entry.imageSource)}</a></p>` : ""}
+    <p class="note">發音音檔待同步至公開封存。</p>
+    <h3>관련 단어 · 相關單字</h3><ul>${related}</ul>
+    <h3>실용 문장 · 實用句</h3>
+    <p><strong lang="ko">${esc(s.korean)}</strong>（${esc(s.romanization)}）— ${esc(s.chinese)}</p>
+    <p>${esc(s.grammar)}</p><p class="note">${esc(s.scenario)}</p>
+    <p class="canonical-ids">product_id ${esc(content.product_id)} · learning_content_id ${esc(content.learning_content_id)} · version ${esc(content.learning_content_version)} · ${esc(content.publication_status)}</p>
+  </article>`;
+}
+/* Render display entries (either DM) with the dense flyer layout. */
+function renderEntrySections(entries, manifest, base, now = new Date()) {
+  const groups = groupByCategory(entries);
+  if (entries.length && (entries.length <= 3 || groups.every(g => g.products.length === 1))) {
+    const catIndex = new Map(groups.map((g, i) => [g.categoryKo + "|" + g.categoryZh, i]));
+    const cards = entries.map(e => renderCard(e, manifest, base, now,
+      catIndex.get((e.categoryKo || "") + "|" + (e.categoryZh || "")))).join("");
+    return `<section aria-label="DM 商品"><div class="dm-grid dm-grid--fill" data-count="${entries.length}">${cards}</div></section>`;
+  }
+  return groups.map((g, i) => {
+    const head = (g.categoryKo || g.categoryZh)
+      ? `<h2 class="cat-head cat-${i % 6}"><span lang="ko">${esc(g.categoryKo)}</span><span class="zh">${esc(g.categoryZh)}</span></h2>`
+      : "";
+    return `<section aria-label="${esc([g.categoryKo, g.categoryZh].filter(Boolean).join(" "))}">${head}` +
+      `<div class="dm-grid">${g.products.map(e => renderCard(e, manifest, base, now)).join("")}</div></section>`;
+  }).join("");
+}
 /*PURE-END*/
 
 /* ── DOM glue ─────────────────────────────────── */
@@ -413,6 +673,11 @@ let currentEntry = null; // selected index entry
 let currentLesson = null;
 let currentManifest = null;
 const lessonCache = new Map();
+let registry = null;     // canonical learning-content registry (all lessons)
+let allLessons = [];     // every archived lesson snapshot
+let dmMode = "daily";    // "daily" (Daily Special) | "complete" (Complete Product DM)
+let dailySnapshot = null;
+let completeCatalog = [];
 
 async function fetchJSON(url) {
   const r = await fetch(url);
@@ -434,11 +699,24 @@ async function loadLesson(entry) {
 function renderDM() {
   const lesson = currentLesson;
   $("announce").textContent =
-    `${lesson.lesson_date} · ${lesson.theme || ""} ${lesson.theme_zh || ""} · ${lesson.difficulty || lesson.level || ""}`;
+    `${lesson.lesson_date} · ${lesson.theme || ""} ${lesson.theme_zh || ""} · ${lesson.difficulty || lesson.level || ""}` +
+    (dmMode === "complete" ? " · 전체 상품 完整商品 DM" : " · 오늘의 특가 每日精選 DM");
+  $("modeDaily").setAttribute("aria-pressed", String(dmMode === "daily"));
+  $("modeComplete").setAttribute("aria-pressed", String(dmMode === "complete"));
   $("dmStatus").innerHTML = "";
-  $("dmSections").innerHTML = renderDMSections(lesson, currentManifest, BASE);
+  /* Both entry points render display entries that reference the same
+     canonical learning content; clicking resolves through the one
+     resolveLearningContent path. */
+  dailySnapshot = buildDailySnapshot(lesson, registry);
+  const entries = dmMode === "complete" ? completeCatalog : dailySnapshot.entries;
+  $("dmSections").innerHTML = renderEntrySections(entries, currentManifest, BASE);
   document.querySelectorAll(".pcard").forEach(card =>
-    card.addEventListener("click", () => openProduct(card.dataset.productId)));
+    card.addEventListener("click", () => openEntry({
+      product_id: card.dataset.productId,
+      learning_content_id: card.dataset.learningContentId,
+      learning_content_version: card.dataset.learningContentVersion,
+      entry_point: card.dataset.entryPoint
+    })));
 }
 
 function renderArchive() {
@@ -477,17 +755,33 @@ async function selectLesson(lessonId, scrollTop) {
   }
 }
 
-function openProduct(productId) {
-  const product = (currentLesson.products || []).find(p => p.id === productId);
-  if (!product) return;
+function openEntry(ref) {
+  let content;
+  try { content = resolveLearningContent(registry, ref); }
+  catch (e) {
+    $("dmStatus").innerHTML = `<p class="error">學習內容解析失敗：${esc(e.message)}</p>`;
+    return;
+  }
+  const pool = dmMode === "complete" ? completeCatalog : (dailySnapshot ? dailySnapshot.entries : []);
+  const entry = pool.find(e => e.product_id === ref.product_id) ||
+    completeCatalog.find(e => e.product_id === ref.product_id);
+  if (!entry) return;
+  const sourceEntry = lessons.find(l => l.lesson_id === entry.source_lesson_id) || currentEntry;
+  const source = lessonCache.get(sourceEntry.lesson_id) || { lesson: currentLesson, manifest: currentManifest };
   $("detail").innerHTML =
-    renderProductDetail(currentLesson, product, currentManifest, BASE) +
-    renderLessonSections(currentLesson, BASE, currentEntry);
+    renderCanonicalDetail(content, entry, source.manifest, BASE) +
+    renderLessonSections(source.lesson, BASE, sourceEntry);
   $("dmView").hidden = true;
   $("detailView").hidden = false;
   window.scrollTo(0, 0);
   $("backBtn").focus();
-  history.replaceState(null, "", "#" + currentEntry.date + "/" + product.id);
+  history.replaceState(null, "", "#" + sourceEntry.date + "/" + ref.product_id);
+}
+
+function openProduct(productId) {
+  const entry = (dailySnapshot && dailySnapshot.entries.find(e => e.product_id === productId)) ||
+    completeCatalog.find(e => e.product_id === productId);
+  if (entry) openEntry(entry);
 }
 
 function showDM() {
@@ -500,6 +794,8 @@ $("backBtn").addEventListener("click", () => {
   history.replaceState(null, "", "#" + (currentEntry ? currentEntry.date : ""));
 });
 $("lessonSelect").addEventListener("change", e => selectLesson(e.target.value, false));
+$("modeDaily").addEventListener("click", () => { dmMode = "daily"; showDM(); renderDM(); });
+$("modeComplete").addEventListener("click", () => { dmMode = "complete"; showDM(); renderDM(); });
 ["q", "year", "month", "theme", "level"].forEach(id =>
   $(id).addEventListener("input", renderArchive));
 
@@ -517,6 +813,13 @@ $("lessonSelect").addEventListener("change", e => selectLesson(e.target.value, f
     fill("month", lessons.map(l => String(l.date).slice(5, 7)));
     fill("theme", lessons.map(l => l.theme));
     fill("level", lessons.map(l => l.level));
+
+    // Canonical registry over every archived lesson: Complete DM and
+    // Daily Special DM resolve to the same learning content/version.
+    const loaded = await Promise.all(lessons.map(e => loadLesson(e)));
+    allLessons = loaded.map(x => x.lesson);
+    registry = buildCanonicalRegistry(allLessons);
+    completeCatalog = buildCompleteCatalog(allLessons, registry);
 
     // Deep link: #YYYY-MM-DD or #YYYY-MM-DD/product-id
     const [datePart, productPart] = location.hash.replace(/^#/, "").split("/");

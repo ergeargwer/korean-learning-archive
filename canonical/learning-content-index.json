@@ -1,0 +1,563 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "canonical-learning-content-index",
+  "product_count": 3,
+  "products": [
+    {
+      "product_id": "gamgyul",
+      "learning_content_id": "lc-gamgyul",
+      "current_version": "1.0.0+38c9f4734039",
+      "versions": {
+        "1.0.0+38c9f4734039": {
+          "product_id": "gamgyul",
+          "learning_content_id": "lc-gamgyul",
+          "korean": "감귤",
+          "romanization": "gamgyul",
+          "chinese_traditional": "柑橘",
+          "description": "韓國冬天最常見的水果，濟州島產的尤其有名。超市常整箱賣，日常口語也常簡稱 귤。",
+          "pronunciation_notes": [
+            {
+              "text": "감귤",
+              "audio": "assets/audio/gamgyul.mp3",
+              "note": "감귤 [감귤]，귤 的 ㅠ 是「yu」音，唸 gamgyul"
+            },
+            {
+              "text": "감귤이 달아요.",
+              "audio": "assets/audio/sentence-gamgyul.mp3",
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 1,
+              "vocab_key": "gamgyul",
+              "korean": "감귤",
+              "chinese_traditional": "柑橘",
+              "romanization": "gamgyul",
+              "pronunciation": "감귤 [감귤]，귤 的 ㅠ 是「yu」音，唸 gamgyul",
+              "pronunciation_audio": "gamgyul.mp3",
+              "part_of_speech": "명사",
+              "category": "과일",
+              "example_korean": "감귤이 달아요.",
+              "example_chinese": "柑橘很甜。",
+              "grammar_notes": "감귤 + 이（主詞助詞，字尾有收音 받침 用 이）+ 달아요（달다 的禮貌形）。감귤이 連音唸 [감규리]，달아요 唸 [다라요]。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 5,
+              "vocab_key": "dalda",
+              "korean": "달다",
+              "chinese_traditional": "甜",
+              "romanization": "dalda",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "형용사",
+              "category": "과일",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 6,
+              "vocab_key": "sida",
+              "korean": "시다",
+              "chinese_traditional": "酸",
+              "romanization": "sida",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "형용사",
+              "category": "과일",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 7,
+              "vocab_key": "kkeopjil",
+              "korean": "껍질",
+              "chinese_traditional": "果皮",
+              "romanization": "kkeopjil",
+              "pronunciation": "[껍찔]",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "과일",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "달다",
+              "chinese": "甜",
+              "romanization": "dalda"
+            },
+            {
+              "korean": "시다",
+              "chinese": "酸",
+              "romanization": "sida"
+            },
+            {
+              "korean": "껍질",
+              "chinese": "果皮",
+              "romanization": "kkeopjil",
+              "pronunciation": "[껍찔]"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "얼마예요?",
+              "titleZh": "問價錢＋要袋子",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "감귤 얼마예요?",
+                  "chinese": "柑橘多少錢？",
+                  "romanization": "gamgyul eolmayeyo",
+                  "audio": "assets/audio/conv-1.mp3"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "칠천구백 원이에요.",
+                  "chinese": "7,900 韓元。",
+                  "romanization": "chilcheongubaek wonieyo",
+                  "audio": "assets/audio/conv-2.mp3"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "봉투 주세요.",
+                  "chinese": "請給我袋子。",
+                  "romanization": "bongtu juseyo",
+                  "audio": "assets/audio/conv-3.mp3"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo",
+                  "audio": "assets/audio/conv-4.mp3"
+                }
+              ],
+              "note": "얼마예요?（eolmayeyo）是問價錢的萬用句，換掉商品名就能用；원 是韓元單位，원이다 連音唸 [워니다]，所以「7,900 韓元」唸 칠천구백 원이에요，원이에요 連音成 [워니에요]。韓國超市的購物袋（봉투）多半要另外付費，店員常會先問 봉투 필요하세요?（bongtu piryohaseyo，需要袋子嗎？）。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "감귤이 달아요.",
+              "chinese": "柑橘很甜。",
+              "romanization": "gamgyuri darayo",
+              "grammar": "감귤 + 이（主詞助詞，字尾有收音 받침 用 이）+ 달아요（달다 的禮貌形）。감귤이 連音唸 [감규리]，달아요 唸 [다라요]。",
+              "scenario": "試吃攤或跟朋友分享時，稱讚水果甜就可以這樣說。",
+              "audio": "assets/audio/sentence-gamgyul.mp3"
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "gamgyul",
+              "sentence_korean": "감귤이 달아요.",
+              "grammar": "감귤 + 이（主詞助詞，字尾有收音 받침 用 이）+ 달아요（달다 的禮貌形）。감귤이 連音唸 [감규리]，달아요 唸 [다라요]。",
+              "scenario": "試吃攤或跟朋友分享時，稱讚水果甜就可以這樣說。"
+            }
+          ],
+          "audio_references": [
+            "assets/audio/gamgyul.mp3",
+            "assets/audio/sentence-gamgyul.mp3",
+            "assets/audio/conv-1.mp3",
+            "assets/audio/conv-2.mp3",
+            "assets/audio/conv-3.mp3",
+            "assets/audio/conv-4.mp3"
+          ],
+          "level": "beginner",
+          "publication_status": "published",
+          "source_lesson_id": "sample-winter-01",
+          "source_lesson_date": "2026-12-17",
+          "learning_content_version": "1.0.0+38c9f4734039"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "product_id": "hoppang",
+      "learning_content_id": "lc-hoppang",
+      "current_version": "1.0.0+19498a0f67aa",
+      "versions": {
+        "1.0.0+19498a0f67aa": {
+          "product_id": "hoppang",
+          "learning_content_id": "lc-hoppang",
+          "korean": "호빵",
+          "romanization": "hoppang",
+          "chinese_traditional": "蒸包子（紅豆包）",
+          "description": "冬天便利商店熱櫃的常客，冒著熱氣的紅豆包。호 據說來自太燙時「呼呼」吹氣的聲音。",
+          "pronunciation_notes": [
+            {
+              "text": "호빵",
+              "audio": "assets/audio/hoppang.mp3",
+              "note": "호빵 [호빵]，빵 是緊音 pp，唸 hoppang"
+            },
+            {
+              "text": "호빵 하나 주세요.",
+              "audio": "assets/audio/sentence-hoppang.mp3",
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 3,
+              "vocab_key": "hoppang",
+              "korean": "호빵",
+              "chinese_traditional": "蒸包子（紅豆包）",
+              "romanization": "hoppang",
+              "pronunciation": "호빵 [호빵]，빵 是緊音 pp，唸 hoppang",
+              "pronunciation_audio": "hoppang.mp3",
+              "part_of_speech": "명사",
+              "category": "간식",
+              "example_korean": "호빵 하나 주세요.",
+              "example_chinese": "請給我一個包子。",
+              "grammar_notes": "하나 = 一個（固有數詞，數東西用）；주세요 = 請給我。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 11,
+              "vocab_key": "pat",
+              "korean": "팥",
+              "chinese_traditional": "紅豆",
+              "romanization": "pat",
+              "pronunciation": "[팓]",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "간식",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 12,
+              "vocab_key": "ttatteuthada",
+              "korean": "따뜻하다",
+              "chinese_traditional": "溫暖",
+              "romanization": "ttatteuthada",
+              "pronunciation": "[따뜨타다]",
+              "pronunciation_audio": null,
+              "part_of_speech": "형용사",
+              "category": "간식",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 13,
+              "vocab_key": "gyeoul",
+              "korean": "겨울",
+              "chinese_traditional": "冬天",
+              "romanization": "gyeoul",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "간식",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "팥",
+              "chinese": "紅豆",
+              "romanization": "pat",
+              "pronunciation": "[팓]"
+            },
+            {
+              "korean": "따뜻하다",
+              "chinese": "溫暖",
+              "romanization": "ttatteuthada",
+              "pronunciation": "[따뜨타다]"
+            },
+            {
+              "korean": "겨울",
+              "chinese": "冬天",
+              "romanization": "gyeoul"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "얼마예요?",
+              "titleZh": "問價錢＋要袋子",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "감귤 얼마예요?",
+                  "chinese": "柑橘多少錢？",
+                  "romanization": "gamgyul eolmayeyo",
+                  "audio": "assets/audio/conv-1.mp3"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "칠천구백 원이에요.",
+                  "chinese": "7,900 韓元。",
+                  "romanization": "chilcheongubaek wonieyo",
+                  "audio": "assets/audio/conv-2.mp3"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "봉투 주세요.",
+                  "chinese": "請給我袋子。",
+                  "romanization": "bongtu juseyo",
+                  "audio": "assets/audio/conv-3.mp3"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo",
+                  "audio": "assets/audio/conv-4.mp3"
+                }
+              ],
+              "note": "얼마예요?（eolmayeyo）是問價錢的萬用句，換掉商品名就能用；원 是韓元單位，원이다 連音唸 [워니다]，所以「7,900 韓元」唸 칠천구백 원이에요，원이에요 連音成 [워니에요]。韓國超市的購物袋（봉투）多半要另外付費，店員常會先問 봉투 필요하세요?（bongtu piryohaseyo，需要袋子嗎？）。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "호빵 하나 주세요.",
+              "chinese": "請給我一個包子。",
+              "romanization": "hoppang hana juseyo",
+              "grammar": "하나 = 一個（固有數詞，數東西用）；주세요 = 請給我。",
+              "scenario": "便利商店櫃檯指著熱櫃說這句，就能買到熱包子。",
+              "audio": "assets/audio/sentence-hoppang.mp3"
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "hoppang",
+              "sentence_korean": "호빵 하나 주세요.",
+              "grammar": "하나 = 一個（固有數詞，數東西用）；주세요 = 請給我。",
+              "scenario": "便利商店櫃檯指著熱櫃說這句，就能買到熱包子。"
+            }
+          ],
+          "audio_references": [
+            "assets/audio/hoppang.mp3",
+            "assets/audio/sentence-hoppang.mp3",
+            "assets/audio/conv-1.mp3",
+            "assets/audio/conv-2.mp3",
+            "assets/audio/conv-3.mp3",
+            "assets/audio/conv-4.mp3"
+          ],
+          "level": "beginner",
+          "publication_status": "published",
+          "source_lesson_id": "sample-winter-01",
+          "source_lesson_date": "2026-12-17",
+          "learning_content_version": "1.0.0+19498a0f67aa"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "product_id": "samgyeopsal",
+      "learning_content_id": "lc-samgyeopsal",
+      "current_version": "1.0.0+5a3e1e28990d",
+      "versions": {
+        "1.0.0+5a3e1e28990d": {
+          "product_id": "samgyeopsal",
+          "learning_content_id": "lc-samgyeopsal",
+          "korean": "삼겹살",
+          "romanization": "samgyeopsal",
+          "chinese_traditional": "五花肉",
+          "description": "韓式烤肉的主角，「三層肉」的意思。超市肉品區常以 100g 為單位標價。",
+          "pronunciation_notes": [
+            {
+              "text": "삼겹살",
+              "audio": "assets/audio/samgyeopsal.mp3",
+              "note": "삼겹살 [삼겹쌀]，겹 的收音 ㅂ 後面 살 緊音化唸 [쌀]"
+            },
+            {
+              "text": "삼겹살 이인분 주세요.",
+              "audio": "assets/audio/sentence-samgyeopsal.mp3",
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 2,
+              "vocab_key": "samgyeopsal",
+              "korean": "삼겹살",
+              "chinese_traditional": "五花肉",
+              "romanization": "samgyeopsal",
+              "pronunciation": "삼겹살 [삼겹쌀]，겹 的收音 ㅂ 後面 살 緊音化唸 [쌀]",
+              "pronunciation_audio": "samgyeopsal.mp3",
+              "part_of_speech": "명사",
+              "category": "정육",
+              "example_korean": "삼겹살 이인분 주세요.",
+              "example_chinese": "請給我兩人份五花肉。",
+              "grammar_notes": "이인분 = 2인분（二 이 + 人份 인분，菜單上常寫數字）；주세요 = 請給我，點餐萬用句尾。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 8,
+              "vocab_key": "dwaejigogi",
+              "korean": "돼지고기",
+              "chinese_traditional": "豬肉",
+              "romanization": "dwaejigogi",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "정육",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 9,
+              "vocab_key": "gupda",
+              "korean": "굽다",
+              "chinese_traditional": "烤",
+              "romanization": "gupda",
+              "pronunciation": "[굽따]",
+              "pronunciation_audio": null,
+              "part_of_speech": "동사",
+              "category": "정육",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 10,
+              "vocab_key": "ssam",
+              "korean": "쌈",
+              "chinese_traditional": "包菜（生菜包肉）",
+              "romanization": "ssam",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "정육",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "돼지고기",
+              "chinese": "豬肉",
+              "romanization": "dwaejigogi"
+            },
+            {
+              "korean": "굽다",
+              "chinese": "烤",
+              "romanization": "gupda",
+              "pronunciation": "[굽따]"
+            },
+            {
+              "korean": "쌈",
+              "chinese": "包菜（生菜包肉）",
+              "romanization": "ssam"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "얼마예요?",
+              "titleZh": "問價錢＋要袋子",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "감귤 얼마예요?",
+                  "chinese": "柑橘多少錢？",
+                  "romanization": "gamgyul eolmayeyo",
+                  "audio": "assets/audio/conv-1.mp3"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "칠천구백 원이에요.",
+                  "chinese": "7,900 韓元。",
+                  "romanization": "chilcheongubaek wonieyo",
+                  "audio": "assets/audio/conv-2.mp3"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "봉투 주세요.",
+                  "chinese": "請給我袋子。",
+                  "romanization": "bongtu juseyo",
+                  "audio": "assets/audio/conv-3.mp3"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo",
+                  "audio": "assets/audio/conv-4.mp3"
+                }
+              ],
+              "note": "얼마예요?（eolmayeyo）是問價錢的萬用句，換掉商品名就能用；원 是韓元單位，원이다 連音唸 [워니다]，所以「7,900 韓元」唸 칠천구백 원이에요，원이에요 連音成 [워니에요]。韓國超市的購物袋（봉투）多半要另外付費，店員常會先問 봉투 필요하세요?（bongtu piryohaseyo，需要袋子嗎？）。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "삼겹살 이인분 주세요.",
+              "chinese": "請給我兩人份五花肉。",
+              "romanization": "samgyeopsal iinbun juseyo",
+              "grammar": "이인분 = 2인분（二 이 + 人份 인분，菜單上常寫數字）；주세요 = 請給我，點餐萬用句尾。",
+              "scenario": "烤肉店點餐、超市肉品櫃檯請店員秤重時都用得到。",
+              "audio": "assets/audio/sentence-samgyeopsal.mp3"
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "samgyeopsal",
+              "sentence_korean": "삼겹살 이인분 주세요.",
+              "grammar": "이인분 = 2인분（二 이 + 人份 인분，菜單上常寫數字）；주세요 = 請給我，點餐萬用句尾。",
+              "scenario": "烤肉店點餐、超市肉品櫃檯請店員秤重時都用得到。"
+            }
+          ],
+          "audio_references": [
+            "assets/audio/samgyeopsal.mp3",
+            "assets/audio/sentence-samgyeopsal.mp3",
+            "assets/audio/conv-1.mp3",
+            "assets/audio/conv-2.mp3",
+            "assets/audio/conv-3.mp3",
+            "assets/audio/conv-4.mp3"
+          ],
+          "level": "beginner",
+          "publication_status": "published",
+          "source_lesson_id": "sample-winter-01",
+          "source_lesson_date": "2026-12-17",
+          "learning_content_version": "1.0.0+5a3e1e28990d"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "sample-winter-01",
+          "date": "2026-12-17"
+        }
+      ]
+    }
+  ]
+}
