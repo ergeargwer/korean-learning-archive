@@ -1,0 +1,835 @@
+{
+  "lesson_id": "love-mart-snacks-beauty-01",
+  "lesson_date": "2026-12-18",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "title": "간식과 화장품 · 零食與美妝",
+  "theme": "간식과 화장품",
+  "theme_zh": "零食與美妝",
+  "level": "beginner",
+  "difficulty": "초급 · 初級",
+  "price_notice": "教學示範價，非真實促銷 (fictional teaching prices, not real promotions)",
+  "products": [
+    {
+      "id": "gwaja",
+      "korean": "과자",
+      "chinese": "餅乾零食",
+      "romanization": "gwaja",
+      "pronunciation": "과자 [과자]，과 的 ㅘ 是「wa」音，唸 gwaja",
+      "categoryKo": "간식",
+      "categoryZh": "零食",
+      "image": "assets/products/gwaja.jpg",
+      "imageAlt": "一包無品牌餅乾與幾片圓形餅乾",
+      "imageSource": "AI 生成示意圖",
+      "sticker": "바삭해요!",
+      "unit": "1봉지",
+      "teachingPrice": 1500,
+      "description": "零食區的餅乾，바삭바삭 酥酥脆脆。韓文 과자 泛指餅乾類零食，數袋裝用量詞 봉지。",
+      "related": [
+        {
+          "korean": "바삭하다",
+          "chinese": "酥脆",
+          "romanization": "basakhada"
+        },
+        {
+          "korean": "봉지",
+          "chinese": "袋子",
+          "romanization": "bongji"
+        },
+        {
+          "korean": "간식",
+          "chinese": "零食、點心",
+          "romanization": "gansik"
+        }
+      ],
+      "sentence": {
+        "korean": "과자 한 봉지 주세요.",
+        "chinese": "請給我一包餅乾。",
+        "romanization": "gwaja han bongji juseyo",
+        "grammar": "한 봉지 = 一包（봉지 是數袋裝的量詞）；주세요 = 請給我，購物萬用句尾。",
+        "scenario": "在零食區或便利商店買餅乾時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "chokollit",
+      "korean": "초콜릿",
+      "chinese": "巧克力",
+      "romanization": "chokollit",
+      "pronunciation": "초콜릿 [초콜맅]，字尾 ㅅ 收音唸 ㄷ 的音，唸 chokollit",
+      "categoryKo": "간식",
+      "categoryZh": "零食",
+      "image": "assets/products/chokollit.jpg",
+      "imageAlt": "無品牌巧克力排塊與可可豆",
+      "imageSource": "AI 生成示意圖",
+      "sticker": "달콤해요!",
+      "unit": "1개",
+      "teachingPrice": 2000,
+      "description": "甜滋滋的巧克力，送禮自吃兩相宜。달콤하다 是「甜甜的」，比 달다 更有幸福感。",
+      "related": [
+        {
+          "korean": "달콤하다",
+          "chinese": "甜滋滋",
+          "romanization": "dalkomhada"
+        },
+        {
+          "korean": "카카오",
+          "chinese": "可可",
+          "romanization": "kakao"
+        },
+        {
+          "korean": "선물",
+          "chinese": "禮物",
+          "romanization": "seonmul"
+        }
+      ],
+      "sentence": {
+        "korean": "초콜릿이 달콤해요.",
+        "chinese": "巧克力甜滋滋的。",
+        "romanization": "chokollisi dalkomhaeyo",
+        "grammar": "초콜릿 + 이（主詞助詞，字尾有收音用 이）+ 달콤해요（달콤하다 禮貌形）；초콜릿이 連音唸 [초콜리시]。",
+        "scenario": "吃巧克力、稱讚甜點好吃時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "jelli",
+      "korean": "젤리",
+      "chinese": "軟糖",
+      "romanization": "jelli",
+      "pronunciation": "젤리 [젤리]，젤 的收音 ㄹ 接 리，兩個 ㄹ 連著唸 jelli",
+      "categoryKo": "간식",
+      "categoryZh": "零食",
+      "image": "assets/products/jelli.jpg",
+      "imageAlt": "色彩繽紛的水果軟糖堆",
+      "imageSource": "AI 生成示意圖",
+      "sticker": "쫄깃해요!",
+      "unit": "1봉지",
+      "teachingPrice": 1200,
+      "description": "Q 彈的水果軟糖，쫄깃쫄깃 越嚼越香。韓國超商的軟糖口味超多，葡萄、桃子最常見。",
+      "related": [
+        {
+          "korean": "쫄깃하다",
+          "chinese": "Q彈有嚼勁",
+          "romanization": "jjolgitada",
+          "pronunciation": "[쫄기타다]"
+        },
+        {
+          "korean": "과일",
+          "chinese": "水果",
+          "romanization": "gwail"
+        },
+        {
+          "korean": "씹다",
+          "chinese": "嚼",
+          "romanization": "ssipda",
+          "pronunciation": "[씹따]"
+        }
+      ],
+      "sentence": {
+        "korean": "젤리가 쫄깃해요.",
+        "chinese": "軟糖很Q彈。",
+        "romanization": "jelliga jjolgitaeyo",
+        "grammar": "젤리 + 가（主詞助詞，字尾無收音用 가）+ 쫄깃해요（쫄깃하다 禮貌形）。",
+        "scenario": "形容軟糖、年糕這類Q彈口感時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "ripseutik",
+      "korean": "립스틱",
+      "chinese": "口紅",
+      "romanization": "ripseutik",
+      "pronunciation": "립스틱 [립쓰틱]，스 的 ㅅ 緊音化唸 [쓰]，唸 ripseutik",
+      "categoryKo": "화장품",
+      "categoryZh": "美妝",
+      "image": "assets/products/ripseutik.jpg",
+      "imageAlt": "打開的紅色口紅與蓋子",
+      "imageSource": "AI 生成示意圖",
+      "sticker": "예뻐요!",
+      "unit": "1개",
+      "teachingPrice": 12000,
+      "description": "美妝區的口紅，顏色對了氣色就好。화장품 是化妝品總稱，韓國美妝在超市也買得到。",
+      "related": [
+        {
+          "korean": "색깔",
+          "chinese": "顏色",
+          "romanization": "saekkkal"
+        },
+        {
+          "korean": "입술",
+          "chinese": "嘴唇",
+          "romanization": "ipsul"
+        },
+        {
+          "korean": "거울",
+          "chinese": "鏡子",
+          "romanization": "geoul"
+        }
+      ],
+      "sentence": {
+        "korean": "립스틱 색깔이 예뻐요.",
+        "chinese": "口紅的顏色很漂亮。",
+        "romanization": "ripseutik saekkkari yeppeoyo",
+        "grammar": "립스틱 색깔 = 口紅的顏色；예쁘다（漂亮）→ 예뻐요。색깔이 連音唸 [색까리]。",
+        "scenario": "在美妝櫃試色、稱讚口紅顏色時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "seonkeurim",
+      "korean": "선크림",
+      "chinese": "防曬霜",
+      "romanization": "seonkeurim",
+      "pronunciation": "선크림 [선크림]，선 的收音 ㄴ 輕輕收住，唸 seonkeurim",
+      "categoryKo": "화장품",
+      "categoryZh": "美妝",
+      "image": "assets/products/seonkeurim.jpg",
+      "imageAlt": "空白無文字的防曬霜軟管與夏日道具",
+      "imageSource": "AI 生成示意圖",
+      "sticker": "햇빛 조심!",
+      "unit": "1개",
+      "teachingPrice": 15000,
+      "description": "出門前先擦防曬霜，皮膚才不會曬傷。擦保養品、擦防曬都用動詞 바르다。",
+      "related": [
+        {
+          "korean": "바르다",
+          "chinese": "塗抹、擦",
+          "romanization": "bareuda"
+        },
+        {
+          "korean": "햇빛",
+          "chinese": "陽光",
+          "romanization": "haetbit",
+          "pronunciation": "[햇삗]"
+        },
+        {
+          "korean": "피부",
+          "chinese": "皮膚",
+          "romanization": "pibu"
+        }
+      ],
+      "sentence": {
+        "korean": "선크림을 발라야 해요.",
+        "chinese": "要擦防曬霜。",
+        "romanization": "seonkeurimeul baraya haeyo",
+        "grammar": "선크림 + 을（受詞助詞）+ 발라야 해요（바르다 + -아/어야 해요 = 必須、得做）。",
+        "scenario": "出門前提醒自己或家人擦防曬時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    },
+    {
+      "id": "maseukeupaek",
+      "korean": "마스크팩",
+      "chinese": "面膜",
+      "romanization": "maseukeupaek",
+      "pronunciation": "마스크팩 [마스크팩]，팩 的收音 ㄱ 只收口不送氣，唸 maseukeupaek",
+      "categoryKo": "화장품",
+      "categoryZh": "美妝",
+      "image": "assets/products/maseukeupaek.jpg",
+      "imageAlt": "空白無文字的面膜包裝與白色面膜布",
+      "imageSource": "AI 生成示意圖",
+      "sticker": "촉촉해요!",
+      "unit": "1장",
+      "teachingPrice": 1000,
+      "description": "一片面膜敷下去，臉水潤潤。數面膜、紙張這類薄片用量詞 장，一片是 마스크팩 한 장。",
+      "related": [
+        {
+          "korean": "촉촉하다",
+          "chinese": "水潤",
+          "romanization": "chokchokhada",
+          "pronunciation": "[촉초카다]"
+        },
+        {
+          "korean": "얼굴",
+          "chinese": "臉",
+          "romanization": "eolgul"
+        },
+        {
+          "korean": "붙이다",
+          "chinese": "貼上",
+          "romanization": "buchida",
+          "pronunciation": "[부치다]"
+        }
+      ],
+      "sentence": {
+        "korean": "얼굴에 마스크팩을 붙여요.",
+        "chinese": "把面膜貼在臉上。",
+        "romanization": "eolgure maseukeupaegeul buchyeoyo",
+        "grammar": "얼굴 + 에（場所助詞）+ 마스크팩을 붙여요（붙이다 禮貌形 = 貼上）；얼굴에 連音唸 [얼구레]。",
+        "scenario": "保養時間、說明敷面膜步驟時就這樣說。",
+        "audio": null
+      },
+      "audio": null
+    }
+  ],
+  "vocabulary_ids": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61
+  ],
+  "vocabulary": [
+    {
+      "vocabulary_id": 38,
+      "vocab_key": "gwaja",
+      "korean": "과자",
+      "chinese_traditional": "餅乾零食",
+      "romanization": "gwaja",
+      "pronunciation": "과자 [과자]，과 的 ㅘ 是「wa」音，唸 gwaja",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": "과자 한 봉지 주세요.",
+      "example_chinese": "請給我一包餅乾。",
+      "grammar_notes": "한 봉지 = 一包（봉지 是數袋裝的量詞）；주세요 = 請給我，購物萬用句尾。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 39,
+      "vocab_key": "basakhada",
+      "korean": "바삭하다",
+      "chinese_traditional": "酥脆",
+      "romanization": "basakhada",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "형용사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 40,
+      "vocab_key": "bongji",
+      "korean": "봉지",
+      "chinese_traditional": "袋子",
+      "romanization": "bongji",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 41,
+      "vocab_key": "gansik",
+      "korean": "간식",
+      "chinese_traditional": "零食、點心",
+      "romanization": "gansik",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 42,
+      "vocab_key": "chokollit",
+      "korean": "초콜릿",
+      "chinese_traditional": "巧克力",
+      "romanization": "chokollit",
+      "pronunciation": "초콜릿 [초콜맅]，字尾 ㅅ 收音唸 ㄷ 的音，唸 chokollit",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": "초콜릿이 달콤해요.",
+      "example_chinese": "巧克力甜滋滋的。",
+      "grammar_notes": "초콜릿 + 이（主詞助詞，字尾有收音用 이）+ 달콤해요（달콤하다 禮貌形）；초콜릿이 連音唸 [초콜리시]。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 43,
+      "vocab_key": "dalkomhada",
+      "korean": "달콤하다",
+      "chinese_traditional": "甜滋滋",
+      "romanization": "dalkomhada",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "형용사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 44,
+      "vocab_key": "kakao",
+      "korean": "카카오",
+      "chinese_traditional": "可可",
+      "romanization": "kakao",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 45,
+      "vocab_key": "seonmul",
+      "korean": "선물",
+      "chinese_traditional": "禮物",
+      "romanization": "seonmul",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 46,
+      "vocab_key": "jelli",
+      "korean": "젤리",
+      "chinese_traditional": "軟糖",
+      "romanization": "jelli",
+      "pronunciation": "젤리 [젤리]，젤 的收音 ㄹ 接 리，兩個 ㄹ 連著唸 jelli",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": "젤리가 쫄깃해요.",
+      "example_chinese": "軟糖很Q彈。",
+      "grammar_notes": "젤리 + 가（主詞助詞，字尾無收音用 가）+ 쫄깃해요（쫄깃하다 禮貌形）。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 47,
+      "vocab_key": "jjolgitada",
+      "korean": "쫄깃하다",
+      "chinese_traditional": "Q彈有嚼勁",
+      "romanization": "jjolgitada",
+      "pronunciation": "[쫄기타다]",
+      "pronunciation_audio": null,
+      "part_of_speech": "형용사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 48,
+      "vocab_key": "gwail",
+      "korean": "과일",
+      "chinese_traditional": "水果",
+      "romanization": "gwail",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 49,
+      "vocab_key": "ssipda",
+      "korean": "씹다",
+      "chinese_traditional": "嚼",
+      "romanization": "ssipda",
+      "pronunciation": "[씹따]",
+      "pronunciation_audio": null,
+      "part_of_speech": "동사",
+      "category": "간식",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 50,
+      "vocab_key": "ripseutik",
+      "korean": "립스틱",
+      "chinese_traditional": "口紅",
+      "romanization": "ripseutik",
+      "pronunciation": "립스틱 [립쓰틱]，스 的 ㅅ 緊音化唸 [쓰]，唸 ripseutik",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "화장품",
+      "example_korean": "립스틱 색깔이 예뻐요.",
+      "example_chinese": "口紅的顏色很漂亮。",
+      "grammar_notes": "립스틱 색깔 = 口紅的顏色；예쁘다（漂亮）→ 예뻐요。색깔이 連音唸 [색까리]。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 51,
+      "vocab_key": "saekkkal",
+      "korean": "색깔",
+      "chinese_traditional": "顏色",
+      "romanization": "saekkkal",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "화장품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 52,
+      "vocab_key": "ipsul",
+      "korean": "입술",
+      "chinese_traditional": "嘴唇",
+      "romanization": "ipsul",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "화장품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 53,
+      "vocab_key": "geoul",
+      "korean": "거울",
+      "chinese_traditional": "鏡子",
+      "romanization": "geoul",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "화장품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 54,
+      "vocab_key": "seonkeurim",
+      "korean": "선크림",
+      "chinese_traditional": "防曬霜",
+      "romanization": "seonkeurim",
+      "pronunciation": "선크림 [선크림]，선 的收音 ㄴ 輕輕收住，唸 seonkeurim",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "화장품",
+      "example_korean": "선크림을 발라야 해요.",
+      "example_chinese": "要擦防曬霜。",
+      "grammar_notes": "선크림 + 을（受詞助詞）+ 발라야 해요（바르다 + -아/어야 해요 = 必須、得做）。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 55,
+      "vocab_key": "bareuda",
+      "korean": "바르다",
+      "chinese_traditional": "塗抹、擦",
+      "romanization": "bareuda",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "동사",
+      "category": "화장품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 56,
+      "vocab_key": "haetbit",
+      "korean": "햇빛",
+      "chinese_traditional": "陽光",
+      "romanization": "haetbit",
+      "pronunciation": "[햇삗]",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "화장품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 57,
+      "vocab_key": "pibu",
+      "korean": "피부",
+      "chinese_traditional": "皮膚",
+      "romanization": "pibu",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "화장품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 58,
+      "vocab_key": "maseukeupaek",
+      "korean": "마스크팩",
+      "chinese_traditional": "面膜",
+      "romanization": "maseukeupaek",
+      "pronunciation": "마스크팩 [마스크팩]，팩 的收音 ㄱ 只收口不送氣，唸 maseukeupaek",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "화장품",
+      "example_korean": "얼굴에 마스크팩을 붙여요.",
+      "example_chinese": "把面膜貼在臉上。",
+      "grammar_notes": "얼굴 + 에（場所助詞）+ 마스크팩을 붙여요（붙이다 禮貌形 = 貼上）；얼굴에 連音唸 [얼구레]。",
+      "role": "product"
+    },
+    {
+      "vocabulary_id": 59,
+      "vocab_key": "chokchokhada",
+      "korean": "촉촉하다",
+      "chinese_traditional": "水潤",
+      "romanization": "chokchokhada",
+      "pronunciation": "[촉초카다]",
+      "pronunciation_audio": null,
+      "part_of_speech": "형용사",
+      "category": "화장품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 60,
+      "vocab_key": "eolgul",
+      "korean": "얼굴",
+      "chinese_traditional": "臉",
+      "romanization": "eolgul",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "화장품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    },
+    {
+      "vocabulary_id": 61,
+      "vocab_key": "buchida",
+      "korean": "붙이다",
+      "chinese_traditional": "貼上",
+      "romanization": "buchida",
+      "pronunciation": "[부치다]",
+      "pronunciation_audio": null,
+      "part_of_speech": "동사",
+      "category": "화장품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related"
+    }
+  ],
+  "conversations": [
+    {
+      "titleKo": "간식과 화장품",
+      "titleZh": "零食與美妝：一起買",
+      "lines": [
+        {
+          "speaker": "손님",
+          "speakerZh": "客人",
+          "korean": "과자랑 젤리 주세요.",
+          "chinese": "請給我餅乾和軟糖。",
+          "romanization": "gwajarang jelli juseyo"
+        },
+        {
+          "speaker": "점원",
+          "speakerZh": "店員",
+          "korean": "네, 화장품도 필요하세요?",
+          "chinese": "好的，也需要美妝用品嗎？",
+          "romanization": "ne, hwajangpumdo piryohaseyo"
+        },
+        {
+          "speaker": "손님",
+          "speakerZh": "客人",
+          "korean": "선크림 얼마예요?",
+          "chinese": "防曬霜多少錢？",
+          "romanization": "seonkeurim eolmayeyo"
+        },
+        {
+          "speaker": "점원",
+          "speakerZh": "店員",
+          "korean": "만 오천 원이에요.",
+          "chinese": "15,000 韓元。",
+          "romanization": "man ocheon wonieyo"
+        }
+      ],
+      "note": "과자랑 = 餅乾和…（-이랑 口語的「和」）；필요하세요? = 需要嗎？結帳時店員常問。만 오천 = 一萬五千，韓文數字以 만（萬）為單位。"
+    }
+  ],
+  "grammar": [
+    {
+      "product_id": "gwaja",
+      "sentence_korean": "과자 한 봉지 주세요.",
+      "grammar": "한 봉지 = 一包（봉지 是數袋裝的量詞）；주세요 = 請給我，購物萬用句尾。",
+      "scenario": "在零食區或便利商店買餅乾時就這樣說。"
+    },
+    {
+      "product_id": "chokollit",
+      "sentence_korean": "초콜릿이 달콤해요.",
+      "grammar": "초콜릿 + 이（主詞助詞，字尾有收音用 이）+ 달콤해요（달콤하다 禮貌形）；초콜릿이 連音唸 [초콜리시]。",
+      "scenario": "吃巧克力、稱讚甜點好吃時就這樣說。"
+    },
+    {
+      "product_id": "jelli",
+      "sentence_korean": "젤리가 쫄깃해요.",
+      "grammar": "젤리 + 가（主詞助詞，字尾無收音用 가）+ 쫄깃해요（쫄깃하다 禮貌形）。",
+      "scenario": "形容軟糖、年糕這類Q彈口感時就這樣說。"
+    },
+    {
+      "product_id": "ripseutik",
+      "sentence_korean": "립스틱 색깔이 예뻐요.",
+      "grammar": "립스틱 색깔 = 口紅的顏色；예쁘다（漂亮）→ 예뻐요。색깔이 連音唸 [색까리]。",
+      "scenario": "在美妝櫃試色、稱讚口紅顏色時就這樣說。"
+    },
+    {
+      "product_id": "seonkeurim",
+      "sentence_korean": "선크림을 발라야 해요.",
+      "grammar": "선크림 + 을（受詞助詞）+ 발라야 해요（바르다 + -아/어야 해요 = 必須、得做）。",
+      "scenario": "出門前提醒自己或家人擦防曬時就這樣說。"
+    },
+    {
+      "product_id": "maseukeupaek",
+      "sentence_korean": "얼굴에 마스크팩을 붙여요.",
+      "grammar": "얼굴 + 에（場所助詞）+ 마스크팩을 붙여요（붙이다 禮貌形 = 貼上）；얼굴에 連音唸 [얼구레]。",
+      "scenario": "保養時間、說明敷面膜步驟時就這樣說。"
+    }
+  ],
+  "pronunciation": [
+    {
+      "text": "과자",
+      "audio": null,
+      "note": "과자 [과자]，과 的 ㅘ 是「wa」音，唸 gwaja"
+    },
+    {
+      "text": "과자 한 봉지 주세요.",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "초콜릿",
+      "audio": null,
+      "note": "초콜릿 [초콜맅]，字尾 ㅅ 收音唸 ㄷ 的音，唸 chokollit"
+    },
+    {
+      "text": "초콜릿이 달콤해요.",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "젤리",
+      "audio": null,
+      "note": "젤리 [젤리]，젤 的收音 ㄹ 接 리，兩個 ㄹ 連著唸 jelli"
+    },
+    {
+      "text": "젤리가 쫄깃해요.",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "립스틱",
+      "audio": null,
+      "note": "립스틱 [립쓰틱]，스 的 ㅅ 緊音化唸 [쓰]，唸 ripseutik"
+    },
+    {
+      "text": "립스틱 색깔이 예뻐요.",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "선크림",
+      "audio": null,
+      "note": "선크림 [선크림]，선 的收音 ㄴ 輕輕收住，唸 seonkeurim"
+    },
+    {
+      "text": "선크림을 발라야 해요.",
+      "audio": null,
+      "note": null
+    },
+    {
+      "text": "마스크팩",
+      "audio": null,
+      "note": "마스크팩 [마스크팩]，팩 的收音 ㄱ 只收口不送氣，唸 maseukeupaek"
+    },
+    {
+      "text": "얼굴에 마스크팩을 붙여요.",
+      "audio": null,
+      "note": null
+    }
+  ],
+  "quiz": [],
+  "source_metadata": {
+    "origin": "Catalog expansion lesson added 2026-12-18 at user request: three snacks (과자/초콜릿/젤리) and three beauty products (립스틱/선크림/마스크팩) joining the Complete DM before the first biweekly edition.",
+    "price_policy": "All prices are fictional teaching prices (教學示範價); no verified promotion is claimed.",
+    "image_sources": [
+      {
+        "product_id": "gwaja",
+        "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "chokollit",
+        "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "jelli",
+        "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "ripseutik",
+        "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "seonkeurim",
+        "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      },
+      {
+        "product_id": "maseukeupaek",
+        "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+        "rights_status": "generated_for_this_app"
+      }
+    ]
+  },
+  "created_at": "2026-12-18T07:19:00.000Z",
+  "content_hash": "64ce801457882944cd2c8b899e04c3f5c1a8a981e3dc46faf9a9378498ee4a6b"
+}

@@ -424,7 +424,12 @@ function renderDMSections(lesson, manifest, base, now = new Date()) {
 }
 
 function sortLessonsDesc(lessons) {
-  return [...(lessons || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  /* Newest first; same-date lessons keep reverse index order (the index
+     appends, so a later entry is the newer lesson — e.g. two catalog
+     expansion lessons on 2026-12-18). */
+  return (lessons || []).map((l, i) => ({ l, i }))
+    .sort((a, b) => String(b.l.date).localeCompare(String(a.l.date)) || b.i - a.i)
+    .map(x => x.l);
 }
 
 
@@ -1092,6 +1097,96 @@ const PRODUCT_LESSON_LINES = {
       { speaker: "점원", speakerZh: "店員", korean: "네, 같이 드릴게요.", chinese: "有，一起給您。", romanization: "ne, gachi deurilgeyo" }
     ],
     dialogueNote: "타다 騎自行車、搭公車都用；數自行車和汽車一樣用量詞 대。"
+  },
+  gwaja: {
+    examples: [
+      { korean: "과자 한 봉지 주세요.", chinese: "請給我一包餅乾。", romanization: "gwaja han bongji juseyo", note: "한 봉지 = 一包（봉지 數袋裝的量詞）；주세요 = 請給我。" },
+      { korean: "과자가 바삭해요.", chinese: "餅乾很酥脆。", romanization: "gwajaga basakhaeyo", note: "바삭하다（酥脆）→ 바삭해요；形容餅乾、炸雞都好用。" },
+      { korean: "간식으로 과자를 먹어요.", chinese: "把餅乾當零食吃。", romanization: "gansigeuro gwajareul meogeoyo", note: "간식 = 零食、點心；-으로 = 當作、以…身分。" }
+    ],
+    dialogueTitle: "買餅乾：要酥脆的",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "과자 있어요?", chinese: "有餅乾嗎？", romanization: "gwaja isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 바삭한 과자예요.", chinese: "有，是酥脆的餅乾。", romanization: "ne, basakhan gwajayeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "한 봉지 주세요.", chinese: "請給我一包。", romanization: "han bongji juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "과자 泛指餅乾類零食；數袋裝用量詞 봉지。간식 是零食、點心的總稱。"
+  },
+  chokollit: {
+    examples: [
+      { korean: "초콜릿이 달콤해요.", chinese: "巧克力甜滋滋的。", romanization: "chokollisi dalkomhaeyo", note: "달콤하다（甜滋滋）→ 달콤해요；초콜릿이 連音唸 [초콜리시]。" },
+      { korean: "초콜릿을 선물로 줘요.", chinese: "把巧克力當禮物送人。", romanization: "chokolliseul seonmullo jwoyo", note: "선물 = 禮物；-로 = 當作；주다（給）→ 줘요。" },
+      { korean: "카카오 맛이 진해요.", chinese: "可可味很濃。", romanization: "kakao masi jinhaeyo", note: "카카오 = 可可；맛 = 味道；진하다 = 濃。" }
+    ],
+    dialogueTitle: "買巧克力：要送禮",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "초콜릿 주세요.", chinese: "請給我巧克力。", romanization: "chokollit juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "선물용이에요?", chinese: "是要送禮的嗎？", romanization: "seonmullyongieyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "네, 포장해 주세요.", chinese: "是的，請幫我包裝。", romanization: "ne, pojanghae juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 알겠어요.", chinese: "好的，知道了。", romanization: "ne, algesseoyo" }
+    ],
+    dialogueNote: "-용 = 用的、專用的（선물용 = 送禮用）；포장해 주세요 = 請幫我包裝，買禮物時很好用。"
+  },
+  jelli: {
+    examples: [
+      { korean: "젤리가 쫄깃해요.", chinese: "軟糖很Q彈。", romanization: "jelliga jjolgitaeyo", note: "쫄깃하다（Q彈）→ 쫄깃해요；形容年糕、軟糖的口感。" },
+      { korean: "과일 젤리 주세요.", chinese: "請給我水果軟糖。", romanization: "gwail jelli juseyo", note: "과일 = 水果；口味放商品名前就可以。" },
+      { korean: "젤리를 씹어 먹어요.", chinese: "嚼著軟糖吃。", romanization: "jellireul ssibeo meogeoyo", note: "씹다（嚼）→ 씹어；-아/어 먹어요 = 做來吃。씹다 唸 [씹따]。" }
+    ],
+    dialogueTitle: "買軟糖：什麼口味",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "젤리 있어요?", chinese: "有軟糖嗎？", romanization: "jelli isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 과일 맛이에요.", chinese: "有，是水果口味的。", romanization: "ne, gwail masieyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "쫄깃해요?", chinese: "Q彈嗎？", romanization: "jjolgitaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 아주 쫄깃해요.", chinese: "是的，非常Q彈。", romanization: "ne, aju jjolgitaeyo" }
+    ],
+    dialogueNote: "맛 = 口味、味道（과일 맛 = 水果口味）；韓國超商軟糖口味很多，포도（葡萄）最經典。"
+  },
+  ripseutik: {
+    examples: [
+      { korean: "립스틱 색깔이 예뻐요.", chinese: "口紅的顏色很漂亮。", romanization: "ripseutik saekkkari yeppeoyo", note: "색깔 = 顏色；예쁘다（漂亮）→ 예뻐요。색깔이 連音唸 [색까리]。" },
+      { korean: "거울을 봐요.", chinese: "照鏡子。", romanization: "geoureul bwayo", note: "거울 = 鏡子；보다（看）→ 봐요。거울을 連音唸 [거우를]。" },
+      { korean: "입술이 건조해요.", chinese: "嘴唇很乾。", romanization: "ipsuri geonjohayo", note: "입술 = 嘴唇；건조하다 = 乾燥。입술이 連音唸 [입수리]。" }
+    ],
+    dialogueTitle: "買口紅：試顏色",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "립스틱 있어요?", chinese: "有口紅嗎？", romanization: "ripseutik isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 어떤 색깔 좋아하세요?", chinese: "有，您喜歡什麼顏色？", romanization: "ne, eotteon saekkkal joahaseyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "빨간색 주세요.", chinese: "請給我紅色的。", romanization: "ppalgansaek juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "거울 보세요.", chinese: "請照鏡子看看。", romanization: "geoul boseyo" }
+    ],
+    dialogueNote: "어떤 = 哪種、什麼樣的；빨간색 = 紅色。화장품 是化妝品總稱，韓國美妝很出名。"
+  },
+  seonkeurim: {
+    examples: [
+      { korean: "선크림을 발라야 해요.", chinese: "要擦防曬霜。", romanization: "seonkeurimeul baraya haeyo", note: "바르다（塗抹）+ -아/어야 해요 = 必須、得做。" },
+      { korean: "햇빛이 강해요.", chinese: "陽光很強。", romanization: "haetbisi ganghaeyo", note: "햇빛 = 陽光；강하다 = 強。햇빛 唸 [햇삗]、햇빛이 連音 [햇비시]。" },
+      { korean: "피부가 하얘요.", chinese: "皮膚很白。", romanization: "pibuga hayaeyo", note: "피부 = 皮膚；하얗다（白）→ 하얘요。" }
+    ],
+    dialogueTitle: "買防曬霜：夏天必備",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "선크림 주세요.", chinese: "請給我防曬霜。", romanization: "seonkeurim juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "햇빛이 강해서 필요해요.", chinese: "陽光很強，所以需要喔。", romanization: "haetbisi ganghaeseo piryohaeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "피부에 좋아요?", chinese: "對皮膚好嗎？", romanization: "pibue joayo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 순해요.", chinese: "是的，很溫和。", romanization: "ne, sunhaeyo" }
+    ],
+    dialogueNote: "바르다 擦防曬、擦保養品、塗口紅都用；-아서/어서 = 因為（강해서 = 因為很強）。"
+  },
+  maseukeupaek: {
+    examples: [
+      { korean: "얼굴에 마스크팩을 붙여요.", chinese: "把面膜貼在臉上。", romanization: "eolgure maseukeupaegeul buchyeoyo", note: "얼굴 = 臉；붙이다（貼上）→ 붙여요。얼굴에 連音唸 [얼구레]。" },
+      { korean: "피부가 촉촉해요.", chinese: "皮膚很水潤。", romanization: "pibuga chokchokhaeyo", note: "촉촉하다（水潤）→ 촉촉해요；保養品廣告最常聽到的詞。" },
+      { korean: "마스크팩 한 장 주세요.", chinese: "請給我一片面膜。", romanization: "maseukeupaek han jang juseyo", note: "한 장 = 一片（장 數薄片的量詞，紙、面膜都用）。" }
+    ],
+    dialogueTitle: "買面膜：幾片",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "마스크팩 있어요?", chinese: "有面膜嗎？", romanization: "maseukeupaek isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 몇 장 필요하세요?", chinese: "有，需要幾片？", romanization: "ne, myeot jang piryohaseyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "열 장 주세요.", chinese: "請給我十片。", romanization: "yeol jang juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "數面膜、紙張用量詞 장（一片 = 한 장、十片 = 열 장）；韓國面膜常一片一片賣。"
   }
 };
 /* Quiz rules (2026-12-18 user spec): exactly 10 questions, 10 points

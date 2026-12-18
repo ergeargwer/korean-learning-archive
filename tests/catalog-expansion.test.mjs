@@ -1,8 +1,9 @@
-// Catalog expansion tests (2026-12-18 user spec): fill missing product
-// images (samgyeopsal/hoppang AI images) and add six new product types
-// to the Complete DM — the store sells everything, houses and cars
-// included. Complete DM fallback goes 3 -> 9 products before the first
-// biweekly edition (2026-12-21); daily special stays <= 3.
+// Catalog expansion tests (2026-12-18 user specs): fill missing product
+// images (samgyeopsal/hoppang AI images), add six new product types
+// (the store sells everything, houses and cars included), then add
+// three snacks + three beauty products. Complete DM fallback goes
+// 3 -> 9 -> 15 products before the first biweekly edition
+// (2026-12-21); daily special stays <= 3.
 // Run: node --test tests/catalog-expansion.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -19,7 +20,7 @@ vm.runInContext(pure + `
 ;this.__api = { buildCanonicalRegistry, buildDailySnapshot,
   buildCompleteCatalog, buildProductLesson, renderDMFormat,
   renderEditionBanner, selectCompleteEntries, imageSources,
-  aiImageOverride, validateEdition };`, ctx);
+  aiImageOverride, validateEdition, sortLessonsDesc };`, ctx);
 const api = ctx.__api;
 const plain = v => JSON.parse(JSON.stringify(v));
 const BASE = "https://raw.githubusercontent.com/ergeargwer/korean-learning-archive/main/";
@@ -31,26 +32,40 @@ const lessons = index.lessons.map(e =>
 const registry = api.buildCanonicalRegistry(lessons);
 const catalog = api.buildCompleteCatalog(lessons, registry);
 const NEW_IDS = ["jip", "jadongcha", "naengjanggo", "sopa", "undonghwa", "jajeongeo"];
+const SNACK_IDS = ["gwaja", "chokollit", "jelli"];
+const BEAUTY_IDS = ["ripseutik", "seonkeurim", "maseukeupaek"];
+const EXPANSION_IDS = [...NEW_IDS, ...SNACK_IDS, ...BEAUTY_IDS];
 
-test("complete DM fallback shows 9 products incl. six new types", () => {
-  assert.equal(catalog.length, 9);
+test("complete DM fallback shows 15 products incl. snacks + beauty", () => {
+  assert.equal(catalog.length, 15);
   const ids = catalog.map(e => e.product_id);
-  for (const id of [...NEW_IDS, "gamgyul", "samgyeopsal", "hoppang"])
+  for (const id of [...EXPANSION_IDS, "gamgyul", "samgyeopsal", "hoppang"])
     assert.ok(ids.includes(id), id);
   const cats = NEW_IDS.map(id =>
     catalog.find(e => e.product_id === id).categoryKo);
   assert.equal(new Set(cats).size, 6, "six distinct categories: " + cats);
   assert.ok(cats.includes("주거") && cats.includes("자동차"),
     "house and car included");
+  for (const id of SNACK_IDS) {
+    const e = catalog.find(x => x.product_id === id);
+    assert.equal(e.categoryKo, "간식", id + " snack category");
+    assert.equal(e.categoryZh, "零食", id + " snack category zh");
+  }
+  for (const id of BEAUTY_IDS) {
+    const e = catalog.find(x => x.product_id === id);
+    assert.equal(e.categoryKo, "화장품", id + " beauty category");
+    assert.equal(e.categoryZh, "美妝", id + " beauty category zh");
+  }
   const selection = api.selectCompleteEntries([], catalog, "2026-12-18", "");
   assert.equal(selection.isFallback, true);
-  assert.equal(selection.entries.length, 9);
-  assert.ok(api.renderEditionBanner(selection).includes("目前 9件"),
+  assert.equal(selection.entries.length, 15);
+  assert.ok(api.renderEditionBanner(selection).includes("目前 15件"),
     "banner count updated");
   const dm = api.renderDMFormat(selection.entries, null, BASE, NOW);
-  assert.ok(dm.includes('data-count="9"'));
-  assert.equal((dm.match(/class="pcard"/g) || []).length, 9);
-  for (const ko of ["집", "자동차", "냉장고", "소파", "운동화", "자전거"])
+  assert.ok(dm.includes('data-count="15"'));
+  assert.equal((dm.match(/class="pcard"/g) || []).length, 15);
+  for (const ko of ["집", "자동차", "냉장고", "소파", "운동화", "자전거",
+    "과자", "초콜릿", "젤리", "립스틱", "선크림", "마스크팩"])
     assert.ok(dm.includes(ko), ko);
 });
 
@@ -64,10 +79,10 @@ test("backfilled + new products render repo images, never placeholders", () => {
     const rel = srcs[0].slice(BASE.length);
     assert.ok(existsSync(new URL(rel, root)), "image file exists: " + rel);
   }
-  for (const id of ["samgyeopsal", "hoppang", ...NEW_IDS])
+  for (const id of ["samgyeopsal", "hoppang", ...EXPANSION_IDS])
     assert.ok(existsSync(new URL("assets/products/" + id + ".jpg", root)), id);
   const dm = api.renderDMFormat(catalog, null, BASE, NOW);
-  assert.equal((dm.match(/<img/g) || []).length, 9, "9 imgs");
+  assert.equal((dm.match(/<img/g) || []).length, 15, "15 imgs");
   assert.ok(!dm.includes('class="placeholder"'), "no placeholder cards");
   // AI override only for the two backfilled products
   assert.equal(api.aiImageOverride({ id: "samgyeopsal" }),
@@ -78,8 +93,8 @@ test("backfilled + new products render repo images, never placeholders", () => {
 test("each new product: full content, curated lesson, 10-question quiz", () => {
   const allContents = Object.values(registry.products)
     .map(r => r.versions[r.current_version]);
-  assert.equal(allContents.length, 9);
-  for (const id of NEW_IDS) {
+  assert.equal(allContents.length, 15);
+  for (const id of EXPANSION_IDS) {
     const content = allContents.find(c => c.product_id === id);
     assert.ok(content.korean && content.chinese_traditional &&
       content.romanization && content.description, id);
@@ -109,9 +124,10 @@ test("each new product: full content, curated lesson, 10-question quiz", () => {
 });
 
 test("daily special stays <= 3 rotating picks from the newest lesson", () => {
-  const newest = [...lessons].sort((a, b) =>
-    String(b.lesson_date).localeCompare(String(a.lesson_date)))[0];
-  assert.equal(newest.lesson_id, "love-mart-everything-01");
+  const newestEntry = api.sortLessonsDesc(index.lessons)[0];
+  assert.equal(newestEntry.lesson_id, "love-mart-snacks-beauty-01",
+    "same-date tie: later index entry is the newer lesson");
+  const newest = lessons.find(l => l.lesson_id === newestEntry.lesson_id);
   const day1 = api.buildDailySnapshot(newest, registry, { date: "2026-12-18" });
   const day2 = api.buildDailySnapshot(newest, registry, { date: "2026-12-19" });
   assert.equal(day1.entries.length, 3);
@@ -120,7 +136,7 @@ test("daily special stays <= 3 rotating picks from the newest lesson", () => {
     plain(day2.entries.map(e => e.product_id)), "daily picks rotate");
 });
 
-test("archived 2026-12-17 snapshot untouched; edition rules unchanged", () => {
+test("archived snapshots untouched; edition rules unchanged", () => {
   const sha = rel => createHash("sha256")
     .update(readFileSync(new URL(rel, root))).digest("hex");
   assert.equal(sha("lessons/2026/12/2026-12-17/lesson.json"),
@@ -129,12 +145,24 @@ test("archived 2026-12-17 snapshot untouched; edition rules unchanged", () => {
     "faec99fff7ab9cba29f6a75ce29bcd40305e974bfff0cf54f8403ff5e6521b4f");
   assert.equal(sha("lessons/2026/12/2026-12-17/manifest.json"),
     "ec56c2d8b61668c013307373ab0394991c0bec969c1581aa5f11af877924d242");
-  // a 9-product "edition" is still rejected (25-30 required)
+  assert.equal(sha("lessons/2026/12/2026-12-18/lesson.json"),
+    "f4be3f3b45201dd3c77cd1ef237ba8c0b4edeedbb176c3a4c1cee9ad1e6c7f47");
+  assert.equal(sha("lessons/2026/12/2026-12-18/lesson.md"),
+    "b44b36bca0b559c5c54f5c2e33c42e31a306c9ff9dbe94c559cae11e2cfc39fd");
+  assert.equal(sha("lessons/2026/12/2026-12-18/manifest.json"),
+    "d58df7e68549685f7fdeb4712532b6cc70cc880d2e7a3b400b588ddebdd57826");
+  // pre-existing canonical versions unchanged by the expansion
+  const versions = Object.fromEntries(Object.values(registry.products)
+    .map(r => [r.product_id, r.current_version]));
+  assert.equal(versions.gamgyul, "1.0.0+38c9f4734039");
+  assert.equal(versions.jip, "1.0.0+880a7a7489cc");
+  assert.equal(versions.jajeongeo, "1.0.0+fdc883d76ef5");
+  // a 15-product "edition" is still rejected (25-30 required)
   const bad = api.validateEdition({
     edition_id: "edition-2026-12-21", publish_date: "2026-12-21",
     valid_from: "2026-12-21", valid_until: "2027-01-03",
-    theme_ko: "x", theme_zh: "x", product_count: 9,
+    theme_ko: "x", theme_zh: "x", product_count: 15,
     entries: catalog.map((e, i) => ({ ...plain(e), display_order: i }))
   }, registry);
-  assert.equal(bad.ok, false, "9-product edition rejected");
+  assert.equal(bad.ok, false, "15-product edition rejected");
 });

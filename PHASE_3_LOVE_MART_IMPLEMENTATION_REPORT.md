@@ -423,3 +423,47 @@ rejected; 2 viewer image/attribution tests updated for the AI override).
 NOT VERIFIED: in-browser viewing of the 9 cards/images and
 390/768/1440px layout (no browser in this environment); images were
 visually checked as files (subject correct, no text/brands/people).
+
+### Catalog expansion: three snacks + three beauty products (2026-12-18)
+
+User spec: 「新增零食及美妝商品各3個」. Before the first biweekly
+edition (2026-12-21), the Complete DM fallback catalog grows 9 → 15.
+
+- New archived lesson `lessons/2026/12/2026-12-18-snacks-beauty/`
+  (`love-mart-snacks-beauty-01`, 간식과 화장품 · 零食與美妝; separate
+  directory because 2026-12-18 already holds the everything lesson,
+  same pattern: lesson.json/lesson.md/manifest.json, content_hash per
+  runbook algorithm). Snacks （간식/零食）: 과자 餅乾零食 (1봉지,
+  1,500원), 초콜릿 巧克力 (1개, 2,000원), 젤리 軟糖 (1봉지,
+  1,200원). Beauty （화장품/美妝）: 립스틱 口紅 (1개, 12,000원),
+  선크림 防曬霜 (1개, 15,000원), 마스크팩 面膜 (1장 — 장 is the
+  natural counter for sheet masks, 1,000원). All prices 教學示範價.
+- Each product: full canonical content (romanization, pronunciation,
+  description, 3 related words, practical sentence + grammar +
+  scenario), curated examples/dialogue in `PRODUCT_LESSON_LINES`, the
+  fixed 10-question quiz / Korean speech / 100-point stamp flow, and
+  its own AI-generated product image
+  (`assets/products/{gwaja,chokollit,jelli,ripseutik,seonkeurim,maseukeupaek}.jpg`,
+  800px wide JPEG, visually checked: subject correct, no
+  text/brands/people; detail pages label 「圖片來源：AI 生成示意圖」).
+- Index (3 lessons), vocabulary index (ids 38–61, total 61) and
+  canonical index (15 products) regenerated; pre-existing entries and
+  canonical versions verified unchanged, archived 2026-12-17 and
+  2026-12-18 snapshots SHA-256 unchanged.
+- `sortLessonsDesc` now breaks same-date ties by reverse index order
+  (index appends, so the later entry is newer), making the
+  snacks/beauty lesson the Daily Special source; it still rotates
+  exactly 3 picks per day. Edition validation unchanged (25–30,
+  anchor Mondays; `build-edition` rejects this 6-product lesson).
+
+Evidence: `node --test tests/*.test.mjs` → **59/59 PASS**
+(catalog-expansion assertions extended: 15-product fallback + banner
+目前 15件， snack/beauty categories 3+3, repo images exist and render
+as `<img>` not placeholder, per-product curated lesson + exactly-10
+quiz with unique options/answers across all 12 expansion products,
+daily ≤3 rotation from the newest lesson, both archived snapshots SHA
+unchanged + old canonical versions unchanged + 15-product edition
+rejected).
+NOT VERIFIED: in-browser viewing of the 15 cards/images and
+390/768/1440px layout (no browser in this environment); images were
+visually checked as files.

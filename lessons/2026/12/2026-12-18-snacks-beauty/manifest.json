@@ -1,0 +1,88 @@
+{
+  "lesson_id": "love-mart-snacks-beauty-01",
+  "lesson_date": "2026-12-18",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "content_hash": "64ce801457882944cd2c8b899e04c3f5c1a8a981e3dc46faf9a9378498ee4a6b",
+  "created_at": "2026-12-18T07:19:00.000Z",
+  "files": [
+    {
+      "path": "lessons/2026/12/2026-12-18-snacks-beauty/lesson.json",
+      "mime_type": "application/json",
+      "size_bytes": 27514,
+      "sha256": "634d2ba6b9957ec1ea5ab0542581f26701a4c70649cb28374e6eb30af9cf0993",
+      "purpose": "lesson_snapshot"
+    },
+    {
+      "path": "lessons/2026/12/2026-12-18-snacks-beauty/lesson.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 7410,
+      "sha256": "e13a602eb45758019daf2222abc79a0ce8e929c467b1cd8fba20c19215c22067",
+      "purpose": "lesson_markdown"
+    }
+  ],
+  "media": [
+    {
+      "path": "assets/products/gwaja.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 125129,
+      "sha256": "f7608cabc46943ec821e6f288fb8cda8db0aa56be2cad61390a0a93ace12eeac",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/chokollit.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 129008,
+      "sha256": "37d3e7c4c52d80b9cb7cc978275a0af28820e8a8567700cc43dd11b0ecc926cd",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/jelli.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 190143,
+      "sha256": "f332f3bdb2be526a831896edd63a2f44ad126614f62d7b4afb40838b72e43f05",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/ripseutik.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 87389,
+      "sha256": "31b9c1735b1d615defbae66d24b2b1d3c56e3d71debd96c64af71237726865a8",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/seonkeurim.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 124446,
+      "sha256": "b35992c440ca20486d20d20504f19196cecf07a0007af49d8f65f032c59daff9",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/maseukeupaek.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 69150,
+      "sha256": "961aba642ed649aaf888a70c8b5f6d02caf52d2be019febded6264fce7b5bbe3",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    }
+  ],
+  "warnings": [],
+  "media_total_bytes": 725265
+}
