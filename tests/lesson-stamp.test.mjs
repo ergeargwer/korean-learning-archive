@@ -12,7 +12,7 @@ const pure = html.split("/*PURE-START*/")[1].split("/*PURE-END*/")[0];
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(pure + `\n;this.__api = { buildCanonicalRegistry,
-  buildDailySnapshot, buildCompleteCatalog, resolveLearningContent,
+  buildCompleteCatalog, resolveLearningContent,
   buildProductLesson, renderProductLessonHTML, renderCanonicalDetail,
   speechPlan, parseStamps, awardStamp, redeemMessage, renderStampCard,
   stampCount, stampProgressText, stampButtonLabel,
@@ -30,7 +30,7 @@ const BASE = "https://raw.githubusercontent.com/ergeargwer/korean-learning-archi
 const NOW = new Date("2026-12-18T00:00:00+08:00");
 
 const registry = api.buildCanonicalRegistry([lesson]);
-const daily = api.buildDailySnapshot(lesson, registry);
+const daily = { entries: api.buildCompleteCatalog([lesson], registry) };
 const complete = api.buildCompleteCatalog([lesson], registry);
 const allContents = Object.values(registry.products).map(r => r.versions[r.current_version]);
 const lessonFor = ref => api.buildProductLesson(
@@ -80,7 +80,7 @@ test("lesson generation is deterministic", () => {
     assert.deepEqual(plain(lessonFor(ref)), plain(lessonFor(ref)));
 });
 
-test("Complete DM and Daily DM teaching content is identical", () => {
+test("Complete DM teaching content is canonical-identical", () => {
   for (const d of daily.entries) {
     const c = complete.find(e => e.product_id === d.product_id);
     assert.deepEqual(plain(lessonFor(d)), plain(lessonFor(c)), d.product_id);

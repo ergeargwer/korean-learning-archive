@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "總 DM 雙週版次 snapshot: display information + canonical learning_content_id/version references only. Learning content itself lives in the canonical registry (sourced from the edition Monday's archived lesson snapshot) and must never be copied into entries. See BIWEEKLY_DM_RUNBOOK.md.",
+  "description": "總 DM 雙週版次 snapshot: display information + canonical learning_content_id/version references only. Learning content itself lives in the canonical registry (sourced from the archived lesson snapshots) and must never be copied into entries. See BIWEEKLY_DM_RUNBOOK.md.",
   "properties": {
     "edition_id": {
       "pattern": "^edition-\\d{4}-\\d{2}-\\d{2}$",

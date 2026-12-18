@@ -1,0 +1,128 @@
+{
+  "lesson_id": "love-mart-catalog-25-01",
+  "lesson_date": "2026-12-18",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "content_hash": "4b1a95a7694c622e6b69eba928ab6aea33eeb496e9cc75a959845346ad0f1f1d",
+  "created_at": "2026-12-18T15:55:00.000Z",
+  "files": [
+    {
+      "path": "lessons/2026/12/2026-12-18-catalog-25/lesson.json",
+      "mime_type": "application/json",
+      "size_bytes": 57242,
+      "sha256": "6685668d5aefdb79cf5372a95e8a798782dea54b954352835d6fb5c872b38633",
+      "purpose": "lesson_snapshot"
+    },
+    {
+      "path": "lessons/2026/12/2026-12-18-catalog-25/lesson.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 15791,
+      "sha256": "63b5fdd80b0cd7ca653234a0259a1ec3b842064e8d1547dd0d358a5c8152ad73",
+      "purpose": "lesson_markdown"
+    }
+  ],
+  "media": [
+    {
+      "path": "assets/products/buldak-bokkeummyeon.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 179810,
+      "sha256": "bfe5ccc0df5ac536441cbd90a34d832f6be4e12e5f6f8e484cf9730fdca37a6a",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/notideu-doneot.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 89526,
+      "sha256": "58b7783725a66f923f558d60af2b3d18373ed8c87d6ae42098db735c7d53cf89",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/medikyubeu-buseuteo-peuro.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 32507,
+      "sha256": "c394f95e8adca90b9e3e75f464584544301cb6c4e2256133afc86c55fd635345",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/taembeorinjeu-peopyum.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 99242,
+      "sha256": "2a8bd2eea0c0def1c7bc877d07c00f8717f26264634e1911dd27c24eb51b9060",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/jenteulmonseuteo-seongeullaseu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 71997,
+      "sha256": "b630a2399e7032e3182489b95f2865a31a857f5280c0117be02243e9dfbfb679",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/gaelleoksi-j-peullip.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 75193,
+      "sha256": "949d1fa8c68a471ed2ca98935f225a554de7a1f248e07fe0b1454cfdb5a063fb",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/seuwichi-2.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 69929,
+      "sha256": "7d02261efa33b71326e44a2c17a4a7443eda8bd59465cdeb85c9d0ccfaed343d",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/jeonggwanjang-hongsamjeong.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 117844,
+      "sha256": "55f859ba4a461ec7ffb2d33ed8a22299f5424ce5f2ab0876a43e32fc36509b08",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/noseupeiseu-nupsi-paeding.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 51041,
+      "sha256": "ce56484570441d9a3999b7c84c3773422cadd58d1435fb5849ca1e926933b42f",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/daiseun-eoeoraep.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 68477,
+      "sha256": "daab2c91c0508cbad9c45f70462a9584c79723d3b15a44d2aee58d0c04c138e1",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    }
+  ],
+  "warnings": [],
+  "media_total_bytes": 855566
+}

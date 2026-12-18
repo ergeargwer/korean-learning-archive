@@ -16,7 +16,7 @@ const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(pure + `\n;this.__api = { canonicalProductId,
   canonicalLearningContentId, extractLearningContent, learningContentVersion,
-  buildCanonicalRegistry, buildDailySnapshot, buildCompleteCatalog,
+  buildCanonicalRegistry, buildCompleteCatalog,
   resolveLearningContent, reviseLearningContent, canonicalIndexDocument,
   renderCanonicalDetail, renderEntrySections, renderDMFormat, renderCard };`, ctx);
 const api = ctx.__api;
@@ -31,7 +31,8 @@ const BASE = "https://raw.githubusercontent.com/ergeargwer/korean-learning-archi
 const NOW = new Date("2026-12-18T00:00:00+08:00");
 
 const registry = api.buildCanonicalRegistry([lesson]);
-const daily = api.buildDailySnapshot(lesson, registry);
+const daily = { selection_date: lesson.lesson_date,
+  entries: api.buildCompleteCatalog([lesson], registry) };
 const complete = api.buildCompleteCatalog([lesson], registry);
 
 test("AC-25: every product has a stable product_id", () => {
@@ -57,7 +58,7 @@ test("AC-26: every product has one canonical learning_content_id", () => {
   assert.equal(new Set(ids).size, ids.length, "content ids unique per product");
 });
 
-test("AC-27/28: Complete DM and Daily Special DM resolve to same content id + version", () => {
+test("AC-27/28: Complete DM entries resolve to same content id + version", () => {
   assert.equal(daily.entries.length, lesson.products.length);
   assert.equal(complete.length, lesson.products.length);
   for (const d of daily.entries) {
@@ -91,7 +92,7 @@ test("AC-33: learning sections identical across both entry points (exact, not vi
   }
 });
 
-test("AC-29: daily snapshot carries display info + reference only, no duplicated learning content", () => {
+test("AC-29: display entry carries display info + reference only, no duplicated learning content", () => {
   const forbidden = ["vocabulary", "related_vocabulary", "related_words", "conversations",
     "grammar", "pronunciation", "pronunciation_notes", "sentence", "example_sentences",
     "audio", "audio_references", "description", "romanization", "learning_content"];
@@ -103,9 +104,9 @@ test("AC-29: daily snapshot carries display info + reference only, no duplicated
       assert.ok(k in e, e.product_id + " missing display field " + k);
   }
   assert.equal(daily.selection_date, lesson.lesson_date);
-  // building a daily snapshot does not create new content versions
+  // building display entries does not create new content versions
   const before = JSON.stringify(Object.values(registry.products).map(r => Object.keys(r.versions)));
-  api.buildDailySnapshot(lesson, registry);
+  api.buildCompleteCatalog([lesson], registry);
   const after = JSON.stringify(Object.values(registry.products).map(r => Object.keys(r.versions)));
   assert.equal(before, after);
 });
@@ -140,8 +141,8 @@ test("cards from both DMs carry the three identifiers for resolution", () => {
         "card markup carries no entry-point marker: format is entry-point-independent");
     }
   }
-  assert.ok(html.includes('id="modeDaily"') && html.includes('id="modeComplete"'),
-    "Complete/Daily toggle shipped");
+  assert.ok(!html.includes('id="modeDaily"') && !html.includes("每日精選"),
+    "no daily DM shipped (removed 2026-12-18)");
   assert.ok(html.includes("resolveLearningContent(registry, ref)"),
     "single resolution path in DOM glue");
 });
@@ -164,17 +165,17 @@ test("AC-30/31: revision creates new version, historical snapshot stays reproduc
   assert.deepEqual(plain(rec.source_lessons.map(s => s.lesson_id)),
     ["sample-winter-01", "sample-winter-02"]);
 
-  // Historical daily snapshot (created from lesson 1) still resolves the
+  // Historical display entry (created from lesson 1) still resolves the
   // version it recorded, unchanged by the later revision.
   const reg1 = api.buildCanonicalRegistry([lesson]);
-  const historical = api.buildDailySnapshot(lesson, reg1).entries
+  const historical = api.buildCompleteCatalog([lesson], reg1)
     .find(e => e.product_id === "gamgyul");
   const resolvedHistorical = api.resolveLearningContent(reg2, historical);
   assert.equal(resolvedHistorical.learning_content_version, historical.learning_content_version);
   assert.equal(resolvedHistorical.description, lesson.products[0].description);
 
-  // Current Daily (lesson 2) and Complete agree on the new published version.
-  const daily2 = api.buildDailySnapshot(lesson2, reg2).entries[0];
+  // Current entries (lesson 2) and Complete agree on the new version.
+  const daily2 = api.buildCompleteCatalog([lesson2], reg2)[0];
   const complete2 = api.buildCompleteCatalog([lesson, lesson2], reg2)
     .find(e => e.product_id === "gamgyul");
   assert.equal(daily2.learning_content_version, complete2.learning_content_version);
@@ -182,7 +183,7 @@ test("AC-30/31: revision creates new version, historical snapshot stays reproduc
   assert.notEqual(daily2.learning_content_version, historical.learning_content_version);
   assert.equal(api.resolveLearningContent(reg2, daily2).description,
     "修訂版說明：濟州柑橘產季更新。");
-  assert.equal(daily2.price, 8500, "daily display price may change without touching content identity");
+  assert.equal(daily2.price, 8500, "display price may change without touching content identity");
 });
 
 test("AC-30: reviseLearningContent adds a version without destroying history", () => {
@@ -243,7 +244,7 @@ const cardOf = (htmlCards, productId) => {
   return m[0];
 };
 
-test("DM format: same product card is byte-identical in Complete DM and Daily Special DM", () => {
+test("DM format: same product card is byte-identical across collections", () => {
   const dailyHtml = api.renderDMFormat(daily.entries, manifest, BASE, NOW);
   const completeHtml = api.renderDMFormat(complete, manifest, BASE, NOW);
   for (const d of daily.entries)
@@ -275,7 +276,7 @@ test("DM format: card format does not change with collection size or order", () 
   const inDaily = cardOf(api.renderDMFormat(daily.entries, manifest, BASE, NOW),
     daily.entries[1].product_id);
   assert.equal(cardOf(single, daily.entries[1].product_id), inDaily,
-    "same card alone in a daily DM as among the day's products");
+    "same card alone as among the collection");
   // reversed collection order: category color and card bytes unchanged
   const reversed = api.renderDMFormat([...daily.entries].reverse(), manifest, BASE, NOW);
   const dailyHtml = api.renderDMFormat(daily.entries, manifest, BASE, NOW);
@@ -284,9 +285,9 @@ test("DM format: card format does not change with collection size or order", () 
       d.product_id + " card unchanged by collection order");
 });
 
-test("DM format: both entry points ship through the one renderDMFormat path", () => {
-  assert.ok(html.includes("renderEntrySections(entries, currentManifest, BASE)"),
-    "DOM glue renders both modes via renderEntrySections");
+test("DM format: Complete DM ships through the one renderDMFormat path", () => {
+  assert.ok(html.includes("renderEntrySections(selection.entries, currentManifest, BASE)"),
+    "DOM glue renders Complete DM via renderEntrySections");
   assert.ok(html.includes("function renderDMFormat("), "single format function shipped");
   assert.equal((html.match(/class="dm-grid/g) || []).length, 1,
     "exactly one DM grid markup site in shipped code");

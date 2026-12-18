@@ -6,10 +6,13 @@
 // Usage:
 //   node scripts/build-edition.mjs --lesson <lesson_id> \
 //     --theme-ko "겨울 장보기" --theme-zh "冬天逛超市" [--date YYYY-MM-DD]
+//   node scripts/build-edition.mjs --catalog --date YYYY-MM-DD \
+//     --theme-ko "겨울 장보기" --theme-zh "冬天逛超市"
 //
 // --date defaults to the lesson_date and must be a biweekly publish
-// Monday (anchor 2026-12-21, every 14 days). The lesson must contain
-// 25-30 products. An existing edition file is immutable: re-running
+// Friday (anchor 2026-12-18, every 14 days). The lesson (or, with
+// --catalog, the complete catalog across archived lessons) must
+// contain 25-30 products. An existing edition file is immutable: re-running
 // with identical output is a no-op, different output is refused.
 // See BIWEEKLY_DM_RUNBOOK.md.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -17,10 +20,13 @@ import vm from "node:vm";
 
 const root = new URL("../", import.meta.url);
 const args = {};
-for (let i = 2; i < process.argv.length; i += 2)
-  args[process.argv[i].replace(/^--/, "")] = process.argv[i + 1];
-if (!args.lesson || !args["theme-ko"] || !args["theme-zh"]) {
-  console.error("usage: node scripts/build-edition.mjs --lesson <lesson_id> " +
+for (let i = 2; i < process.argv.length; i++) {
+  const key = process.argv[i].replace(/^--/, "");
+  if (key === "catalog") { args.catalog = true; continue; }
+  args[key] = process.argv[++i];
+}
+if ((!args.lesson && !("catalog" in args)) || !args["theme-ko"] || !args["theme-zh"]) {
+  console.error("usage: node scripts/build-edition.mjs (--lesson <lesson_id> | --catalog) " +
     "--theme-ko <韓文主題> --theme-zh <繁中主題> [--date YYYY-MM-DD]");
   process.exit(2);
 }
@@ -30,23 +36,31 @@ const pure = html.split("/*PURE-START*/")[1].split("/*PURE-END*/")[0];
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(pure + `\n;this.__api = { buildCanonicalRegistry,
-  buildEditionSnapshot, validateEdition, validateEditionIndex,
+  buildEditionSnapshot, buildCompleteCatalog, validateEdition, validateEditionIndex,
   editionPeriodLabel };`, ctx);
 const api = ctx.__api;
 
 const index = JSON.parse(readFileSync(new URL("index.json", root), "utf8"));
 const lessons = index.lessons.map(e =>
   JSON.parse(readFileSync(new URL(e.lesson_url, root), "utf8")));
-const lesson = lessons.find(l => l.lesson_id === args.lesson);
-if (!lesson) {
+const lesson = args.lesson
+  ? lessons.find(l => l.lesson_id === args.lesson) : null;
+if (args.lesson && !lesson) {
   console.error("lesson_id not in index.json: " + args.lesson);
   process.exit(1);
 }
-const publishDate = args.date || lesson.lesson_date;
+const publishDate = args.date || (lesson && lesson.lesson_date);
 const registry = api.buildCanonicalRegistry(lessons);
 
 // Throws with every validation error when invalid: nothing is written.
-const edition = api.buildEditionSnapshot({
+const edition = api.buildEditionSnapshot(args.catalog ? {
+  publish_date: publishDate,
+  theme_ko: args["theme-ko"],
+  theme_zh: args["theme-zh"],
+  entries: api.buildCompleteCatalog(lessons, registry),
+  source_lesson_id: "catalog-" + publishDate,
+  registry
+} : {
   publish_date: publishDate,
   theme_ko: args["theme-ko"],
   theme_zh: args["theme-zh"],
@@ -72,8 +86,8 @@ const indexPath = new URL("editions/index.json", root);
 const editionIndex = existsSync(indexPath)
   ? JSON.parse(readFileSync(indexPath, "utf8"))
   : { schema_version: "1.0.0", kind: "biweekly-edition-index",
-      anchor_date: "2026-12-21", cadence_days: 14,
-      publish_weekday: "Monday", min_products: 25, max_products: 30,
+      anchor_date: "2026-12-18", cadence_days: 14,
+      publish_weekday: "Friday", min_products: 25, max_products: 30,
       editions: [] };
 const meta = {
   edition_id: edition.edition_id,

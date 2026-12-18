@@ -121,7 +121,7 @@ test("one DM format at any collection size: filled grid + card category bars", (
     assert.ok(dm.includes(frag), frag);
   assert.ok(!dm.includes("cat-head"), "no sparse single-card sections");
   assert.equal((dm.match(/class="pcard"/g) || []).length, 3);
-  // larger collections use the SAME DM format as a daily DM: one filled
+  // all collections use the SAME DM format: one filled
   // grid, category as card bar, never category section heads (format
   // consistency between 總 DM and 各天促銷 DM)
   const many = { products: [...lesson.products, ...lesson.products.map(p => ({ ...p, id: p.id + "-2" }))] };
@@ -233,7 +233,7 @@ test("history archive search UI removed; latest lesson still sorts first", () =>
   // DM entry points and date/edition selectors remain
   assert.ok(html.includes('id="lessonSelect"'));
   assert.ok(html.includes('id="editionSelect"'));
-  assert.ok(html.includes('id="modeDaily"') && html.includes('id="modeComplete"'));
+  assert.ok(!html.includes('id="modeDaily"') && !html.includes('每日精選'), 'no daily DM');
 });
 
 test("dynamic text is escaped", () => {

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "kind": "canonical-learning-content-index",
-  "product_count": 15,
+  "product_count": 25,
   "products": [
     {
       "product_id": "bananamatuyu",
@@ -598,6 +598,204 @@
       ]
     },
     {
+      "product_id": "buldak-bokkeummyeon",
+      "learning_content_id": "lc-buldak-bokkeummyeon",
+      "current_version": "1.0.0+20cf17984d4e",
+      "versions": {
+        "1.0.0+20cf17984d4e": {
+          "product_id": "buldak-bokkeummyeon",
+          "learning_content_id": "lc-buldak-bokkeummyeon",
+          "korean": "불닭볶음면",
+          "romanization": "buldak bokkeummyeon",
+          "chinese_traditional": "火辣雞肉風味鐵板炒麵",
+          "description": "三養的招牌乾拌辣麵，甜鹹醬汁裹著 Q 彈麵條。라면 是泡麵，볶음면 是炒拌麵，這款沒有湯、直接拌醬吃。",
+          "pronunciation_notes": [
+            {
+              "text": "불닭볶음면",
+              "audio": null,
+              "note": "불닭볶음면 [불딱뽀끔면]，닭볶 連音緊音化，唸 buldak bokkeummyeon"
+            },
+            {
+              "text": "너무 매워서 우유랑 같이 먹었어요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 62,
+              "vocab_key": "buldak-bokkeummyeon",
+              "korean": "불닭볶음면",
+              "chinese_traditional": "火辣雞肉風味鐵板炒麵",
+              "romanization": "buldak bokkeummyeon",
+              "pronunciation": "불닭볶음면 [불딱뽀끔면]，닭볶 連音緊音化，唸 buldak bokkeummyeon",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "라면",
+              "example_korean": "너무 매워서 우유랑 같이 먹었어요.",
+              "example_chinese": "太辣了，所以配牛奶一起吃了。",
+              "grammar_notes": "-아서/어서 表原因；-(이)랑 = 和…一起。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 63,
+              "vocab_key": "ramyeon",
+              "korean": "라면",
+              "chinese_traditional": "泡麵",
+              "romanization": "ramyeon",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "라면",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 64,
+              "vocab_key": "maepda",
+              "korean": "맵다",
+              "chinese_traditional": "辣",
+              "romanization": "maepda",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "라면",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 65,
+              "vocab_key": "bokkeummyeon",
+              "korean": "볶음면",
+              "chinese_traditional": "炒拌麵",
+              "romanization": "bokkeummyeon",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "라면",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "라면",
+              "chinese": "泡麵",
+              "romanization": "ramyeon"
+            },
+            {
+              "korean": "맵다",
+              "chinese": "辣",
+              "romanization": "maepda"
+            },
+            {
+              "korean": "볶음면",
+              "chinese": "炒拌麵",
+              "romanization": "bokkeummyeon"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "너무 매워서 우유랑 같이 먹었어요.",
+              "chinese": "太辣了，所以配牛奶一起吃了。",
+              "romanization": "neomu maewo-seo uyurang gachi meogeosseoyo",
+              "grammar": "-아서/어서 表原因；-(이)랑 = 和…一起。",
+              "scenario": "跟朋友分享火雞麵的解辣吃法時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "buldak-bokkeummyeon",
+              "sentence_korean": "너무 매워서 우유랑 같이 먹었어요.",
+              "grammar": "-아서/어서 表原因；-(이)랑 = 和…一起。",
+              "scenario": "跟朋友分享火雞麵的解辣吃法時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "삼양식품",
+            "zh": "三養食品",
+            "en": "Samyang Foods"
+          },
+          "hook": "名字裡有「火雞」，吃下去真的會噴火嗎？敢不敢不喝水吃完一整包？",
+          "social_proof": {
+            "badge": "SNS 화제",
+            "reason": "網友常推的理由是辣得過癮又帶甜鹹、麵條 Q 彈，還能加起司、煎蛋或牛奶自己調整辣度；挑戰與吃播影片也讓它變成話題食物。",
+            "sources": [
+              {
+                "label": "Buldak Ramen 熱潮整理",
+                "url": "https://en.wikipedia.org/wiki/Buldak_Ramen"
+              },
+              {
+                "label": "Instagram 먹방 影片",
+                "url": "https://www.instagram.com/reel/DPvjOWUEen4/"
+              },
+              {
+                "label": "SSG 이마트몰 商品頁",
+                "url": "https://emart.ssg.com/item/itemDtl.ssg?itemId=0000008549264&siteNo=6001"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+20cf17984d4e"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
       "product_id": "cheongdam-dandokjutaek",
       "learning_content_id": "lc-cheongdam-dandokjutaek",
       "current_version": "1.0.0+8a18c5e87df5",
@@ -796,6 +994,204 @@
       ]
     },
     {
+      "product_id": "daiseun-eoeoraep",
+      "learning_content_id": "lc-daiseun-eoeoraep",
+      "current_version": "1.0.0+8287cc112a35",
+      "versions": {
+        "1.0.0+8287cc112a35": {
+          "product_id": "daiseun-eoeoraep",
+          "learning_content_id": "lc-daiseun-eoeoraep",
+          "korean": "에어랩 i.d. 멀티 스타일러",
+          "romanization": "eoeoraep aideu meolti seutaileo",
+          "chinese_traditional": "Airwrap i.d. 多功能造型器",
+          "description": "Dyson 的氣流造型器，吹整同時造型，App 連動個人化捲髮程序。미용가전 是美容家電，머리 是頭髮。",
+          "pronunciation_notes": [
+            {
+              "text": "에어랩 i.d. 멀티 스타일러",
+              "audio": null,
+              "note": "에어랩 [에어랩]，唸 eoeoraep；스타일러 唸 seutaileo"
+            },
+            {
+              "text": "아침마다 에어랩으로 머리를 손질해요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 98,
+              "vocab_key": "daiseun-eoeoraep",
+              "korean": "에어랩 i.d. 멀티 스타일러",
+              "chinese_traditional": "Airwrap i.d. 多功能造型器",
+              "romanization": "eoeoraep aideu meolti seutaileo",
+              "pronunciation": "에어랩 [에어랩]，唸 eoeoraep；스타일러 唸 seutaileo",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "가전",
+              "example_korean": "아침마다 에어랩으로 머리를 손질해요.",
+              "example_chinese": "我每天早上用 Airwrap 整理頭髮。",
+              "grammar_notes": "-마다 = 每…；으로 = 用…工具。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 99,
+              "vocab_key": "miyong-gajeon",
+              "korean": "미용가전",
+              "chinese_traditional": "美容家電",
+              "romanization": "miyong-gajeon",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "가전",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 100,
+              "vocab_key": "meori",
+              "korean": "머리",
+              "chinese_traditional": "頭髮",
+              "romanization": "meori",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "가전",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 101,
+              "vocab_key": "weibeu",
+              "korean": "웨이브",
+              "chinese_traditional": "波浪捲",
+              "romanization": "weibeu",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "가전",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "미용가전",
+              "chinese": "美容家電",
+              "romanization": "miyong-gajeon"
+            },
+            {
+              "korean": "머리",
+              "chinese": "頭髮",
+              "romanization": "meori"
+            },
+            {
+              "korean": "웨이브",
+              "chinese": "波浪捲",
+              "romanization": "weibeu"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "아침마다 에어랩으로 머리를 손질해요.",
+              "chinese": "我每天早上用 Airwrap 整理頭髮。",
+              "romanization": "achimmada eoeoraebeuro meorireul sonjilhaeyo",
+              "grammar": "-마다 = 每…；으로 = 用…工具。",
+              "scenario": "聊晨間打理習慣時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "daiseun-eoeoraep",
+              "sentence_korean": "아침마다 에어랩으로 머리를 손질해요.",
+              "grammar": "-마다 = 每…；으로 = 用…工具。",
+              "scenario": "聊晨間打理習慣時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "다이슨",
+            "zh": "Dyson",
+            "en": "Dyson"
+          },
+          "hook": "不用燙髮棒夾頭髮，靠「風」就能把頭髮吸上去捲成波浪——這支棒子到底是吹風機還是造型器？",
+          "social_proof": {
+            "badge": "網友激推",
+            "reason": "網友常推的理由是自稱手殘也能靠氣流自動捲出自然波浪、吹整同時造型省時、濕髮可用；也有評論提醒需練習分區、長髮較花時間。",
+            "sources": [
+              {
+                "label": "Danawa 購物評論",
+                "url": "https://prod.danawa.com/info/?cate=10348571&pcode=93016895"
+              },
+              {
+                "label": "GS SHOP 商品頁",
+                "url": "https://m.gsshop.com/prd/prd.gs?prdid=1087936866"
+              },
+              {
+                "label": "Dyson 韓國官方頁",
+                "url": "https://www.dyson.co.kr/products/hair-care/airwrap/airwrap-id/explore"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+8287cc112a35"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
       "product_id": "eoeojodeon-hanjeongpan",
       "learning_content_id": "lc-eoeojodeon-hanjeongpan",
       "current_version": "1.0.0+3a12f2a481cb",
@@ -989,6 +1385,204 @@
       "source_lessons": [
         {
           "lesson_id": "love-mart-actual-products-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "product_id": "gaelleoksi-j-peullip",
+      "learning_content_id": "lc-gaelleoksi-j-peullip",
+      "current_version": "1.0.0+2432a992d1e8",
+      "versions": {
+        "1.0.0+2432a992d1e8": {
+          "product_id": "gaelleoksi-j-peullip",
+          "learning_content_id": "lc-gaelleoksi-j-peullip",
+          "korean": "갤럭시 Z 플립8",
+          "romanization": "gaelleoksi jei peullip pal",
+          "chinese_traditional": "Galaxy Z Flip8 摺疊手機",
+          "description": "Samsung 的摺疊手機，半摺就能免手持自拍，封面螢幕不用展開也能看通知。스마트폰 是智慧型手機，폴더블폰 是摺疊手機。",
+          "pronunciation_notes": [
+            {
+              "text": "갤럭시 Z 플립8",
+              "audio": null,
+              "note": "갤럭시 Z 플립8，플립 收音 ㅂ，唸 gaelleoksi jei peullip pal"
+            },
+            {
+              "text": "휴대폰을 접으면 주머니에 쏙 들어가요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 82,
+              "vocab_key": "gaelleoksi-j-peullip",
+              "korean": "갤럭시 Z 플립8",
+              "chinese_traditional": "Galaxy Z Flip8 摺疊手機",
+              "romanization": "gaelleoksi jei peullip pal",
+              "pronunciation": "갤럭시 Z 플립8，플립 收音 ㅂ，唸 gaelleoksi jei peullip pal",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "스마트폰",
+              "example_korean": "휴대폰을 접으면 주머니에 쏙 들어가요.",
+              "example_chinese": "手機摺起來就會剛好放進口袋。",
+              "grammar_notes": "-으면 = 如果／一…就…；쏙 是剛好塞進去的擬態副詞。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 83,
+              "vocab_key": "seumateupon",
+              "korean": "스마트폰",
+              "chinese_traditional": "智慧型手機",
+              "romanization": "seumateupon",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "스마트폰",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 84,
+              "vocab_key": "poldeobeulpon",
+              "korean": "폴더블폰",
+              "chinese_traditional": "摺疊手機",
+              "romanization": "poldeobeulpon",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "스마트폰",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 85,
+              "vocab_key": "selpi",
+              "korean": "셀피",
+              "chinese_traditional": "自拍",
+              "romanization": "selpi",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "스마트폰",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "스마트폰",
+              "chinese": "智慧型手機",
+              "romanization": "seumateupon"
+            },
+            {
+              "korean": "폴더블폰",
+              "chinese": "摺疊手機",
+              "romanization": "poldeobeulpon"
+            },
+            {
+              "korean": "셀피",
+              "chinese": "自拍",
+              "romanization": "selpi"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "휴대폰을 접으면 주머니에 쏙 들어가요.",
+              "chinese": "手機摺起來就會剛好放進口袋。",
+              "romanization": "hyudaeponeul jeobeumyeon jumeonie ssok deureogayo",
+              "grammar": "-으면 = 如果／一…就…；쏙 是剛好塞進去的擬態副詞。",
+              "scenario": "向朋友介紹摺疊手機的攜帶便利性時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "gaelleoksi-j-peullip",
+              "sentence_korean": "휴대폰을 접으면 주머니에 쏙 들어가요.",
+              "grammar": "-으면 = 如果／一…就…；쏙 是剛好塞進去的擬態副詞。",
+              "scenario": "向朋友介紹摺疊手機的攜帶便利性時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "삼성",
+            "zh": "三星",
+            "en": "Samsung"
+          },
+          "hook": "手機摺成小方塊之後，不打開也能自拍和看訊息嗎？",
+          "social_proof": {
+            "badge": "網友激推",
+            "reason": "網友常推的理由是摺起來小巧好放口袋與小包、半摺就能免手持自拍、封面螢幕不用展開也能看通知，加上粉紅色外型好拍。",
+            "sources": [
+              {
+                "label": "서울일보 預售報導",
+                "url": "http://www.seoulilbo.com/news/articleView.html?idxno=843024"
+              },
+              {
+                "label": "Instagram 實測影片",
+                "url": "https://www.instagram.com/reel/Db2E1eXTx-t/"
+              },
+              {
+                "label": "Threads 開箱貼文",
+                "url": "https://www.threads.com/@hhye1one/post/Db7Mwzbkpwb"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+2432a992d1e8"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18"
         }
       ]
@@ -1559,6 +2153,402 @@
         {
           "lesson_id": "sample-winter-01",
           "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "product_id": "jenteulmonseuteo-seongeullaseu",
+      "learning_content_id": "lc-jenteulmonseuteo-seongeullaseu",
+      "current_version": "1.0.0+ff9937eb8006",
+      "versions": {
+        "1.0.0+ff9937eb8006": {
+          "product_id": "jenteulmonseuteo-seongeullaseu",
+          "learning_content_id": "lc-jenteulmonseuteo-seongeullaseu",
+          "korean": "소호 01(BR) 선글라스",
+          "romanization": "soho gongil seongeullaseu",
+          "chinese_traditional": "Soho 01(BR) 太陽眼鏡",
+          "description": "Gentle Monster 的方形大框墨鏡，黑框配棕色鏡片。선글라스 是太陽眼鏡，안경 是眼鏡總稱。",
+          "pronunciation_notes": [
+            {
+              "text": "소호 01(BR) 선글라스",
+              "audio": null,
+              "note": "선글라스 [선글라스]，唸 seongeullaseu；소호 唸 soho"
+            },
+            {
+              "text": "이 선글라스를 써 봐도 돼요?",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 78,
+              "vocab_key": "jenteulmonseuteo-seongeullaseu",
+              "korean": "소호 01(BR) 선글라스",
+              "chinese_traditional": "Soho 01(BR) 太陽眼鏡",
+              "romanization": "soho gongil seongeullaseu",
+              "pronunciation": "선글라스 [선글라스]，唸 seongeullaseu；소호 唸 soho",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "패션",
+              "example_korean": "이 선글라스를 써 봐도 돼요?",
+              "example_chinese": "我可以試戴這副太陽眼鏡嗎？",
+              "grammar_notes": "-(아/어) 봐도 돼요? = 可以試著…嗎？쓰다 用於戴眼鏡。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 79,
+              "vocab_key": "seongeullaseu",
+              "korean": "선글라스",
+              "chinese_traditional": "太陽眼鏡",
+              "romanization": "seongeullaseu",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "패션",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 80,
+              "vocab_key": "angyeong",
+              "korean": "안경",
+              "chinese_traditional": "眼鏡",
+              "romanization": "angyeong",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "패션",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 81,
+              "vocab_key": "jaoeseon",
+              "korean": "자외선",
+              "chinese_traditional": "紫外線",
+              "romanization": "jaoeseon",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "패션",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "선글라스",
+              "chinese": "太陽眼鏡",
+              "romanization": "seongeullaseu"
+            },
+            {
+              "korean": "안경",
+              "chinese": "眼鏡",
+              "romanization": "angyeong"
+            },
+            {
+              "korean": "자외선",
+              "chinese": "紫外線",
+              "romanization": "jaoeseon"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "이 선글라스를 써 봐도 돼요?",
+              "chinese": "我可以試戴這副太陽眼鏡嗎？",
+              "romanization": "i seongeullaseureul sseo bwado dwaeyo",
+              "grammar": "-(아/어) 봐도 돼요? = 可以試著…嗎？쓰다 用於戴眼鏡。",
+              "scenario": "在眼鏡店試戴前詢問店員時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "jenteulmonseuteo-seongeullaseu",
+              "sentence_korean": "이 선글라스를 써 봐도 돼요?",
+              "grammar": "-(아/어) 봐도 돼요? = 可以試著…嗎？쓰다 用於戴眼鏡。",
+              "scenario": "在眼鏡店試戴前詢問店員時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "젠틀몬스터",
+            "zh": "Gentle Monster",
+            "en": "Gentle Monster"
+          },
+          "hook": "為什麼韓國藝人一戴上這副墨鏡，臉看起來就小了一號？",
+          "social_proof": {
+            "badge": "SNS 화제",
+            "reason": "網友常推的理由是方形大框好搭衣服、不分男女、遮臉效果明顯，加上品牌聯名與藝人曝光帶來的時尚感。",
+            "sources": [
+              {
+                "label": "Gentle Monster 熱門款整理",
+                "url": "https://refininfo.com/gentle-monster-sunglasses-recommend/"
+              },
+              {
+                "label": "Instagram 眼鏡店展示貼文",
+                "url": "https://www.instagram.com/p/DURwt40EteX/"
+              },
+              {
+                "label": "Facebook Soho 展示貼文",
+                "url": "https://www.facebook.com/GC3927/posts/pfbid0fczp7oUdhubtfjMwALx7aPkVMEGaoCM7Kdw3P3maT575esHJ4PP9CQ8R3kCz61eSl"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+ff9937eb8006"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "product_id": "jeonggwanjang-hongsamjeong",
+      "learning_content_id": "lc-jeonggwanjang-hongsamjeong",
+      "current_version": "1.0.0+6034e16da644",
+      "versions": {
+        "1.0.0+6034e16da644": {
+          "product_id": "jeonggwanjang-hongsamjeong",
+          "learning_content_id": "lc-jeonggwanjang-hongsamjeong",
+          "korean": "홍삼정 에브리타임 로얄",
+          "romanization": "hongsamjeong ebeuritaim royal",
+          "chinese_traditional": "紅蔘精 Everytime Royal",
+          "description": "正官庄的條狀紅蔘精，手撕即飲，金色禮盒包裝體面。홍삼 是紅蔘，선물 是禮物。",
+          "pronunciation_notes": [
+            {
+              "text": "홍삼정 에브리타임 로얄",
+              "audio": null,
+              "note": "홍삼정 [홍삼정]，唸 hongsamjeong；에브리타임 唸 ebeuritaim"
+            },
+            {
+              "text": "부모님께 홍삼을 선물로 드리고 싶어요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 90,
+              "vocab_key": "jeonggwanjang-hongsamjeong",
+              "korean": "홍삼정 에브리타임 로얄",
+              "chinese_traditional": "紅蔘精 Everytime Royal",
+              "romanization": "hongsamjeong ebeuritaim royal",
+              "pronunciation": "홍삼정 [홍삼정]，唸 hongsamjeong；에브리타임 唸 ebeuritaim",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "건강식품",
+              "example_korean": "부모님께 홍삼을 선물로 드리고 싶어요.",
+              "example_chinese": "我想送紅蔘給父母當禮物。",
+              "grammar_notes": "께 是對長輩的「給」；으로/로 = 作為；드리다 是 주다 的謙讓語。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 91,
+              "vocab_key": "geongang-gineung-sikpum",
+              "korean": "건강기능식품",
+              "chinese_traditional": "健康機能食品",
+              "romanization": "geongang-gineung-sikpum",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "건강식품",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 92,
+              "vocab_key": "hongsam",
+              "korean": "홍삼",
+              "chinese_traditional": "紅蔘",
+              "romanization": "hongsam",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "건강식품",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 93,
+              "vocab_key": "seonmul",
+              "korean": "선물",
+              "chinese_traditional": "禮物",
+              "romanization": "seonmul",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "건강식품",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "건강기능식품",
+              "chinese": "健康機能食品",
+              "romanization": "geongang-gineung-sikpum"
+            },
+            {
+              "korean": "홍삼",
+              "chinese": "紅蔘",
+              "romanization": "hongsam"
+            },
+            {
+              "korean": "선물",
+              "chinese": "禮物",
+              "romanization": "seonmul"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "부모님께 홍삼을 선물로 드리고 싶어요.",
+              "chinese": "我想送紅蔘給父母當禮物。",
+              "romanization": "bumonimkke hongsameul seonmullo deurigo sipeoyo",
+              "grammar": "께 是對長輩的「給」；으로/로 = 作為；드리다 是 주다 的謙讓語。",
+              "scenario": "節日前挑長輩禮盒時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "jeonggwanjang-hongsamjeong",
+              "sentence_korean": "부모님께 홍삼을 선물로 드리고 싶어요.",
+              "grammar": "께 是對長輩的「給」；으로/로 = 作為；드리다 是 주다 的謙讓語。",
+              "scenario": "節日前挑長輩禮盒時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "정관장",
+            "zh": "正官庄",
+            "en": "Jung Kwan Jang"
+          },
+          "hook": "韓國人過年過節送長輩，為什麼十之八九是這盒紅金色的「小條子」？",
+          "social_proof": {
+            "badge": "網友激推",
+            "reason": "網友常推的理由是品牌歷史與原料信任度高、金色禮盒包裝體面適合送禮、條狀手撕即飲方便；有網友自述疲累時喝了感覺有活力，屬個人感受，非功效保證。",
+            "sources": [
+              {
+                "label": "自費購入後記",
+                "url": "https://alwaysthankful.tistory.com/12"
+              },
+              {
+                "label": "Enuri 商品評價",
+                "url": "https://price.enuri.com/catalog/13749153?toggle=card"
+              },
+              {
+                "label": "Instagram 開箱貼文",
+                "url": "https://www.instagram.com/p/DF1JjA2zzKD/"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+6034e16da644"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18"
         }
       ]
     },
@@ -2355,6 +3345,600 @@
       ]
     },
     {
+      "product_id": "medikyubeu-buseuteo-peuro",
+      "learning_content_id": "lc-medikyubeu-buseuteo-peuro",
+      "current_version": "1.0.0+5045518518fe",
+      "versions": {
+        "1.0.0+5045518518fe": {
+          "product_id": "medikyubeu-buseuteo-peuro",
+          "learning_content_id": "lc-medikyubeu-buseuteo-peuro",
+          "korean": "에이지알 부스터 프로",
+          "romanization": "eijial buseuteo peuro",
+          "chinese_traditional": "AGE-R Booster Pro 美容儀",
+          "description": "Medicube 的家用美容儀，一機多種模式，搭配平常的保養品在家使用。뷰티 디바이스 是美容儀，홈케어 是在家保養。",
+          "pronunciation_notes": [
+            {
+              "text": "에이지알 부스터 프로",
+              "audio": null,
+              "note": "에이지알 부스터 프로，프로 唸 peuro，連起來唸 eijial buseuteo peuro"
+            },
+            {
+              "text": "집에서 홈케어 기기를 써 보고 싶어요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 70,
+              "vocab_key": "medikyubeu-buseuteo-peuro",
+              "korean": "에이지알 부스터 프로",
+              "chinese_traditional": "AGE-R Booster Pro 美容儀",
+              "romanization": "eijial buseuteo peuro",
+              "pronunciation": "에이지알 부스터 프로，프로 唸 peuro，連起來唸 eijial buseuteo peuro",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "뷰티 디바이스",
+              "example_korean": "집에서 홈케어 기기를 써 보고 싶어요.",
+              "example_chinese": "想在家試用看看居家保養儀器。",
+              "grammar_notes": "-아/어 보고 싶어요 = 想試著…。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 71,
+              "vocab_key": "byuti-dibaiseu",
+              "korean": "뷰티 디바이스",
+              "chinese_traditional": "美容儀",
+              "romanization": "byuti dibaiseu",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "뷰티 디바이스",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 72,
+              "vocab_key": "homkeeo",
+              "korean": "홈케어",
+              "chinese_traditional": "在家保養",
+              "romanization": "homkeeo",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "뷰티 디바이스",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 73,
+              "vocab_key": "gigi",
+              "korean": "기기",
+              "chinese_traditional": "儀器",
+              "romanization": "gigi",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "뷰티 디바이스",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "뷰티 디바이스",
+              "chinese": "美容儀",
+              "romanization": "byuti dibaiseu"
+            },
+            {
+              "korean": "홈케어",
+              "chinese": "在家保養",
+              "romanization": "homkeeo"
+            },
+            {
+              "korean": "기기",
+              "chinese": "儀器",
+              "romanization": "gigi"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "집에서 홈케어 기기를 써 보고 싶어요.",
+              "chinese": "想在家試用看看居家保養儀器。",
+              "romanization": "jibeseo homkeeo gigireul sseo bogo sipeoyo",
+              "grammar": "-아/어 보고 싶어요 = 想試著…。",
+              "scenario": "在 Olive Young 逛美容儀區時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "medikyubeu-buseuteo-peuro",
+              "sentence_korean": "집에서 홈케어 기기를 써 보고 싶어요.",
+              "grammar": "-아/어 보고 싶어요 = 想試著…。",
+              "scenario": "在 Olive Young 逛美容儀區時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "메디큐브",
+            "zh": "Medicube",
+            "en": "medicube"
+          },
+          "hook": "不用去皮膚科，在家拿一支小儀器滑來滑去，真的有人天天堅持用嗎？",
+          "social_proof": {
+            "badge": "SNS 화제",
+            "reason": "網友常推的理由是一台有多種模式、不用專用耗材、能配自己平常的精華乳霜在家慢慢用；效果感受因人而異，不保證膚況改善。",
+            "sources": [
+              {
+                "label": "Who What Wear 實測文",
+                "url": "https://www.whowhatwear.com/beauty/skin/medicube-booster-pro-review"
+              },
+              {
+                "label": "Instagram 一週使用心得",
+                "url": "https://www.instagram.com/reel/DHItNsoy67c/"
+              },
+              {
+                "label": "Glowpick 用戶評價",
+                "url": "https://www.glowpick.com/stores/21?cate1Id=16&cate2Id=85&cate3Ids=256&monthTerm=24"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+5045518518fe"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "product_id": "noseupeiseu-nupsi-paeding",
+      "learning_content_id": "lc-noseupeiseu-nupsi-paeding",
+      "current_version": "1.0.0+14b2d0dad1ff",
+      "versions": {
+        "1.0.0+14b2d0dad1ff": {
+          "product_id": "noseupeiseu-nupsi-paeding",
+          "learning_content_id": "lc-noseupeiseu-nupsi-paeding",
+          "korean": "1996 레트로 눕시 다운 자켓",
+          "romanization": "cheon-gubaek-gusibyuk reteuro nupsi daun jaket",
+          "chinese_traditional": "1996 Retro Nuptse 羽絨外套",
+          "description": "The North Face 的短版羽絨外套，蓬鬆版型是韓國冬天的國民款。패딩 是羽絨外套，아우터 是外套。",
+          "pronunciation_notes": [
+            {
+              "text": "1996 레트로 눕시 다운 자켓",
+              "audio": null,
+              "note": "눕시 [눕씨]，唸 nupsi；패딩 唸 paeding"
+            },
+            {
+              "text": "이 패딩은 가볍고 따뜻해서 겨울에 매일 입어요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 94,
+              "vocab_key": "noseupeiseu-nupsi-paeding",
+              "korean": "1996 레트로 눕시 다운 자켓",
+              "chinese_traditional": "1996 Retro Nuptse 羽絨外套",
+              "romanization": "cheon-gubaek-gusibyuk reteuro nupsi daun jaket",
+              "pronunciation": "눕시 [눕씨]，唸 nupsi；패딩 唸 paeding",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "의류",
+              "example_korean": "이 패딩은 가볍고 따뜻해서 겨울에 매일 입어요.",
+              "example_chinese": "這件羽絨外套又輕又暖，冬天每天都穿。",
+              "grammar_notes": "-고 並列形容詞；-아서/어서 表原因。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 95,
+              "vocab_key": "paeding",
+              "korean": "패딩",
+              "chinese_traditional": "羽絨外套",
+              "romanization": "paeding",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "의류",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 96,
+              "vocab_key": "somteol",
+              "korean": "솜털",
+              "chinese_traditional": "羽絨",
+              "romanization": "somteol",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "의류",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 97,
+              "vocab_key": "auteo",
+              "korean": "아우터",
+              "chinese_traditional": "外套",
+              "romanization": "auteo",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "의류",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "패딩",
+              "chinese": "羽絨外套",
+              "romanization": "paeding"
+            },
+            {
+              "korean": "솜털",
+              "chinese": "羽絨",
+              "romanization": "somteol"
+            },
+            {
+              "korean": "아우터",
+              "chinese": "外套",
+              "romanization": "auteo"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "이 패딩은 가볍고 따뜻해서 겨울에 매일 입어요.",
+              "chinese": "這件羽絨外套又輕又暖，冬天每天都穿。",
+              "romanization": "i paedingeun gabyeopgo ttatteuthaeseo gyeoure maeir ibeoyo",
+              "grammar": "-고 並列形容詞；-아서/어서 表原因。",
+              "scenario": "向朋友推薦冬衣時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "noseupeiseu-nupsi-paeding",
+              "sentence_korean": "이 패딩은 가볍고 따뜻해서 겨울에 매일 입어요.",
+              "grammar": "-고 並列形容詞；-아서/어서 表原因。",
+              "scenario": "向朋友推薦冬衣時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "노스페이스",
+            "zh": "The North Face",
+            "en": "The North Face"
+          },
+          "hook": "一件羽絨外套怎麼會變成韓國學生的「第二制服」？名字還來自喜馬拉雅的一座山峰。",
+          "social_proof": {
+            "badge": "SNS 화제",
+            "reason": "網友常推的理由是版型蓬鬆顯腿長、輕又暖、黑色百搭不易退流行；報導稱它曾是中高生的「第二制服」，短版復古風潮下再度跨世代熱賣。",
+            "sources": [
+              {
+                "label": "Insight 國民羽絨報導",
+                "url": "https://www.insight.co.kr/amp/news/585531"
+              },
+              {
+                "label": "KREAM 商品頁",
+                "url": "https://kream.co.kr/products/603332"
+              },
+              {
+                "label": "自費使用後記",
+                "url": "https://oh-codi.com/review/codi-%EB%85%B8%EC%8A%A4%ED%8E%98%EC%9D%B8%EC%8A%A4-1996-%EB%A0%88%ED%8A%B8%EB%A1%9C-%EB%88%95%EC%8B%9C-%EB%8B%A4%EC%9A%B4-%EC%9E%90%EC%BC%93-tnf-%EB%B8%94%EB%9E%99-%ED%95%B4%EC%99%B8%ED%8C%90-l-%EC%82%AC%EC%9D%B4%EC%A6%88-217332-20261029"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+14b2d0dad1ff"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "product_id": "notideu-doneot",
+      "learning_content_id": "lc-notideu-doneot",
+      "current_version": "1.0.0+5760a65e7205",
+      "versions": {
+        "1.0.0+5760a65e7205": {
+          "product_id": "notideu-doneot",
+          "learning_content_id": "lc-notideu-doneot",
+          "korean": "우유 생크림 도넛",
+          "romanization": "uyu saengkeurim doneot",
+          "chinese_traditional": "牛奶鮮奶油甜甜圈",
+          "description": "Knotted 的招牌甜甜圈，鬆軟麵包裡塞滿牛奶鮮奶油。디저트 是甜點，생크림 是鮮奶油。",
+          "pronunciation_notes": [
+            {
+              "text": "우유 생크림 도넛",
+              "audio": null,
+              "note": "우유 생크림 도넛，도넛 收音 ㅅ 唸 [도넏]，唸 uyu saengkeurim doneot"
+            },
+            {
+              "text": "우유 생크림 도넛 하나 포장해 주세요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 66,
+              "vocab_key": "notideu-doneot",
+              "korean": "우유 생크림 도넛",
+              "chinese_traditional": "牛奶鮮奶油甜甜圈",
+              "romanization": "uyu saengkeurim doneot",
+              "pronunciation": "우유 생크림 도넛，도넛 收音 ㅅ 唸 [도넏]，唸 uyu saengkeurim doneot",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "디저트",
+              "example_korean": "우유 생크림 도넛 하나 포장해 주세요.",
+              "example_chinese": "請幫我打包一個牛奶鮮奶油甜甜圈。",
+              "grammar_notes": "-아/어 주세요 = 請幫我…；하나 = 一個。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 67,
+              "vocab_key": "dijeoteu",
+              "korean": "디저트",
+              "chinese_traditional": "甜點",
+              "romanization": "dijeoteu",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "디저트",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 68,
+              "vocab_key": "saengkeurim",
+              "korean": "생크림",
+              "chinese_traditional": "鮮奶油",
+              "romanization": "saengkeurim",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "디저트",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 69,
+              "vocab_key": "pojanghada",
+              "korean": "포장하다",
+              "chinese_traditional": "打包",
+              "romanization": "pojanghada",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "디저트",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "디저트",
+              "chinese": "甜點",
+              "romanization": "dijeoteu"
+            },
+            {
+              "korean": "생크림",
+              "chinese": "鮮奶油",
+              "romanization": "saengkeurim"
+            },
+            {
+              "korean": "포장하다",
+              "chinese": "打包",
+              "romanization": "pojanghada"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "우유 생크림 도넛 하나 포장해 주세요.",
+              "chinese": "請幫我打包一個牛奶鮮奶油甜甜圈。",
+              "romanization": "uyu saengkeurim doneot hana pojanghae juseyo",
+              "grammar": "-아/어 주세요 = 請幫我…；하나 = 一個。",
+              "scenario": "在甜甜圈店點餐外帶時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "notideu-doneot",
+              "sentence_korean": "우유 생크림 도넛 하나 포장해 주세요.",
+              "grammar": "-아/어 주세요 = 請幫我…；하나 = 一個。",
+              "scenario": "在甜甜圈店點餐外帶時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "노티드",
+            "zh": "Knotted",
+            "en": "Knotted"
+          },
+          "hook": "一顆甜甜圈裡到底能塞多少奶油？咬下去會不會爆漿？",
+          "social_proof": {
+            "badge": "網友激推",
+            "reason": "網友常推的理由是奶油餡塞得滿、牛奶香濃但不膩、麵包鬆軟，第一次去 Knotted 點它最保險。",
+            "sources": [
+              {
+                "label": "Knotted 菜單與人氣整理",
+                "url": "https://23expo.com/knotted-menu/"
+              },
+              {
+                "label": "Instagram 開箱影片",
+                "url": "https://www.instagram.com/reel/DPTY3haEzo9/"
+              },
+              {
+                "label": "Coupang 商品頁",
+                "url": "https://www.coupang.com/vp/products/8000195047"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+5760a65e7205"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
       "product_id": "rip-seulliping-maseukeu",
       "learning_content_id": "lc-rip-seulliping-maseukeu",
       "current_version": "1.0.0+b85b278a7fe7",
@@ -2734,6 +4318,402 @@
         {
           "lesson_id": "sample-winter-01",
           "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "product_id": "seuwichi-2",
+      "learning_content_id": "lc-seuwichi-2",
+      "current_version": "1.0.0+761f2c37d385",
+      "versions": {
+        "1.0.0+761f2c37d385": {
+          "product_id": "seuwichi-2",
+          "learning_content_id": "lc-seuwichi-2",
+          "korean": "스위치 2",
+          "romanization": "seuwichi i",
+          "chinese_traditional": "Switch 2 遊戲主機",
+          "description": "Nintendo 的新一代主機，磁吸式 Joy-Con 2 拆裝俐落，適合家庭與朋友同樂。게임기 是遊戲機，게임 是遊戲。",
+          "pronunciation_notes": [
+            {
+              "text": "스위치 2",
+              "audio": null,
+              "note": "스위치 2，스위치 唸 seuwichi，2 唸 이"
+            },
+            {
+              "text": "친구랑 같이 게임을 하고 싶어요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 86,
+              "vocab_key": "seuwichi-2",
+              "korean": "스위치 2",
+              "chinese_traditional": "Switch 2 遊戲主機",
+              "romanization": "seuwichi i",
+              "pronunciation": "스위치 2，스위치 唸 seuwichi，2 唸 이",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "게임",
+              "example_korean": "친구랑 같이 게임을 하고 싶어요.",
+              "example_chinese": "我想和朋友一起玩遊戲。",
+              "grammar_notes": "-랑 같이 = 和…一起；-고 싶어요 = 想要…。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 87,
+              "vocab_key": "geimgi",
+              "korean": "게임기",
+              "chinese_traditional": "遊戲機",
+              "romanization": "geimgi",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "게임",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 88,
+              "vocab_key": "geim",
+              "korean": "게임",
+              "chinese_traditional": "遊戲",
+              "romanization": "geim",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "게임",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 89,
+              "vocab_key": "keonteurolleo",
+              "korean": "컨트롤러",
+              "chinese_traditional": "控制器",
+              "romanization": "keonteurolleo",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "게임",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "게임기",
+              "chinese": "遊戲機",
+              "romanization": "geimgi"
+            },
+            {
+              "korean": "게임",
+              "chinese": "遊戲",
+              "romanization": "geim"
+            },
+            {
+              "korean": "컨트롤러",
+              "chinese": "控制器",
+              "romanization": "keonteurolleo"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "친구랑 같이 게임을 하고 싶어요.",
+              "chinese": "我想和朋友一起玩遊戲。",
+              "romanization": "chingurang gachi geimeul hago sipeoyo",
+              "grammar": "-랑 같이 = 和…一起；-고 싶어요 = 想要…。",
+              "scenario": "邀朋友一起玩多人遊戲時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "seuwichi-2",
+              "sentence_korean": "친구랑 같이 게임을 하고 싶어요.",
+              "grammar": "-랑 같이 = 和…一起；-고 싶어요 = 想要…。",
+              "scenario": "邀朋友一起玩多人遊戲時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "닌텐도",
+            "zh": "任天堂",
+            "en": "Nintendo"
+          },
+          "hook": "控制器「喀」一聲吸上去，還能變成滑鼠——這台遊戲機到底怎麼玩？",
+          "social_proof": {
+            "badge": "SNS 화제",
+            "reason": "網友常推的理由是磁吸式 Joy-Con 2 拆裝俐落、螢幕與底座輸出升級、獨佔遊戲陣容強，適合家庭與朋友同樂；電池續航與價格是常見保留意見。",
+            "sources": [
+              {
+                "label": "聯合新聞 韓國缺貨報導",
+                "url": "https://www.yna.co.kr/view/AKR20260511104300017"
+              },
+              {
+                "label": "Inven 銷售彙整",
+                "url": "https://m.inven.co.kr/webzine/wznews.php?iskin=sky&hashtag=%EB%8B%8C%ED%85%90%EB%8F%84%20%EC%8A%A4%EC%9C%84%EC%B9%982&idx=323053"
+              },
+              {
+                "label": "Instagram 購買貼文",
+                "url": "https://www.instagram.com/p/Dg90H0bmP3i/"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+761f2c37d385"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "product_id": "taembeorinjeu-peopyum",
+      "learning_content_id": "lc-taembeorinjeu-peopyum",
+      "current_version": "1.0.0+9ebc68ade9cc",
+      "versions": {
+        "1.0.0+9ebc68ade9cc": {
+          "product_id": "taembeorinjeu-peopyum",
+          "learning_content_id": "lc-taembeorinjeu-peopyum",
+          "korean": "퍼퓸 카모",
+          "romanization": "peopyum kamo",
+          "chinese_traditional": "香水 CHAMO",
+          "description": "Tamburins 的代表香 CHAMO，洋甘菊微甜草本加上溫暖木質麝香。향수 是香水，향기 是香氣。",
+          "pronunciation_notes": [
+            {
+              "text": "퍼퓸 카모",
+              "audio": null,
+              "note": "퍼퓸 카모，퍼퓸 收音 ㅁ，唸 peopyum kamo"
+            },
+            {
+              "text": "이 향수 향기가 은은해서 마음에 들어요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 74,
+              "vocab_key": "taembeorinjeu-peopyum",
+              "korean": "퍼퓸 카모",
+              "chinese_traditional": "香水 CHAMO",
+              "romanization": "peopyum kamo",
+              "pronunciation": "퍼퓸 카모，퍼퓸 收音 ㅁ，唸 peopyum kamo",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "향수",
+              "example_korean": "이 향수 향기가 은은해서 마음에 들어요.",
+              "example_chinese": "這款香水的香氣很淡雅，我很喜歡。",
+              "grammar_notes": "-아서/어서 表原因；마음에 들다 = 中意、喜歡。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 75,
+              "vocab_key": "hyangsu",
+              "korean": "향수",
+              "chinese_traditional": "香水",
+              "romanization": "hyangsu",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "향수",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 76,
+              "vocab_key": "hyanggi",
+              "korean": "향기",
+              "chinese_traditional": "香氣",
+              "romanization": "hyanggi",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "향수",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 77,
+              "vocab_key": "meoseukeu",
+              "korean": "머스크",
+              "chinese_traditional": "麝香",
+              "romanization": "meoseukeu",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "향수",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "향수",
+              "chinese": "香水",
+              "romanization": "hyangsu"
+            },
+            {
+              "korean": "향기",
+              "chinese": "香氣",
+              "romanization": "hyanggi"
+            },
+            {
+              "korean": "머스크",
+              "chinese": "麝香",
+              "romanization": "meoseukeu"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "인기 상품 25선",
+              "titleZh": "熱門商品補齊25件：為什麼紅",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "불닭볶음면 있어요?",
+                  "chinese": "有火雞麵嗎？",
+                  "romanization": "buldak bokkeummyeon isseoyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, SNS에서 인기예요.",
+                  "chinese": "有，在社群上很熱門。",
+                  "romanization": "ne, SNSeseo ingiyeyo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "노티드 도넛도 주세요.",
+                  "chinese": "也請給我 Knotted 甜甜圈。",
+                  "romanization": "notideu doneotdo juseyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 여기 있어요.",
+                  "chinese": "好的，在這裡。",
+                  "romanization": "ne, yeogi isseoyo"
+                }
+              ],
+              "note": "인기예요 = 很熱門；있어요? 問有沒有，주세요 請給我。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "이 향수 향기가 은은해서 마음에 들어요.",
+              "chinese": "這款香水的香氣很淡雅，我很喜歡。",
+              "romanization": "i hyangsu hyanggiga euneunhaeseo maeume deureoyo",
+              "grammar": "-아서/어서 表原因；마음에 들다 = 中意、喜歡。",
+              "scenario": "在香水專櫃試香後表達喜好時。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "taembeorinjeu-peopyum",
+              "sentence_korean": "이 향수 향기가 은은해서 마음에 들어요.",
+              "grammar": "-아서/어서 表原因；마음에 들다 = 中意、喜歡。",
+              "scenario": "在香水專櫃試香後表達喜好時。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "brand": {
+            "ko": "탬버린즈",
+            "zh": "Tamburins",
+            "en": "TAMBURINS"
+          },
+          "hook": "洋甘菊茶也能變成香水？噴上身會是花香、木頭香，還是藥草味？",
+          "social_proof": {
+            "badge": "網友激推",
+            "reason": "網友常推的理由是洋甘菊的微甜草本加上溫暖木質麝香，不太甜也不太衝，男女都能用，聞起來像乾淨的皮膚香；也有人覺得持香偏短。",
+            "sources": [
+              {
+                "label": "Glowpick 用戶評價",
+                "url": "https://www.glowpick.com/products/160455/reviews"
+              },
+              {
+                "label": "Instagram 秋天人氣香介紹",
+                "url": "https://www.instagram.com/reel/DeoKGIJxhZf/"
+              },
+              {
+                "label": "KREAM 商品頁",
+                "url": "https://kream.co.kr/products/117089?base_product_id=117088"
+              }
+            ],
+            "checked_at": "2026-12-18"
+          },
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-catalog-25-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+9ebc68ade9cc"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18"
         }
       ]
     },

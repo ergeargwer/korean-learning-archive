@@ -1,10 +1,22 @@
 {
-  "anchor_date": "2026-12-21",
+  "anchor_date": "2026-12-18",
   "cadence_days": 14,
-  "editions": [],
+  "editions": [
+    {
+      "edition_id": "edition-2026-12-18",
+      "publish_date": "2026-12-18",
+      "valid_from": "2026-12-18",
+      "valid_until": "2026-12-31",
+      "theme_ko": "겨울 인기 상품 25선",
+      "theme_zh": "冬季熱門商品25選",
+      "product_count": 25,
+      "source_lesson_id": "catalog-2026-12-18",
+      "edition_url": "editions/edition-2026-12-18.json"
+    }
+  ],
   "kind": "biweekly-edition-index",
   "max_products": 30,
   "min_products": 25,
-  "publish_weekday": "Monday",
+  "publish_weekday": "Friday",
   "schema_version": "1.0.0"
 }

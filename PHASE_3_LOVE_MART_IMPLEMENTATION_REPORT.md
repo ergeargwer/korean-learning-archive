@@ -558,3 +558,54 @@ the one verifiable Cheongdam detached-house listing photo is a watermarked
 2002 brick house). To avoid implying a specific real house, this product
 reverts to the AI illustration with AI attribution. Final state: **14/15 real
 source-linked images, 1/15 AI illustration (Cheongdam house)**.
+
+### Addendum (2026-12-18): catalog completed to 25, Friday editions, daily DM removed, first edition published
+
+User specs (2026-12-18): 「補齊至25件」, then same-day revision — update
+day moves to **Friday** starting today, **all daily DM cleared**, and
+today is the first edition.
+
+- **10 new social-popular branded products** (lesson
+  `love-mart-catalog-25-01`, vocabulary ids 62–101): 삼양 불닭볶음면
+  (라면), 노티드 우유 생크림 도넛 (디저트), 메디큐브 에이지알 부스터 프로
+  (뷰티 디바이스), 탬버린즈 퍼퓸 카모 (향수), 젠틀몬스터 소호 01(BR)
+  선글라스 (패션), 삼성 갤럭시 Z 플립8 (스마트폰), 닌텐도 스위치 2 (게임),
+  정관장 홍삼정 에브리타임 로얄 (건강식품, efficacy attributed only),
+  노스페이스 1996 레트로 눕시 다운 자켓 (의류), 다이슨 에어랩 i.d.
+  멀티 스타일러 (가전). Each: brand + specific product, curiosity hook,
+  SNS 화제/網友激推 badge, ≥2 social sources checked 2026-12-18,
+  teaching-demo price, curated 3 examples + dialogue, 3 related words
+  incl. category word, practical sentence, fixed 10-question quiz
+  (Korean speech, stamp only at 100). Catalog exactly **25**.
+- **Real images**: 10/10 new products display real product images by
+  source-site URL with attribution (SSG 이마트몰/SSG.COM/SSG 신세계백화점,
+  Olive Young US, Gentle Monster official, Mozillion, Nintendo Korea
+  official, Lotte ON, Lotte Home Shopping); AI illustrations in
+  `assets/products/` are load-failure fallbacks. Third-party photos are
+  not copied into the repo. SSG CDN requires a browser UA (403 for
+  default curl UA) but serves 200 image/jpeg with browser UA +
+  cross-site Referer. Overall 24/25 real source-linked, 1/25 AI
+  (Cheongdam house, unchanged).
+- **Friday cadence**: anchor **2026-12-18 (Friday)**, then every 14 days
+  (2027-01-01, 01-15, 01-29, …). `isFriday()` replaces Monday checks in
+  viewer/`validateEdition`; `editions/index.json` anchor/weekday,
+  `scripts/build-edition.mjs`, schema description, runbook and viewer
+  banner copy updated. Off-cadence Fridays and Mondays rejected.
+- **Daily DM removed**: viewer 「오늘의 특가 每日精選 DM」 toggle,
+  `buildDailySnapshot` rotation logic and daily copy deleted; only the
+  Complete DM remains. Stamp card / quiz / detail unchanged. Formal DM
+  is sent only on biweekly Friday edition publication, to customer
+  陳采吟 (Messenger 1:1) by Mia — not by this implementation task.
+- **First edition published today**: `edition-2026-12-18`
+  (겨울 인기 상품 25선 · 冬季熱門商品25選, 25 products, period
+  2026-12-18–12-31) built with the new
+  `build-edition.mjs --catalog` mode from the complete catalog across
+  archived lessons (display info + canonical references only). Complete
+  DM shows this edition (period + 25件 banner); historical selector
+  includes it. Old lesson snapshot SHAs unchanged (asserted in tests).
+- Tests: **60/60 PASS** (catalog exactly 25, new-10 ids/categories/
+  hooks/badges/sources/images, edition shipped 25 + banner, Friday
+  cadence, no-daily assertions, 24-product edition rejected, old
+  snapshot SHA unchanged). NOT VERIFIED: live browser clicking, speech
+  hearing, 390/768/1440px layouts, real-image hotlink behaviour on
+  device (curl cross-site Referer verified 200 for all 10).

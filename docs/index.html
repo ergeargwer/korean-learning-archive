@@ -48,7 +48,7 @@ input,select{padding:6px 8px;border:2px solid var(--red);border-radius:4px;font-
 @media (min-width:640px){.dm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1024px){.dm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1280px){.dm-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-/* Few-product lessons (the daily norm is 1-3) fill the row instead of
+/* Few-product collections fill the row instead of
    leaving empty grid tracks beside single-card category sections. */
 .dm-grid--fill[data-count="1"]{grid-template-columns:minmax(0,420px)}
 .dm-grid--fill[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -101,9 +101,6 @@ input,select{padding:6px 8px;border:2px solid var(--red);border-radius:4px;font-
 .panel ul{margin:4px 0;padding-left:18px}
 .price-big{color:var(--red);font-size:34px;font-weight:900;line-height:1}
 /* Complete / Daily Special DM entry-point toggle */
-.dm-toggle{display:flex;gap:6px;margin:2px 0 4px}
-.dm-toggle button{flex:1;appearance:none;font:inherit;font-weight:900;font-size:15px;padding:7px 6px;border:2px solid var(--red);border-radius:4px;background:#fff;color:var(--red-dark);cursor:pointer}
-.dm-toggle button[aria-pressed="true"]{background:var(--red);color:#fff}
 .canonical-ids{font-size:11px;color:var(--muted);word-break:break-all}
 /* Biweekly Complete DM edition banner */
 .edition-banner{background:var(--ink);color:#fff;border-radius:6px;padding:8px 10px;margin:4px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -209,12 +206,8 @@ body.modal-open{overflow:hidden}
 </div>
 
 <main>
-  <!-- Daily DM (dense flyer) -->
-  <section id="dmView" aria-label="每日 DM">
-    <div class="dm-toggle" role="group" aria-label="DM 入口切換">
-      <button type="button" id="modeDaily" aria-pressed="true">오늘의 특가 · 每日精選 DM</button>
-      <button type="button" id="modeComplete" aria-pressed="false">전체 상품 · 完整商品 DM</button>
-    </div>
+  <!-- Complete DM (dense flyer), biweekly Friday editions -->
+  <section id="dmView" aria-label="完整商品 DM">
     <div class="controls">
       <label class="grow">選擇日期教材
         <select id="lessonSelect" aria-label="選擇日期教材"></select>
@@ -230,7 +223,7 @@ body.modal-open{overflow:hidden}
 
   <!-- Product / lesson detail -->
   <section id="detailView" hidden aria-label="學習詳細內容">
-    <button class="back-btn" id="backBtn" type="button">← 回每日 DM</button>
+    <button class="back-btn" id="backBtn" type="button">← 回完整商品 DM</button>
     <div id="detail"></div>
   </section>
 </main>
@@ -333,7 +326,37 @@ const REAL_PRODUCT_IMAGES = {
     sourcePage: "https://tirtir.global/products/mask-fit-red-cushion-clearance", checkedDate: "2026-12-18" },
   "rip-seulliping-maseukeu": { url: "https://images-kr.amoremall.com/products/111970000474/111970000474_01.png?1732466969532&resize=1100:1100&shrink=1100:1100",
     source: "아모레몰 (Amoremall) 공식",
-    sourcePage: "https://www.amoremall.com/kr/ko/product/detail?onlineProdSn=20978&onlineProdCode=111970001785", checkedDate: "2026-12-18" }
+    sourcePage: "https://www.amoremall.com/kr/ko/product/detail?onlineProdSn=20978&onlineProdCode=111970001785", checkedDate: "2026-12-18" },
+  "buldak-bokkeummyeon": { url: "https://sitem.ssgcdn.com/64/92/54/item/0000008549264_i1_1200.jpg",
+    source: "SSG 이마트몰 (SSG Emart Mall)",
+    sourcePage: "https://emart.ssg.com/item/itemDtl.ssg?itemId=0000008549264&siteNo=6001", checkedDate: "2026-12-18" },
+  "notideu-doneot": { url: "https://sitem.ssgcdn.com/46/05/75/item/1000535750546_i1_1200.jpg",
+    source: "SSG.COM",
+    sourcePage: "https://www.ssg.com/item/itemView.ssg?itemId=1000535750546", checkedDate: "2026-12-18" },
+  "medikyubeu-buseuteo-peuro": { url: "https://use-image.oliveyoung.com/images/prd/temp-107c0714-4dcb-46d2-bd18-e30b6fd05549/thumbnail/80ac96ee-6771-4e2b-9138-893b62b41b8a.jpg",
+    source: "Olive Young US",
+    sourcePage: "https://us.oliveyoung.com/products/UA81995088", checkedDate: "2026-12-18" },
+  "taembeorinjeu-peopyum": { url: "https://sitem.ssgcdn.com/44/24/83/item/1000517832444_i1_1200.jpg",
+    source: "SSG 신세계백화점 (SSG Shinsegae)",
+    sourcePage: "https://www.ssg.com/item/itemView.ssg?itemId=1000517832444&siteNo=6009&salestrNo=1004", checkedDate: "2026-12-18" },
+  "jenteulmonseuteo-seongeullaseu": { url: "https://gm-prd-resource.gentlemonster.com/catalog/product/bulk/9088de99-2d70-4f7e-9bcb-2881f9ddb159/11005023_D_45_DETAIL.jpg",
+    source: "Gentle Monster 공식",
+    sourcePage: "https://www.gentlemonster.com/kr/en/item/0P0M4JBK9F0P0/soho01-br", checkedDate: "2026-12-18" },
+  "gaelleoksi-j-peullip": { url: "https://www.mozillion.com/storage/product_model_images/1788166413_1784797137_samsung-galaxy-zflip-8-pink-quater-front.png",
+    source: "Mozillion",
+    sourcePage: "https://www.mozillion.com/bundle/samsung/galaxy-z-flip-8", checkedDate: "2026-12-18" },
+  "seuwichi-2": { url: "https://www.nintendo.com/kr/hardware/switch2/lineup/assets/img/img_products_switch2_jp.png",
+    source: "한국닌텐도 (Nintendo Korea) 공식",
+    sourcePage: "https://www.nintendo.com/kr/hardware/switch2/lineup/index.html", checkedDate: "2026-12-18" },
+  "jeonggwanjang-hongsamjeong": { url: "https://contents.lotteon.com/itemimage/20260910163203/LO/27/68/22/56/02/_2/76/82/25/60/3/LO2768225602_2768225603_1.jpg",
+    source: "롯데ON (Lotte ON)",
+    sourcePage: "https://price.enuri.com/catalog/13749153?toggle=card", checkedDate: "2026-12-18" },
+  "noseupeiseu-nupsi-paeding": { url: "https://image2.lotteimall.com/goods/28/55/42/3135425528_1.jpg",
+    source: "롯데홈쇼핑 (Lotte Home Shopping)",
+    sourcePage: "https://price.enuri.com/catalog/136223955?toggle=card", checkedDate: "2026-12-18" },
+  "daiseun-eoeoraep": { url: "https://contents.lotteon.com/itemimage/20261218111145/LO/25/61/10/19/98/_2/56/11/01/99/9/LO2561101998_2561101999_1.jpg/dims/resizef/554X554/format/webp/optimize",
+    source: "롯데ON (Lotte ON)",
+    sourcePage: "https://www.lotteon.com/p/product/LO2561101998", checkedDate: "2026-12-18" }
 };
 function realProductImage(product) {
   if (!product) return null;
@@ -748,33 +771,6 @@ function displayEntry(product, lesson, registry, entryPoint, order) {
     source_lesson_id: lesson.lesson_id || null
   };
 }
-/* AC-29: daily snapshot = display info + canonical reference only. The
-   version recorded is the one current when the selection is created.
-   Daily Special stays 1-3 products even when the source lesson is a
-   biweekly Complete DM edition lesson with 25-30 products: with a date,
-   the 3 picks rotate deterministically by day offset from the lesson
-   date, so each day of the edition features a different trio. */
-const DAILY_SPECIAL_MAX = 3;
-function buildDailySnapshot(lesson, registry, opts = {}) {
-  const products = lesson.products || [];
-  const limit = Math.max(1, Math.min(DAILY_SPECIAL_MAX, opts.limit || DAILY_SPECIAL_MAX));
-  let picks = products;
-  if (products.length > limit) {
-    let start = 0;
-    if (opts.date && lesson.lesson_date) {
-      const offset = Math.max(0, diffDays(lesson.lesson_date, opts.date));
-      start = (offset * limit) % products.length;
-    }
-    picks = Array.from({ length: limit },
-      (_, i) => products[(start + i) % products.length]);
-  }
-  return {
-    selection_date: lesson.lesson_date || null,
-    source_lesson_id: lesson.lesson_id || null,
-    entries: picks.map((p, i) =>
-      displayEntry(p, lesson, registry, "daily-special", i))
-  };
-}
 /* Complete DM: every known product once, at its current published version,
    display info from its most recent archived occurrence. */
 function buildCompleteCatalog(lessons, registry) {
@@ -789,19 +785,18 @@ function buildCompleteCatalog(lessons, registry) {
 }
 /* ── Biweekly Complete DM editions （總 DM 雙週版次） ──────────────────
    User spec (2026-12-18): the Complete Product DM （總 DM) updates every
-   two weeks on Monday, 25-30 products per edition. Anchor: first
-   edition Monday 2026-12-21, then 2027-01-04, 01-18, 02-01, ... Each
-   edition runs 14 days (Monday to the Sunday after next).
+   two weeks on Friday, 25-30 products per edition. Anchor: first
+   edition Friday 2026-12-18, then 2027-01-01, 01-15, 01-29, ... Each
+   edition runs 14 days (Friday to the Thursday after next).
    Data model: editions/index.json lists editions; editions/<edition_id>.json
    is one immutable edition snapshot carrying DISPLAY information +
-   canonical learning_content_id/version references only (same AC-29
-   principle as the daily snapshot). Learning content itself lives in
-   the canonical registry, sourced from the edition Monday's archived
+   canonical learning_content_id/version references only (AC-29 principle). Learning content itself lives in
+   the canonical registry, sourced from archived
    lesson snapshot — the edition file never copies vocabulary,
    conversations, grammar, pronunciation or audio. Historical edition
    files are never rewritten by a newer edition. See
    BIWEEKLY_DM_RUNBOOK.md for the publishing procedure. */
-const EDITION_ANCHOR_DATE = "2026-12-21"; // first edition Monday
+const EDITION_ANCHOR_DATE = "2026-12-18"; // first edition Friday
 const EDITION_PERIOD_DAYS = 14;
 const EDITION_MIN_PRODUCTS = 25;
 const EDITION_MAX_PRODUCTS = 30;
@@ -824,14 +819,14 @@ function diffDays(fromStr, toStr) {
   if (!a || !b) return NaN;
   return Math.round((b - a) / 86400000);
 }
-function isMonday(dateStr) {
+function isFriday(dateStr) {
   const d = parseDateStr(dateStr);
-  return !!d && d.getUTCDay() === 1;
+  return !!d && d.getUTCDay() === 5;
 }
-/* A publish date is valid only on the biweekly Monday cadence anchored
-   at 2026-12-21: anchor + 14k days, k >= 0. */
+/* A publish date is valid only on the biweekly Friday cadence anchored
+   at 2026-12-18: anchor + 14k days, k >= 0. */
 function isEditionPublishDate(dateStr) {
-  if (!isMonday(dateStr)) return false;
+  if (!isFriday(dateStr)) return false;
   const diff = diffDays(EDITION_ANCHOR_DATE, dateStr);
   return diff >= 0 && diff % EDITION_PERIOD_DAYS === 0;
 }
@@ -850,7 +845,7 @@ function shortDateLabel(dateStr) {
   const d = parseDateStr(dateStr);
   return d ? (d.getUTCMonth() + 1) + "/" + d.getUTCDate() : String(dateStr ?? "");
 }
-/* e.g. "12/21–1/3 版 · 28件" */
+/* e.g. "12/18–12/31 版 · 25件" */
 function editionPeriodLabel(edition) {
   if (!edition) return "";
   const count = Array.isArray(edition.entries)
@@ -874,7 +869,7 @@ function validateEdition(edition, registry) {
   const pub = edition.publish_date;
   if (!parseDateStr(pub)) bad("publish_date must be YYYY-MM-DD: " + pub);
   else {
-    if (!isMonday(pub)) bad("publish_date must be a Monday: " + pub);
+    if (!isFriday(pub)) bad("publish_date must be a Friday: " + pub);
     else if (!isEditionPublishDate(pub))
       bad("publish_date off the biweekly cadence anchored " +
         EDITION_ANCHOR_DATE + ": " + pub);
@@ -963,8 +958,14 @@ function validateEditionIndex(index) {
    canonical content source). Throws with every validation error when
    the edition would be invalid, so a half-finished edition is never
    written. */
-function buildEditionSnapshot({ publish_date, theme_ko, theme_zh, lesson, registry }) {
+function buildEditionSnapshot({ publish_date, theme_ko, theme_zh, lesson, registry, entries, source_lesson_id }) {
   const period = editionPeriod(publish_date);
+  const editionEntries = entries
+    ? entries.map((e, i) => ({ ...e, display_order: i, selection_date: publish_date }))
+    : (lesson && lesson.products || []).map((p, i) => ({
+      ...displayEntry(p, lesson, registry, "complete", i),
+      selection_date: publish_date
+    }));
   const edition = {
     schema_version: "1.0.0",
     kind: "biweekly-complete-dm-edition",
@@ -974,12 +975,9 @@ function buildEditionSnapshot({ publish_date, theme_ko, theme_zh, lesson, regist
     valid_until: period.valid_until,
     theme_ko, theme_zh,
     price_notice: EDITION_PRICE_NOTICE,
-    source_lesson_id: lesson && lesson.lesson_id || null,
-    product_count: (lesson && lesson.products || []).length,
-    entries: (lesson && lesson.products || []).map((p, i) => ({
-      ...displayEntry(p, lesson, registry, "complete", i),
-      selection_date: publish_date
-    }))
+    source_lesson_id: source_lesson_id || (lesson && lesson.lesson_id) || null,
+    product_count: editionEntries.length,
+    entries: editionEntries
   };
   const v = validateEdition(edition, registry);
   if (!v.ok) throw new Error("invalid edition: " + v.errors.join("; "));
@@ -1032,7 +1030,7 @@ function renderEditionBanner(selection) {
   return `<div class="edition-banner" aria-label="總 DM 版次">
     <span class="edition-theme">전체 상품 · 完整商品 DM</span>
     <span class="edition-meta">目前 ${esc(n)}件</span>
-    <span class="edition-note">雙週版次首版 ${esc(EDITION_ANCHOR_DATE)}（週一）發布，之後每兩週更新一版（25–30件）</span>
+    <span class="edition-note">雙週版次首版 ${esc(EDITION_ANCHOR_DATE)}（週五）發布，之後每兩週更新一版（25–30件）</span>
   </div>`;
 }
 /* The ONE resolution path both entry points use (AC-27/28). A reference
@@ -1305,8 +1303,157 @@ const PRODUCT_LESSON_LINES = {
       { speaker: "점원", speakerZh: "店員", korean: "자기 전에 발라 보세요.", chinese: "請睡前塗塗看。", romanization: "jagi jeone balla boseyo" }
     ],
     dialogueNote: "입술 = 嘴唇；자기 전에 = 睡前。건조하다 = 乾燥，和 촉촉하다 相反。"
+  },
+  "buldak-bokkeummyeon": {
+    examples: [
+      { korean: "불닭볶음면 한 봉지 주세요.", chinese: "請給我一包火雞麵。", romanization: "buldak bokkeummyeon han bongji juseyo", note: "한 봉지 = 一包；주세요 = 請給我。" },
+      { korean: "너무 매워서 우유랑 같이 먹었어요.", chinese: "太辣了，所以配牛奶一起吃了。", romanization: "neomu maewo-seo uyurang gachi meogeosseoyo", note: "-아서/어서 表原因；맵다（辣）→ 매워서。" },
+      { korean: "치즈를 넣으면 덜 매워요.", chinese: "加起司就沒那麼辣。", romanization: "chijeureul neoheumyeon deol maewoyo", note: "넣다（放進去）+ -으면 = 如果；덜 = 較少。" }
+    ],
+    dialogueTitle: "買火雞麵：敢吃辣嗎",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "불닭볶음면 있어요?", chinese: "有火雞麵嗎？", romanization: "buldak bokkeummyeon isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 아주 매워요.", chinese: "有，非常辣。", romanization: "ne, aju maewoyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "우유도 같이 주세요.", chinese: "也請一起給我牛奶。", romanization: "uyudo gachi juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "라면 = 泡麵；맵다（辣）的反義是 달다（甜）。볶음면 是拌炒麵、沒有湯。"
+  },
+  "notideu-doneot": {
+    examples: [
+      { korean: "우유 생크림 도넛 하나 포장해 주세요.", chinese: "請幫我打包一個牛奶鮮奶油甜甜圈。", romanization: "uyu saengkeurim doneot hana pojanghae juseyo", note: "포장하다 = 打包；-아/어 주세요 = 請幫我…。" },
+      { korean: "생크림이 가득 들어 있어요.", chinese: "裡面塞滿鮮奶油。", romanization: "saengkeurimi gadeuk deureo isseoyo", note: "가득 = 滿滿地；들어 있다 = 裝在裡面。" },
+      { korean: "디저트로 도넛을 먹어요.", chinese: "飯後甜點吃甜甜圈。", romanization: "dijeoteuro doneoseul meogeoyo", note: "으로 = 作為；디저트 = 甜點。" }
+    ],
+    dialogueTitle: "買甜甜圈：奶油爆漿",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "우유 생크림 도넛 있어요?", chinese: "有牛奶鮮奶油甜甜圈嗎？", romanization: "uyu saengkeurim doneot isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 생크림이 가득해요.", chinese: "有，鮮奶油塞得滿滿的。", romanization: "ne, saengkeurimi gadeukhaeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "하나 포장해 주세요.", chinese: "請幫我打包一個。", romanization: "hana pojanghae juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "생크림 = 鮮奶油；포장해 주세요 是外帶打包的固定說法。"
+  },
+  "medikyubeu-buseuteo-peuro": {
+    examples: [
+      { korean: "집에서 홈케어 기기를 써 보고 싶어요.", chinese: "想在家試用看看居家保養儀器。", romanization: "jibeseo homkeeo gigireul sseo bogo sipeoyo", note: "-아/어 보고 싶어요 = 想試著…。" },
+      { korean: "피부 관리를 집에서 해요.", chinese: "在家做皮膚保養。", romanization: "pibu gwanrireul jibeseo haeyo", note: "피부 = 皮膚；관리 = 管理、保養。" },
+      { korean: "매일 조금씩 써요.", chinese: "每天用一點點。", romanization: "maeil jogeumssik sseoyo", note: "매일 = 每天；조금씩 = 一點一點地。" }
+    ],
+    dialogueTitle: "看美容儀：在家保養",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "에이지알 부스터 프로 있어요?", chinese: "有 AGE-R Booster Pro 嗎？", romanization: "eijial buseuteo peuro isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 홈케어 기기예요.", chinese: "有，是居家保養儀器。", romanization: "ne, homkeeo gigiyeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "써 봐도 돼요?", chinese: "可以試用看看嗎？", romanization: "sseo bwado dwaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "홈케어 = 在家保養；기기 = 儀器。써 봐도 돼요? 是試用請求。"
+  },
+  "taembeorinjeu-peopyum": {
+    examples: [
+      { korean: "이 향수 향기가 은은해서 마음에 들어요.", chinese: "這款香水的香氣很淡雅，我很喜歡。", romanization: "i hyangsu hyanggiga euneunhaeseo maeume deureoyo", note: "은은하다 = 淡雅；마음에 들다 = 中意。" },
+      { korean: "머스크 향을 좋아해요.", chinese: "我喜歡麝香的香味。", romanization: "meoseukeu hyangeul joahaeyo", note: "향 = 香味；좋아하다 → 좋아해요。" },
+      { korean: "향수를 뿌리고 나가요.", chinese: "噴了香水出門。", romanization: "hyangsureul ppurigo nagayo", note: "뿌리다 = 噴灑；-고 = 然後。" }
+    ],
+    dialogueTitle: "試香水：淡雅麝香",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "퍼퓸 카모 있어요?", chinese: "有香水 CHAMO 嗎？", romanization: "peopyum kamo isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 머스크 향이에요.", chinese: "有，是麝香調。", romanization: "ne, meoseukeu hyangieyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "향기가 은은해요.", chinese: "香氣很淡雅。", romanization: "hyanggiga euneunhaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 인기예요.", chinese: "是的，很熱門。", romanization: "ne, ingiyeyo" }
+    ],
+    dialogueNote: "향수 = 香水；향기 = 香氣。은은하다 形容香氣淡雅不刺鼻。"
+  },
+  "jenteulmonseuteo-seongeullaseu": {
+    examples: [
+      { korean: "이 선글라스를 써 봐도 돼요?", chinese: "我可以試戴這副太陽眼鏡嗎？", romanization: "i seongeullaseureul sseo bwado dwaeyo", note: "쓰다 用於戴眼鏡；-(아/어) 봐도 돼요? 請求許可。" },
+      { korean: "자외선이 강해서 선글라스를 써요.", chinese: "紫外線很強，所以戴太陽眼鏡。", romanization: "jaoeseoni ganghaeseo seongeullaseureul sseoyo", note: "자외선 = 紫外線；강하다 = 強。" },
+      { korean: "안경이 가벼워요.", chinese: "眼鏡很輕。", romanization: "angyeongi gabyeowoyo", note: "안경 = 眼鏡；가볍다（輕）→ 가벼워요。" }
+    ],
+    dialogueTitle: "試墨鏡：臉小一號",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "소호 선글라스 있어요?", chinese: "有 Soho 太陽眼鏡嗎？", romanization: "soho seongeullaseu isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 써 보세요.", chinese: "有，請試戴。", romanization: "ne, sseo boseyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "얼굴이 작아 보여요.", chinese: "臉看起來變小了。", romanization: "eolguri jaga boyeoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 인기예요.", chinese: "是的，很熱門。", romanization: "ne, ingiyeyo" }
+    ],
+    dialogueNote: "선글라스 = 太陽眼鏡；안경 是眼鏡總稱。작아 보이다 = 看起來變小。"
+  },
+  "gaelleoksi-j-peullip": {
+    examples: [
+      { korean: "휴대폰을 접으면 주머니에 쏙 들어가요.", chinese: "手機摺起來就會剛好放進口袋。", romanization: "hyudaeponeul jeobeumyeon jumeonie ssok deureogayo", note: "접다 = 摺；-으면 = 一…就…。" },
+      { korean: "셀피를 찍어요.", chinese: "拍自拍。", romanization: "selpireul jjigeoyo", note: "셀피 = 自拍；찍다 = 拍。" },
+      { korean: "스마트폰을 새로 샀어요.", chinese: "買了新智慧型手機。", romanization: "seumateuponeul saero sasseoyo", note: "새로 = 新地；사다（買）過去式 샀어요。" }
+    ],
+    dialogueTitle: "看摺疊手機：口袋大小",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "갤럭시 Z 플립8 있어요?", chinese: "有 Galaxy Z Flip8 嗎？", romanization: "gaelleoksi jei peullip pal isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 접으면 작아요.", chinese: "有，摺起來很小。", romanization: "ne, jeobeumyeon jagayo" },
+      { speaker: "손님", speakerZh: "客人", korean: "셀피도 찍을 수 있어요?", chinese: "也能拍自拍嗎？", romanization: "selpido jjigeul su isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 손을 안 대도 돼요.", chinese: "可以，不用手扶也行。", romanization: "ne, soneul an daedo dwaeyo" }
+    ],
+    dialogueNote: "스마트폰 = 智慧型手機；폴더블폰 = 摺疊手機，접다 是摺。"
+  },
+  "seuwichi-2": {
+    examples: [
+      { korean: "친구랑 같이 게임을 하고 싶어요.", chinese: "我想和朋友一起玩遊戲。", romanization: "chingurang gachi geimeul hago sipeoyo", note: "-랑 같이 = 和…一起；-고 싶어요 = 想要。" },
+      { korean: "게임기가 새로 나왔어요.", chinese: "遊戲機出了新的。", romanization: "geimgiga saero nawasseoyo", note: "게임기 = 遊戲機；나오다 = 出來、上市。" },
+      { korean: "컨트롤러를 충전해요.", chinese: "幫控制器充電。", romanization: "keonteurolleoreul chungjeonhaeyo", note: "컨트롤러 = 控制器；충전하다 = 充電。" }
+    ],
+    dialogueTitle: "買遊戲機：朋友同樂",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "스위치 2 있어요?", chinese: "有 Switch 2 嗎？", romanization: "seuwichi i isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 게임기도 팔아요.", chinese: "有，連遊戲機也賣。", romanization: "ne, geimgido parayo" },
+      { speaker: "손님", speakerZh: "客人", korean: "친구랑 같이 놀 수 있어요?", chinese: "能和朋友一起玩嗎？", romanization: "chingurang gachi nol su isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 같이 놀아요.", chinese: "可以，一起玩吧。", romanization: "ne, gachi norayo" }
+    ],
+    dialogueNote: "게임기 = 遊戲機；게임 = 遊戲。같이 놀아요 = 一起玩吧。"
+  },
+  "jeonggwanjang-hongsamjeong": {
+    examples: [
+      { korean: "부모님께 홍삼을 선물로 드리고 싶어요.", chinese: "我想送紅蔘給父母當禮物。", romanization: "bumonimkke hongsameul seonmullo deurigo sipeoyo", note: "께 對長輩的「給」；드리다 謙讓語。" },
+      { korean: "선물 포장해 주세요.", chinese: "請幫我禮品包裝。", romanization: "seonmul pojanghae juseyo", note: "선물 = 禮物；포장하다 = 包裝。" },
+      { korean: "홍삼은 쓴맛이 나요.", chinese: "紅蔘有苦味。", romanization: "hongsameun sseunmasi nayo", note: "쓴맛 = 苦味；맛이 나다 = 有…味道。" }
+    ],
+    dialogueTitle: "買紅蔘精：送長輩",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "홍삼정 에브리타임 있어요?", chinese: "有紅蔘精 Everytime 嗎？", romanization: "hongsamjeong ebeuritaim isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 선물로 인기예요.", chinese: "有，送禮很熱門。", romanization: "ne, seonmullo ingiyeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "부모님께 드릴 거예요.", chinese: "要送給父母的。", romanization: "bumonimkke deuril geoyeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 포장해 드릴게요.", chinese: "好的，幫您包裝。", romanization: "ne, pojanghae deurilgeyo" }
+    ],
+    dialogueNote: "홍삼 = 紅蔘；선물 = 禮物。께 是對長輩專用的「給」。"
+  },
+  "noseupeiseu-nupsi-paeding": {
+    examples: [
+      { korean: "이 패딩은 가볍고 따뜻해서 겨울에 매일 입어요.", chinese: "這件羽絨外套又輕又暖，冬天每天都穿。", romanization: "i paedingeun gabyeopgo ttatteuthaeseo gyeoure maeir ibeoyo", note: "-고 並列；-아서/어서 原因。" },
+      { korean: "아우터를 입고 나가요.", chinese: "穿上外套出門。", romanization: "auteoreul ipgo nagayo", note: "아우터 = 外套；입다 = 穿。" },
+      { korean: "솜털이 가득해요.", chinese: "羽絨塞得滿滿的。", romanization: "somteori gadeukhaeyo", note: "솜털 = 羽絨；가득하다 = 滿滿的。" }
+    ],
+    dialogueTitle: "買羽絨外套：國民款",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "눕시 패딩 있어요?", chinese: "有 Nuptse 羽絨外套嗎？", romanization: "nupsi paeding isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 국민 패딩이에요.", chinese: "有，是國民羽絨外套。", romanization: "ne, gungmin paedingieyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "가볍고 따뜻해요?", chinese: "輕又暖嗎？", romanization: "gabyeopgo ttatteuthaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 매일 입기 좋아요.", chinese: "是的，很適合每天穿。", romanization: "ne, maeil ipgi joayo" }
+    ],
+    dialogueNote: "패딩 = 羽絨外套；아우터 = 外套。국민 是「國民、全民」的意思。"
+  },
+  "daiseun-eoeoraep": {
+    examples: [
+      { korean: "아침마다 에어랩으로 머리를 손질해요.", chinese: "我每天早上用 Airwrap 整理頭髮。", romanization: "achimmada eoeoraebeuro meorireul sonjilhaeyo", note: "-마다 = 每…；으로 = 用…工具。" },
+      { korean: "웨이브가 자연스러워요.", chinese: "波浪捲很自然。", romanization: "weibeuga jayeonseureowoyo", note: "웨이브 = 波浪捲；자연스럽다 = 自然。" },
+      { korean: "머리를 말리고 나가요.", chinese: "吹乾頭髮再出門。", romanization: "meorireul malligo nagayo", note: "말리다 = 弄乾；머리 = 頭髮。" }
+    ],
+    dialogueTitle: "看造型器：風捲頭髮",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "에어랩 i.d. 있어요?", chinese: "有 Airwrap i.d. 嗎？", romanization: "eoeoraep aideu isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 바람으로 말아요.", chinese: "有，用風捲頭髮。", romanization: "ne, barameuro marayo" },
+      { speaker: "손님", speakerZh: "客人", korean: "웨이브가 돼요?", chinese: "能捲出波浪嗎？", romanization: "weibeuga dwaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 자연스러워요.", chinese: "可以，很自然。", romanization: "ne, jayeonseureowoyo" }
+    ],
+    dialogueNote: "미용가전 = 美容家電；머리 = 頭髮，손질하다 是整理打理。"
   }
-
 };
 /* Quiz rules (2026-12-18 user spec): exactly 10 questions, 10 points
    each, stamp only at a perfect 100. Every Korean segment in a prompt
@@ -1624,7 +1771,7 @@ function renderCanonicalDetail(content, entry, manifest, base, now = new Date(),
    in the collection. No per-entry-point markup, classes or layout branch:
    category is always the colored bar on the card (never a section head in
    one DM and a bar in the other), and the grid wrapper is always identical
-   (fill rules only widen few-product rows so daily 1-3 product DMs stay
+   (fill rules only widen few-product rows so small collections stay
    dense; larger collections flow into the same responsive columns). */
 function renderDMFormat(entries, manifest, base, now = new Date()) {
   const list = entries || [];
@@ -1658,8 +1805,6 @@ let currentManifest = null;
 const lessonCache = new Map();
 let registry = null;     // canonical learning-content registry (all lessons)
 let allLessons = [];     // every archived lesson snapshot
-let dmMode = "daily";    // "daily" (Daily Special) | "complete" (Complete Product DM)
-let dailySnapshot = null;
 let completeCatalog = [];
 let editions = [];       // biweekly Complete DM edition snapshots (validated)
 let selectedEditionId = ""; // "" = current edition automatically
@@ -1688,24 +1833,17 @@ function completeSelection() {
 function renderDM() {
   const lesson = currentLesson;
   const selection = completeSelection();
-  $("announce").textContent = dmMode === "complete" && selection.edition
+  $("announce").textContent = selection.edition
     ? `${selection.edition.theme_ko} ${selection.edition.theme_zh} · ${editionPeriodLabel(selection.edition)} · 전체 상품 完整商品 DM`
-    : `${lesson.lesson_date} · ${lesson.theme || ""} ${lesson.theme_zh || ""} · ${lesson.difficulty || lesson.level || ""}` +
-      (dmMode === "complete" ? " · 전체 상품 完整商品 DM" : " · 오늘의 특가 每日精選 DM");
-  $("modeDaily").setAttribute("aria-pressed", String(dmMode === "daily"));
-  $("modeComplete").setAttribute("aria-pressed", String(dmMode === "complete"));
+    : `${lesson.lesson_date} · ${lesson.theme || ""} ${lesson.theme_zh || ""} · ${lesson.difficulty || lesson.level || ""} · 전체 상품 完整商品 DM`;
   const editionWrap = $("editionWrap");
-  if (editionWrap) editionWrap.hidden = !(dmMode === "complete" && editions.length);
-  /* Complete DM shows the current biweekly edition (25-30 products);
-     before the first edition it falls back to the full catalog.
-     Daily Special stays 1-3 rotating picks. Both render display
-     entries referencing the same canonical learning content; clicking
+  if (editionWrap) editionWrap.hidden = !editions.length;
+  /* Complete DM shows the current biweekly Friday edition (25-30
+     products); before/without an edition it falls back to the full
+     catalog. Entries reference canonical learning content; clicking
      resolves through the one resolveLearningContent path. */
-  $("dmStatus").innerHTML = dmMode === "complete"
-    ? renderEditionBanner(selection) : "";
-  dailySnapshot = buildDailySnapshot(lesson, registry, { date: todayStr() });
-  const entries = dmMode === "complete" ? selection.entries : dailySnapshot.entries;
-  $("dmSections").innerHTML = renderEntrySections(entries, currentManifest, BASE);
+  $("dmStatus").innerHTML = renderEditionBanner(selection);
+  $("dmSections").innerHTML = renderEntrySections(selection.entries, currentManifest, BASE);
   updateStampUI();
   document.querySelectorAll(".pcard").forEach(card =>
     card.addEventListener("click", () => openEntry({
@@ -1947,8 +2085,7 @@ function openEntry(ref) {
     $("dmStatus").innerHTML = `<p class="error">學習內容解析失敗：${esc(e.message)}</p>`;
     return;
   }
-  const pool = dmMode === "complete" ? completeSelection().entries
-    : (dailySnapshot ? dailySnapshot.entries : []);
+  const pool = completeSelection().entries;
   const entry = pool.find(e => e.product_id === ref.product_id) ||
     editions.flatMap(e => e.entries).find(e => e.product_id === ref.product_id) ||
     completeCatalog.find(e => e.product_id === ref.product_id);
@@ -1973,8 +2110,7 @@ function openEntry(ref) {
 }
 
 function openProduct(productId) {
-  const entry = (dailySnapshot && dailySnapshot.entries.find(e => e.product_id === productId)) ||
-    completeSelection().entries.find(e => e.product_id === productId) ||
+  const entry = completeSelection().entries.find(e => e.product_id === productId) ||
     completeCatalog.find(e => e.product_id === productId);
   if (entry) openEntry(entry);
 }
@@ -1989,8 +2125,6 @@ $("backBtn").addEventListener("click", () => {
   history.replaceState(null, "", "#" + (currentEntry ? currentEntry.date : ""));
 });
 $("lessonSelect").addEventListener("change", e => selectLesson(e.target.value, false));
-$("modeDaily").addEventListener("click", () => { dmMode = "daily"; showDM(); renderDM(); });
-$("modeComplete").addEventListener("click", () => { dmMode = "complete"; showDM(); renderDM(); });
 $("editionSelect").addEventListener("change", e => {
   selectedEditionId = e.target.value; // "" = current edition
   showDM(); renderDM();

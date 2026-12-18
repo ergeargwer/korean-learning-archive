@@ -1,20 +1,22 @@
 # 總 DM 雙週版次更新 Runbook（BIWEEKLY_DM_RUNBOOK）
 
 給排程 agent 照著執行的發布手冊。用戶規格（2026-12-18）：
-「總dm 每兩週更新一版（星期一更新）商品數量25～30件」
+「總dm 每兩週更新一版商品數量25～30件」；同日改版：更新日改為
+星期五、由 2026-12-18 起算，**清除所有每日 DM**，每雙週週五
+發布版次後發送正式 DM 給客戶陳采吟（Messenger 一對一）。
 
 ## 1. 錨點與雙週判定
 
-- **首版：2026-12-21（週一）**。其後每 14 天一個週一：
-2027-01-04、01-18、02-01、02-15、03-01、03-15、03-29、04-12、…
-- 判定公式：`publish_date` 是週一，且
-`(publish_date − 2026-12-21) % 14 == 0` 且差值 ≥ 0。
-Viewer 的 `isEditionPublishDate()` 就是這個規則，非錨點週一
-（例如 2026-12-28）會被驗證拒絕。
-- 版期 14 天：`valid_from = publish_date`（週一），
-`valid_until = publish_date + 13 天`（隔週週日）。
-例：2026-12-21 版 → 12/21–1/3。
-- 排程當天若已過週一（延遲執行），仍以該週一為 `publish_date`
+- **首版：2026-12-18（週五）**，25 件，版期 2026-12-18–12-31。
+其後每 14 天一個週五：2027-01-01、01-15、01-29、02-12、…
+- 判定公式：`publish_date` 是週五，且
+`(publish_date − 2026-12-18) % 14 == 0` 且差值 ≥ 0。
+Viewer 的 `isEditionPublishDate()` 就是這個規則，非錨點週五
+（例如 2026-12-25）會被驗證拒絕。
+- 版期 14 天：`valid_from = publish_date`（週五），
+`valid_until = publish_date + 13 天`（隔週週四）。
+例：2026-12-18 版 → 12/18–12/31。
+- 排程當天若已過週五（延遲執行），仍以該週五為 `publish_date`
 補發，**不要把錨點往後推**，下一版照原錨點走。
 - 若該版已發布（`editions/edition-<publish_date>.json` 已存在），
 不要重發、不要覆寫；確認 index 有登記後回報「本版已發布」即可。
@@ -28,17 +30,18 @@ Viewer 的 `isEditionPublishDate()` 就是這個規則，非錨點週一
 | `editions/index.json` | 版次索引（anchor、cadence、各版 metadata） |
 | `index.json`、`vocabulary/vocabulary-index.json`、`canonical/learning-content-index.json` | 既有索引，新增 lesson 後同步更新 |
 
-鐵則（比照 AC-29 daily snapshot 原則）：
+鐵則（AC-29 原則）：
 
 - 版次 snapshot **不複製**單字、對話、文法、發音、例句、音檔、
 描述、羅馬拼音。`validateEdition()` 會拒絕這些欄位出現在 entries。
-- 學習內容只走 canonical 單一來源：總 DM 與每日精選 DM 同商品
-解析到同一 `learning_content_id` + version，詳細頁 byte-identical。
+- 學習內容只走 canonical 單一來源：總 DM 商品解析到同一
+`learning_content_id` + version，詳細頁 byte-identical。
 - 已發布的 lesson snapshot 與 edition snapshot **永不改寫**。
 商品內容要修訂，就在下一版 lesson 裡以同 `product_id` 寫新內容，
 系統自動產生新 version，歷史版次仍參照舊 version、可重現。
-- 每日精選 DM 維持 1–3 件：viewer 會從最新 lesson 以日期輪替
-取 3 件，不要為了每日 DM 另外建小 lesson。
+- **沒有每日 DM**（2026-12-18 用戶清除）：viewer 只留總 DM，
+不要建每日精選、不要每日輪替、不要每日發送。正式 DM 只在
+雙週週五版次發布後發給客戶陳采吟。
 
 ## 3. 選題與選品
 
@@ -180,9 +183,12 @@ d["content_hash"] = hashlib.sha256(s.encode()).hexdigest()
 ```sh
 node scripts/build-edition.mjs --lesson edition-<publish_date> \
 --theme-ko "<韓文主題>" --theme-zh "<繁中主題>"
+# 或以完整目錄建版（首版 2026-12-18 即用此方式）：
+node scripts/build-edition.mjs --catalog --date <publish_date> \
+--theme-ko "<韓文主題>" --theme-zh "<繁中主題>"
 ```
 腳本會用 viewer 同一套 `validateEdition` 驗證（件數 25–30、
-週一錨點、14 天版期、product_id 不重複、canonical 參照存在），
+週五錨點、14 天版期、product_id 不重複、canonical 參照存在），
 不合格直接失敗且不寫檔；已發布版次內容不同會拒絕覆寫。
 8. 跑全部測試，必須全過：
 ```sh
@@ -194,12 +200,13 @@ tests/lesson-stamp.test.mjs tests/edition.test.mjs
 9. 確認既有封存未被改動：`git diff` 只應出現本版新增檔案與
 三個 index 的 append/重生；舊 lesson/edition 檔案零改動。
 10. Commit（`[Mia]` 開頭，例：
-`[Mia] Biweekly edition 2026-12-21: 겨울 장보기 28 products`）
+`[Mia] Biweekly edition 2027-01-01: 겨울 장보기 28 products`）
 → push main → 驗證 Pages：
 `https://ergeargwer.github.io/korean-learning-archive/` HTTP 200，
 且 `editions/index.json`（raw）含本版 `edition_id`
 （Pages 可能延遲約 1 分鐘，以內容為準重查）。
-11. Messenger 回報（促銷推播文案風格，季節鉤子開頭），格式：
+11. 發送正式 DM 給客戶陳采吟（Messenger 一對一，促銷推播文案
+風格，季節鉤子開頭；只在版次發布後發，不每日發），格式：
 ```
 🍊 <季節鉤子，例如：冬天就是要來顆橘子～>
 <theme_ko> · <theme_zh>

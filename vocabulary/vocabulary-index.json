@@ -1,8 +1,52 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T07:35:00.000Z",
-  "vocabulary_count": 61,
+  "generated_at": "2026-12-18T15:55:00.000Z",
+  "vocabulary_count": 101,
   "vocabulary": [
+    {
+      "vocabulary_id": 80,
+      "vocab_key": "angyeong",
+      "korean": "안경",
+      "chinese_traditional": "眼鏡",
+      "romanization": "angyeong",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "패션",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 97,
+      "vocab_key": "auteo",
+      "korean": "아우터",
+      "chinese_traditional": "外套",
+      "romanization": "auteo",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "의류",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
     {
       "vocabulary_id": 60,
       "vocab_key": "bam",
@@ -180,6 +224,72 @@
       ]
     },
     {
+      "vocabulary_id": 65,
+      "vocab_key": "bokkeummyeon",
+      "korean": "볶음면",
+      "chinese_traditional": "炒拌麵",
+      "romanization": "bokkeummyeon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "라면",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 62,
+      "vocab_key": "buldak-bokkeummyeon",
+      "korean": "불닭볶음면",
+      "chinese_traditional": "火辣雞肉風味鐵板炒麵",
+      "romanization": "buldak bokkeummyeon",
+      "pronunciation": "불닭볶음면 [불딱뽀끔면]，닭볶 連音緊音化，唸 buldak bokkeummyeon",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "라면",
+      "example_korean": "너무 매워서 우유랑 같이 먹었어요.",
+      "example_chinese": "太辣了，所以配牛奶一起吃了。",
+      "grammar_notes": "-아서/어서 表原因；-(이)랑 = 和…一起。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 71,
+      "vocab_key": "byuti-dibaiseu",
+      "korean": "뷰티 디바이스",
+      "chinese_traditional": "美容儀",
+      "romanization": "byuti dibaiseu",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "뷰티 디바이스",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 33,
       "vocab_key": "chaeso",
       "korean": "채소",
@@ -290,6 +400,28 @@
       ]
     },
     {
+      "vocabulary_id": 98,
+      "vocab_key": "daiseun-eoeoraep",
+      "korean": "에어랩 i.d. 멀티 스타일러",
+      "chinese_traditional": "Airwrap i.d. 多功能造型器",
+      "romanization": "eoeoraep aideu meolti seutaileo",
+      "pronunciation": "에어랩 [에어랩]，唸 eoeoraep；스타일러 唸 seutaileo",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "가전",
+      "example_korean": "아침마다 에어랩으로 머리를 손질해요.",
+      "example_chinese": "我每天早上用 Airwrap 整理頭髮。",
+      "grammar_notes": "-마다 = 每…；으로 = 用…工具。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 5,
       "vocab_key": "dalda",
       "korean": "달다",
@@ -330,6 +462,28 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 67,
+      "vocab_key": "dijeoteu",
+      "korean": "디저트",
+      "chinese_traditional": "甜點",
+      "romanization": "dijeoteu",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "디저트",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     },
@@ -400,6 +554,28 @@
       ]
     },
     {
+      "vocabulary_id": 82,
+      "vocab_key": "gaelleoksi-j-peullip",
+      "korean": "갤럭시 Z 플립8",
+      "chinese_traditional": "Galaxy Z Flip8 摺疊手機",
+      "romanization": "gaelleoksi jei peullip pal",
+      "pronunciation": "갤럭시 Z 플립8，플립 收音 ㅂ，唸 gaelleoksi jei peullip pal",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "스마트폰",
+      "example_korean": "휴대폰을 접으면 주머니에 쏙 들어가요.",
+      "example_chinese": "手機摺起來就會剛好放進口袋。",
+      "grammar_notes": "-으면 = 如果／一…就…；쏙 是剛好塞進去的擬態副詞。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 32,
       "vocab_key": "gajeon",
       "korean": "가전",
@@ -444,6 +620,72 @@
       ]
     },
     {
+      "vocabulary_id": 88,
+      "vocab_key": "geim",
+      "korean": "게임",
+      "chinese_traditional": "遊戲",
+      "romanization": "geim",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "게임",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 87,
+      "vocab_key": "geimgi",
+      "korean": "게임기",
+      "chinese_traditional": "遊戲機",
+      "romanization": "geimgi",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "게임",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 91,
+      "vocab_key": "geongang-gineung-sikpum",
+      "korean": "건강기능식품",
+      "chinese_traditional": "健康機能食品",
+      "romanization": "geongang-gineung-sikpum",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "건강식품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 17,
       "vocab_key": "geosil",
       "korean": "거실",
@@ -462,6 +704,28 @@
           "lesson_id": "love-mart-actual-products-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-actual-products/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 73,
+      "vocab_key": "gigi",
+      "korean": "기기",
+      "chinese_traditional": "儀器",
+      "romanization": "gigi",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "뷰티 디바이스",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     },
@@ -598,6 +862,50 @@
       ]
     },
     {
+      "vocabulary_id": 72,
+      "vocab_key": "homkeeo",
+      "korean": "홈케어",
+      "chinese_traditional": "在家保養",
+      "romanization": "homkeeo",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "뷰티 디바이스",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 92,
+      "vocab_key": "hongsam",
+      "korean": "홍삼",
+      "chinese_traditional": "紅蔘",
+      "romanization": "hongsam",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "건강식품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 3,
       "vocab_key": "hoppang",
       "korean": "호빵",
@@ -638,6 +946,50 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 76,
+      "vocab_key": "hyanggi",
+      "korean": "향기",
+      "chinese_traditional": "香氣",
+      "romanization": "hyanggi",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "향수",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 75,
+      "vocab_key": "hyangsu",
+      "korean": "향수",
+      "chinese_traditional": "香水",
+      "romanization": "hyangsu",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "향수",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     },
@@ -730,6 +1082,72 @@
       ]
     },
     {
+      "vocabulary_id": 81,
+      "vocab_key": "jaoeseon",
+      "korean": "자외선",
+      "chinese_traditional": "紫外線",
+      "romanization": "jaoeseon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "패션",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 78,
+      "vocab_key": "jenteulmonseuteo-seongeullaseu",
+      "korean": "소호 01(BR) 선글라스",
+      "chinese_traditional": "Soho 01(BR) 太陽眼鏡",
+      "romanization": "soho gongil seongeullaseu",
+      "pronunciation": "선글라스 [선글라스]，唸 seongeullaseu；소호 唸 soho",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "패션",
+      "example_korean": "이 선글라스를 써 봐도 돼요?",
+      "example_chinese": "我可以試戴這副太陽眼鏡嗎？",
+      "grammar_notes": "-(아/어) 봐도 돼요? = 可以試著…嗎？쓰다 用於戴眼鏡。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 90,
+      "vocab_key": "jeonggwanjang-hongsamjeong",
+      "korean": "홍삼정 에브리타임 로얄",
+      "chinese_traditional": "紅蔘精 Everytime Royal",
+      "romanization": "hongsamjeong ebeuritaim royal",
+      "pronunciation": "홍삼정 [홍삼정]，唸 hongsamjeong；에브리타임 唸 ebeuritaim",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "건강식품",
+      "example_korean": "부모님께 홍삼을 선물로 드리고 싶어요.",
+      "example_chinese": "我想送紅蔘給父母當禮物。",
+      "grammar_notes": "께 是對長輩的「給」；으로/로 = 作為；드리다 是 주다 的謙讓語。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 28,
       "vocab_key": "jeongicha",
       "korean": "전기차",
@@ -792,6 +1210,28 @@
           "lesson_id": "love-mart-actual-products-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-actual-products/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 89,
+      "vocab_key": "keonteurolleo",
+      "korean": "컨트롤러",
+      "chinese_traditional": "控制器",
+      "romanization": "keonteurolleo",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "게임",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     },
@@ -928,6 +1368,28 @@
       ]
     },
     {
+      "vocabulary_id": 64,
+      "vocab_key": "maepda",
+      "korean": "맵다",
+      "chinese_traditional": "辣",
+      "romanization": "maepda",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "라면",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 50,
       "vocab_key": "malgeunssal-seonkeurim",
       "korean": "맑은쌀 선크림",
@@ -968,6 +1430,94 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 70,
+      "vocab_key": "medikyubeu-buseuteo-peuro",
+      "korean": "에이지알 부스터 프로",
+      "chinese_traditional": "AGE-R Booster Pro 美容儀",
+      "romanization": "eijial buseuteo peuro",
+      "pronunciation": "에이지알 부스터 프로，프로 唸 peuro，連起來唸 eijial buseuteo peuro",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "뷰티 디바이스",
+      "example_korean": "집에서 홈케어 기기를 써 보고 싶어요.",
+      "example_chinese": "想在家試用看看居家保養儀器。",
+      "grammar_notes": "-아/어 보고 싶어요 = 想試著…。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 100,
+      "vocab_key": "meori",
+      "korean": "머리",
+      "chinese_traditional": "頭髮",
+      "romanization": "meori",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "가전",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 77,
+      "vocab_key": "meoseukeu",
+      "korean": "머스크",
+      "chinese_traditional": "麝香",
+      "romanization": "meoseukeu",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "향수",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 99,
+      "vocab_key": "miyong-gajeon",
+      "korean": "미용가전",
+      "chinese_traditional": "美容家電",
+      "romanization": "miyong-gajeon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "가전",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     },
@@ -1016,6 +1566,72 @@
       ]
     },
     {
+      "vocabulary_id": 94,
+      "vocab_key": "noseupeiseu-nupsi-paeding",
+      "korean": "1996 레트로 눕시 다운 자켓",
+      "chinese_traditional": "1996 Retro Nuptse 羽絨外套",
+      "romanization": "cheon-gubaek-gusibyuk reteuro nupsi daun jaket",
+      "pronunciation": "눕시 [눕씨]，唸 nupsi；패딩 唸 paeding",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "의류",
+      "example_korean": "이 패딩은 가볍고 따뜻해서 겨울에 매일 입어요.",
+      "example_chinese": "這件羽絨外套又輕又暖，冬天每天都穿。",
+      "grammar_notes": "-고 並列形容詞；-아서/어서 表原因。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 66,
+      "vocab_key": "notideu-doneot",
+      "korean": "우유 생크림 도넛",
+      "chinese_traditional": "牛奶鮮奶油甜甜圈",
+      "romanization": "uyu saengkeurim doneot",
+      "pronunciation": "우유 생크림 도넛，도넛 收音 ㅅ 唸 [도넏]，唸 uyu saengkeurim doneot",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "디저트",
+      "example_korean": "우유 생크림 도넛 하나 포장해 주세요.",
+      "example_chinese": "請幫我打包一個牛奶鮮奶油甜甜圈。",
+      "grammar_notes": "-아/어 주세요 = 請幫我…；하나 = 一個。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 95,
+      "vocab_key": "paeding",
+      "korean": "패딩",
+      "chinese_traditional": "羽絨外套",
+      "romanization": "paeding",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "의류",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 11,
       "vocab_key": "pat",
       "korean": "팥",
@@ -1056,6 +1672,72 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 69,
+      "vocab_key": "pojanghada",
+      "korean": "포장하다",
+      "chinese_traditional": "打包",
+      "romanization": "pojanghada",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "디저트",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 84,
+      "vocab_key": "poldeobeulpon",
+      "korean": "폴더블폰",
+      "chinese_traditional": "摺疊手機",
+      "romanization": "poldeobeulpon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "스마트폰",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 63,
+      "vocab_key": "ramyeon",
+      "korean": "라면",
+      "chinese_traditional": "泡麵",
+      "romanization": "ramyeon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "라면",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     },
@@ -1126,6 +1808,28 @@
       ]
     },
     {
+      "vocabulary_id": 68,
+      "vocab_key": "saengkeurim",
+      "korean": "생크림",
+      "chinese_traditional": "鮮奶油",
+      "romanization": "saengkeurim",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "디저트",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 2,
       "vocab_key": "samgyeopsal",
       "korean": "삼겹살",
@@ -1144,6 +1848,50 @@
           "lesson_id": "sample-winter-01",
           "date": "2026-12-17",
           "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 85,
+      "vocab_key": "selpi",
+      "korean": "셀피",
+      "chinese_traditional": "自拍",
+      "romanization": "selpi",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "스마트폰",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 79,
+      "vocab_key": "seongeullaseu",
+      "korean": "선글라스",
+      "chinese_traditional": "太陽眼鏡",
+      "romanization": "seongeullaseu",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "패션",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     },
@@ -1170,6 +1918,72 @@
       ]
     },
     {
+      "vocabulary_id": 93,
+      "vocab_key": "seonmul",
+      "korean": "선물",
+      "chinese_traditional": "禮物",
+      "romanization": "seonmul",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "건강식품",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 83,
+      "vocab_key": "seumateupon",
+      "korean": "스마트폰",
+      "chinese_traditional": "智慧型手機",
+      "romanization": "seumateupon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "스마트폰",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 86,
+      "vocab_key": "seuwichi-2",
+      "korean": "스위치 2",
+      "chinese_traditional": "Switch 2 遊戲主機",
+      "romanization": "seuwichi i",
+      "pronunciation": "스위치 2，스위치 唸 seuwichi，2 唸 이",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "게임",
+      "example_korean": "친구랑 같이 게임을 하고 싶어요.",
+      "example_chinese": "我想和朋友一起玩遊戲。",
+      "grammar_notes": "-랑 같이 = 和…一起；-고 싶어요 = 想要…。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        }
+      ]
+    },
+    {
       "vocabulary_id": 6,
       "vocab_key": "sida",
       "korean": "시다",
@@ -1188,6 +2002,28 @@
           "lesson_id": "sample-winter-01",
           "date": "2026-12-17",
           "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 96,
+      "vocab_key": "somteol",
+      "korean": "솜털",
+      "chinese_traditional": "羽絨",
+      "romanization": "somteol",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "의류",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     },
@@ -1254,6 +2090,28 @@
           "lesson_id": "love-mart-actual-products-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-actual-products/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 74,
+      "vocab_key": "taembeorinjeu-peopyum",
+      "korean": "퍼퓸 카모",
+      "chinese_traditional": "香水 CHAMO",
+      "romanization": "peopyum kamo",
+      "pronunciation": "퍼퓸 카모，퍼퓸 收音 ㅁ，唸 peopyum kamo",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "향수",
+      "example_korean": "이 향수 향기가 은은해서 마음에 들어요.",
+      "example_chinese": "這款香水的香氣很淡雅，我很喜歡。",
+      "grammar_notes": "-아서/어서 表原因；마음에 들다 = 中意、喜歡。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     },
@@ -1342,6 +2200,28 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 101,
+      "vocab_key": "weibeu",
+      "korean": "웨이브",
+      "chinese_traditional": "波浪捲",
+      "romanization": "weibeu",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "가전",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "love-mart-catalog-25-01",
+          "date": "2026-12-18",
+          "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
         }
       ]
     }
