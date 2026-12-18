@@ -57,9 +57,10 @@ test("dense DM card: reference price, sticker, hook + tap pill, no price label",
     assert.ok(card.includes('class="hook"'), "hook: " + p.id);
     assert.ok(card.includes('class="tap-pill"'), "tap pill: " + p.id);
     assert.ok(!card.includes(Number(p.originalPrice).toLocaleString("en-US")), "originalPrice leaked: " + p.id);
-    assert.ok(!/特價|SALE|限時優惠|折扣|%/.test(card), "promo claim leaked: " + p.id);
-    // visible text only: ids and image paths legitimately contain the slug
+    // visible text only: ids and image URLs legitimately contain the slug and
+    // percent-encoding; promo claims are a visible-text concern
     const visible = card.replace(/(?:data-[a-z-]+|src|alt|aria-label)="[^"]*"/g, "");
+    assert.ok(!/特價|SALE|限時優惠|折扣|%/.test(visible), "promo claim leaked: " + p.id);
     assert.ok(!visible.includes(p.romanization), "romanization on card: " + p.id);
     assert.ok(!card.includes(p.description), "description on card: " + p.id);
   }

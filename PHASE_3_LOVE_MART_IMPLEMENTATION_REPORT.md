@@ -542,3 +542,19 @@ attribution rendering, no signed URLs, snapshot SHA unchanged,
 Complete/Daily card byte-identity). NOT VERIFIED: live browser
 image loading / hotlink behaviour on device; source sites may
 change or remove images later, in which case the AI fallback shows.
+
+### Addendum correction (2026-12-18, same day): source upgrades + Cheongdam honesty fix
+
+Parallel research returned stronger sources for five products; swapped in:
+삼겹살 → Kurly 마켓컬리 retail photo; 나이키 에어조던 1 한정판 → Nike official
+CDN product image; 빙그레 바나나맛우유 → Binggrae official product image;
+조선미녀 맑은쌀 선크림 → Eland Mall 이랜드몰 retail image; 티르티르 마스크 핏
+레드 쿠션 → TIRTIR official global store image. All re-verified HTTP 200 with
+image content-type under cross-site Referer.
+
+강남구 청담동 단독주택: no image could be verified as actually located in
+Cheongdam-dong (visually suitable listing photos lack location provenance;
+the one verifiable Cheongdam detached-house listing photo is a watermarked
+2002 brick house). To avoid implying a specific real house, this product
+reverts to the AI illustration with AI attribution. Final state: **14/15 real
+source-linked images, 1/15 AI illustration (Cheongdam house)**.
