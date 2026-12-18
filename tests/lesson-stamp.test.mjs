@@ -15,6 +15,8 @@ vm.runInContext(pure + `\n;this.__api = { buildCanonicalRegistry,
   buildDailySnapshot, buildCompleteCatalog, resolveLearningContent,
   buildProductLesson, renderProductLessonHTML, renderCanonicalDetail,
   speechPlan, parseStamps, awardStamp, redeemMessage, renderStampCard,
+  koreanSpeechText, scoreQuiz, submitQuiz, renderQuizReviewHTML,
+  QUIZ_QUESTION_COUNT, QUIZ_POINTS_PER_QUESTION, QUIZ_PASS_SCORE,
   STAMP_GOAL, STAMP_STORAGE_KEY };`, ctx);
 const api = ctx.__api;
 const plain = v => JSON.parse(JSON.stringify(v));
@@ -47,11 +49,17 @@ test("each product has its own examples, dialogue and quiz", () => {
       ["店員", "客人"].sort());
     for (const line of l.dialogue)
       assert.ok(line.korean && line.chinese && line.romanization);
-    assert.equal(l.quiz.length, 4, ref.product_id);
+    assert.equal(l.quiz.length, 10, ref.product_id + " exactly 10 questions");
+    assert.equal(new Set(l.quiz.map(q => q.prompt)).size, 10,
+      ref.product_id + " prompts unique");
     for (const q of l.quiz) {
-      assert.ok(q.options.length >= 3 && q.options.length <= 4);
+      assert.equal(q.options.length, 4, q.prompt);
       assert.equal(new Set(q.options).size, q.options.length, "options unique");
       assert.ok(q.answerIndex >= 0 && q.answerIndex < q.options.length);
+      // every Korean prompt/option carries its speech text
+      assert.equal(q.speak, api.koreanSpeechText(q.prompt), q.prompt);
+      q.options.forEach((o, oi) =>
+        assert.equal(q.optionSpeak[oi], api.koreanSpeechText(o), o));
     }
     const key = JSON.stringify(l.examples.map(e => e.korean));
     assert.ok(!seen.has(key), "examples differ per product");
@@ -90,7 +98,12 @@ test("quiz answers are correct and reachable", () => {
   const gam = lessonFor(daily.entries.find(e => e.product_id === "gamgyul"));
   assert.equal(gam.quiz[0].options[gam.quiz[0].answerIndex], "柑橘");
   assert.equal(gam.quiz[1].options[gam.quiz[1].answerIndex], "감귤");
-  assert.equal(gam.quiz[3].options[gam.quiz[3].answerIndex], "감귤 주세요.");
+  assert.equal(gam.quiz[9].options[gam.quiz[9].answerIndex], "감귤 주세요.");
+  assert.equal(gam.quiz[2].options[gam.quiz[2].answerIndex], "甜");
+  assert.equal(gam.quiz[6].options[gam.quiz[6].answerIndex], "柑橘很甜。");
+  assert.equal(gam.quiz[7].options[gam.quiz[7].answerIndex], "이 감귤 시지 않아요?");
+  const hop = lessonFor(daily.entries.find(e => e.product_id === "hoppang"));
+  assert.equal(hop.quiz[8].options[hop.quiz[8].answerIndex], "請給我一個紅豆包。");
   const sam = lessonFor(daily.entries.find(e => e.product_id === "samgyeopsal"));
   assert.equal(sam.quiz[0].options[sam.quiz[0].answerIndex], "五花肉");
 });
@@ -154,6 +167,102 @@ test("stamp storage parsing is defensive", () => {
     [{ date: "2026-12-18", product_id: "gamgyul" }]);
   assert.ok(html.includes("localStorage"), "stamps persist in localStorage");
   assert.ok(html.includes(api.STAMP_STORAGE_KEY));
+});
+
+test("quiz scoring: 10x10, stamp only at a perfect 100", () => {
+  assert.equal(api.QUIZ_QUESTION_COUNT, 10);
+  assert.equal(api.QUIZ_POINTS_PER_QUESTION, 10);
+  assert.equal(api.QUIZ_PASS_SCORE, 100);
+  const l = lessonFor(daily.entries.find(e => e.product_id === "gamgyul"));
+  const allRight = l.quiz.map(q => q.answerIndex);
+  const perfect = api.scoreQuiz(l.quiz, allRight);
+  assert.equal(perfect.score, 100); assert.equal(perfect.passed, true);
+  assert.equal(perfect.correctCount, 10); assert.equal(perfect.complete, true);
+  // 9/10 = 90: no stamp, stamps untouched
+  const nine = [...allRight];
+  nine[0] = (nine[0] + 1) % l.quiz[0].options.length;
+  const g90 = api.scoreQuiz(l.quiz, nine);
+  assert.equal(g90.score, 90); assert.equal(g90.passed, false);
+  const sub90 = api.submitQuiz(l.quiz, nine, [], "gamgyul", "2026-12-18");
+  assert.equal(sub90.awarded, false); assert.equal(sub90.reason, "not-perfect");
+  assert.deepEqual(plain(sub90.stamps), [], "90 points earns no stamp");
+  // incomplete: cannot submit for a stamp
+  const partial = [...allRight]; partial[9] = null;
+  const subPartial = api.submitQuiz(l.quiz, partial, [], "gamgyul", "2026-12-18");
+  assert.equal(subPartial.complete, false);
+  assert.equal(subPartial.awarded, false); assert.equal(subPartial.reason, "incomplete");
+  // 10/10 = 100: stamp awarded, same-day rule still applies
+  const sub100 = api.submitQuiz(l.quiz, allRight, [], "gamgyul", "2026-12-18");
+  assert.equal(sub100.awarded, true); assert.equal(sub100.totalStamps, 1);
+  const again = api.submitQuiz(l.quiz, allRight, sub100.stamps, "gamgyul", "2026-12-18");
+  assert.equal(again.awarded, false); assert.equal(again.reason, "already-today");
+  assert.equal(again.totalStamps, 1);
+});
+
+test("fallback product (no related words/examples) still gets 10 questions", () => {
+  const l = api.buildProductLesson(
+    { product_id: "testfruit", korean: "사과", chinese_traditional: "蘋果",
+      romanization: "sagwa", related_words: [], example_sentences: [],
+      conversations: [] }, {}, []);
+  assert.equal(l.quiz.length, 10);
+  assert.equal(new Set(l.quiz.map(q => q.prompt)).size, 10, "prompts unique");
+  for (const q of l.quiz) {
+    assert.equal(q.options.length, 4, q.prompt);
+    assert.equal(new Set(q.options).size, 4, "options unique: " + q.prompt);
+    assert.ok(q.answerIndex >= 0 && q.answerIndex < 4);
+  }
+  const sel = l.quiz.map(q => q.answerIndex);
+  assert.equal(api.scoreQuiz(l.quiz, sel).score, 100);
+});
+
+test("every Korean prompt and option renders a data-speak play button", () => {
+  for (const ref of daily.entries) {
+    const l = lessonFor(ref);
+    const out = api.renderProductLessonHTML(l);
+    const quizHtml = out.split('id="productQuiz"')[1];
+    assert.ok(quizHtml.includes("10 題") && quizHtml.includes("每題 10 分"));
+    assert.ok(quizHtml.includes("100 分才可以蓋章"));
+    assert.ok(quizHtml.includes("交卷計分"), "submit flow present");
+    assert.ok(!quizHtml.includes("全部答對"), "old copy removed");
+    assert.ok(!quizHtml.includes("答錯可以再選"), "old copy removed");
+    assert.equal((quizHtml.match(/quiz-opt-wrap/g) || []).length, 40,
+      ref.product_id + " 10x4 options");
+    let expectedSpeak = 0;
+    for (const q of l.quiz) {
+      if (q.speak) {
+        expectedSpeak += 2; // play + slow on the prompt
+        assert.ok(quizHtml.includes(`data-speak="${q.speak}"`),
+          "prompt speak: " + q.prompt);
+      }
+      q.optionSpeak.forEach((sp, oi) => {
+        if (sp) {
+          expectedSpeak += 1;
+          assert.ok(quizHtml.includes(`data-speak="${sp}"`),
+            "option speak: " + q.options[oi]);
+        }
+      });
+    }
+    assert.equal((quizHtml.match(/data-speak=/g) || []).length, expectedSpeak,
+      ref.product_id + " speak buttons cover all Korean in quiz");
+    // play buttons are siblings of the select button, never nested in it
+    assert.ok(!/<button[^>]*class="quiz-opt"[^>]*>[^<]*<button/.test(quizHtml),
+      "no nested buttons");
+  }
+  assert.ok(html.includes("再測一次"), "retake flow shipped");
+  assert.ok(html.includes("未滿"), "below-100 no-stamp copy shipped");
+});
+
+test("review shows score, correct answers and their play buttons", () => {
+  const l = lessonFor(daily.entries.find(e => e.product_id === "gamgyul"));
+  const sel = l.quiz.map(q => q.answerIndex);
+  sel[1] = (sel[1] + 1) % l.quiz[1].options.length; // miss a Korean-answer Q
+  const grading = api.scoreQuiz(l.quiz, sel);
+  const review = api.renderQuizReviewHTML(l, grading);
+  assert.ok(review.includes("90 / 100"));
+  assert.ok(review.includes("正解：감귤"), "correct answer shown");
+  assert.ok(review.includes('data-speak="감귤"'),
+    "Korean correct answer has play button");
+  assert.ok(review.includes("❌") && review.includes("✅"));
 });
 
 test("lesson HTML escapes and keeps keyboard-operable buttons", () => {

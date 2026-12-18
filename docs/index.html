@@ -120,16 +120,33 @@ footer{max-width:1400px;margin:0 auto;padding:4px 10px 20px}
 .bubble .ko-big{font-size:clamp(19px,4.6vw,24px);font-weight:900;line-height:1.3}
 .bubble .zh-line{font-size:14px}.bubble .rom{font-size:13px;color:var(--muted);font-style:italic}
 .bubble .speak-btns{margin:4px 0 0}
-.quiz-q{margin:12px 0}
-.quiz-kind{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:12px;border-radius:4px;padding:2px 8px;margin-right:6px}
-.quiz-prompt{font-size:17px;font-weight:800}
+.quiz-q{margin:14px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.quiz-q:first-of-type{border-top:0;padding-top:0}
+.quiz-head{display:flex;gap:6px;align-items:flex-start}
+.quiz-kind{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:12px;border-radius:4px;padding:2px 8px;flex:none;margin-top:3px}
+.quiz-prompt{font-size:17px;font-weight:800;flex:1;min-width:0}
+.quiz-head .speak-btns{margin-left:0}
 .quiz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
-.quiz-opt{appearance:none;font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:11px 12px;font-size:16px;cursor:pointer;min-width:0}
+.quiz-opt-wrap{display:flex;gap:6px;align-items:stretch;min-width:0}
+.quiz-opt{flex:1;appearance:none;font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:11px 12px;font-size:16px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
 .quiz-opt:hover{border-color:var(--yellow-deep)}
+.quiz-opt.selected{border-color:var(--red);background:#fff3cf;font-weight:900;box-shadow:inset 0 0 0 1px var(--red)}
 .quiz-opt.correct{border-color:#1d9e4b;background:#e6f7ec;font-weight:900}
-.quiz-opt.wrong{border-color:var(--red);background:#fff3cf;font-weight:900}
-.quiz-feedback{font-weight:800;margin-top:6px;min-height:1.2em}
+.quiz-opt.wrong{border-color:var(--red);background:#ffe3e3;font-weight:900}
+.quiz-opt:disabled{cursor:default;opacity:.92}
+.speak-btn.small{width:38px;height:auto;min-height:38px;flex:none;border-radius:8px;font-size:14px}
+.quiz-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.quiz-progress{font-weight:900}
+.quiz-submit,.quiz-retry{appearance:none;border:0;cursor:pointer;background:var(--red);color:#fff;font:inherit;font-weight:900;font-size:16px;border-radius:8px;padding:12px 22px;margin-left:auto}
+.quiz-submit:disabled{background:#c9beb0;cursor:not-allowed}
+.quiz-retry{margin:10px 0 0}
+.quiz-score{font-size:20px;font-weight:900;margin-top:12px}
+.quiz-review{margin:8px 0;padding-left:22px}
+.quiz-review li{margin:7px 0}
+.quiz-review .speak-btn.small{display:inline-flex;width:30px;min-height:30px;vertical-align:middle;margin-left:5px;font-size:12px}
 .quiz-done{background:#e6f7ec;border:2px solid #1d9e4b;border-radius:8px;padding:10px;font-weight:900;margin-top:10px}
+.quiz-fail{background:#fff3cf;border:2px solid var(--yellow-deep);border-radius:8px;padding:10px;font-weight:900;margin-top:10px}
+@media (max-width:560px){.quiz-opts{grid-template-columns:1fr}.quiz-submit{width:100%;margin-left:0}}
 .stamp-card{background:#fff;border:2px dashed var(--red);border-radius:8px;padding:10px 12px;margin:8px 0}
 .stamp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:8px 0}
 .stamp-slot{aspect-ratio:1;border:2px dashed var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:900;font-size:13px;background:#fffdf4}
@@ -690,6 +707,18 @@ const PRODUCT_LESSON_LINES = {
     dialogueNote: "겨울（冬天）便利商店熱櫃的常客；데워 드릴까요? 是店員問「要加熱嗎？」的固定句，買便當也聽得到。"
   }
 };
+/* Quiz rules (2026-12-18 user spec): exactly 10 questions, 10 points
+   each, stamp only at a perfect 100. Every Korean segment in a prompt
+   or option gets its own speech button. */
+const QUIZ_QUESTION_COUNT = 10;
+const QUIZ_POINTS_PER_QUESTION = 10;
+const QUIZ_PASS_SCORE = 100;
+/* Extract the Korean segment(s) of a mixed prompt/option for speech;
+   null when the text contains no Hangul. */
+function koreanSpeechText(text) {
+  const m = String(text ?? "").match(/[가-힣]+(?: [가-힣]+)*[?!.]?/g);
+  return m && m.length ? m.join(" ") : null;
+}
 function buildProductLesson(content, entry, allContents) {
   const ko = content.korean || "", zh = content.chinese_traditional || "";
   const rom = content.romanization || "";
@@ -715,29 +744,70 @@ function buildProductLesson(content, entry, allContents) {
   ];
   const dialogueNote = curated ? curated.dialogueNote :
     ((content.conversations || [])[0] && content.conversations[0].note) || "";
-  /* Quiz: 4 questions, distractors deterministic from other products and
-     related words; option order rotated by product hash (stable). */
+  /* Quiz: exactly 10 questions, deterministic from this product's
+     canonical content (name, related words, applied examples, dialogue,
+     practical sentence), so Complete DM and Daily DM ask identical
+     questions for the same product. Distractors come from other
+     products / related words, with generic vocabulary only as a last
+     resort so future products still get 10 valid questions. No prices
+     or promotions are quizzed or invented. */
   const others = (allContents || []).filter(c => c && c.product_id !== content.product_id);
   const rotate = (arr, seed) => arr.map((_, i) => arr[(i + seed) % arr.length]);
-  const seed = parseInt(contentHashHex(content.product_id).slice(0, 4), 16);
-  const mkQ = (kind, prompt, answer, distractors, speak) => {
-    const opts = [...new Set([answer, ...distractors])].slice(0, 4);
+  const genericZh = ["蘋果", "香蕉", "葡萄", "市場", "冬天", "學校"];
+  const genericKo = ["사과", "바나나", "포도", "시장", "겨울", "학교"];
+  const genericRom = ["sagwa", "banana", "podo", "sijang", "gyeoul", "hakgyo"];
+  const mkQ = (kind, prompt, answer, distractors) => {
+    let opts = [...new Set([answer, ...distractors]
+      .filter(x => x !== undefined && x !== null && String(x).trim() !== ""))];
+    const fill = koreanSpeechText(answer) ? genericKo
+      : (/^[a-z ]+$/i.test(String(answer)) ? genericRom : genericZh);
+    for (const f of fill) { if (opts.length >= 4) break; if (!opts.includes(f)) opts.push(f); }
+    opts = opts.slice(0, 4);
+    const seed = parseInt(contentHashHex(content.product_id + "|" + prompt).slice(0, 4), 16);
     const ordered = rotate(opts, seed % opts.length);
-    return { kind, prompt, options: ordered, answerIndex: ordered.indexOf(answer), speak: speak || null };
+    return { kind, prompt, options: ordered, answerIndex: ordered.indexOf(answer),
+      speak: koreanSpeechText(prompt),
+      optionSpeak: ordered.map(o => koreanSpeechText(o)) };
   };
-  const related = (content.related_words || [])[0];
+  const relatedWords = content.related_words || [];
+  const otherRelatedZh = others.flatMap(c => (c.related_words || []).map(w => w.chinese));
+  const otherRelatedKo = others.flatMap(c => (c.related_words || []).map(w => w.korean));
+  const relatedQ = (w, i) => mkQ("相關單字", w.korean + " 是什麼意思？", w.chinese,
+    [...relatedWords.filter((_, j) => j !== i).map(x => x.chinese),
+     ...otherRelatedZh, ...genericZh]);
+  const dialogueQ = line => mkQ("應用對話", "「" + line.korean + "」是什麼意思？", line.chinese,
+    [...dialogue.filter(l => l !== line).map(l => l.chinese),
+     ...examples.map(e => e.chinese), ...genericZh]);
+  /* Dialogue question line: first line not already quizzed as an
+     example (or as a fallback related-word substitute), so no two
+     questions share a prompt. */
+  const reservedKo = new Set(examples.map(e => e.korean));
+  if (!relatedWords[1]) reservedKo.add(dialogue[1].korean);
+  if (!relatedWords[2]) reservedKo.add(dialogue[2].korean);
+  const quizDialogueLine = dialogue.find(l => !reservedKo.has(l.korean)) || dialogue[0];
   const quiz = [
     mkQ("韓→中 認字", ko + " 是什麼意思？", zh,
-      [...others.map(c => c.chinese_traditional), "蘋果", "香蕉", "葡萄"], ko),
+      [...others.map(c => c.chinese_traditional), ...genericZh]),
     mkQ("中→韓 認字", "「" + zh + "」的韓文是？", ko,
-      [...others.map(c => c.korean), "소고기", "닭고기", "생선"]),
-    related
-      ? mkQ("相關單字", related.korean + " 是什麼意思？", related.chinese,
-          [...(content.related_words || []).slice(1).map(w => w.chinese),
-           ...others.flatMap(c => (c.related_words || []).map(w => w.chinese)), "冬天", "市場"],
-          related.korean)
+      [...others.map(c => c.korean), ...genericKo]),
+    relatedWords[0] ? relatedQ(relatedWords[0], 0)
+      : mkQ("羅馬拼音", ko + " 的羅馬拼音是？", rom,
+          [...others.map(c => c.romanization), ...genericRom]),
+    relatedWords[1] ? relatedQ(relatedWords[1], 1) : dialogueQ(dialogue[1]),
+    relatedWords[2] ? relatedQ(relatedWords[2], 2) : dialogueQ(dialogue[2]),
+    relatedWords[0]
+      ? mkQ("相關單字", "「" + relatedWords[0].chinese + "」的韓文是？",
+          relatedWords[0].korean,
+          [...relatedWords.slice(1).map(w => w.korean), ...otherRelatedKo, ...genericKo])
       : mkQ("實用會話", "想問店員「多少錢？」，要說哪一句？", "얼마예요?",
           ["어디예요?", "몇 시예요?", "누구예요?"]),
+    mkQ("應用例句", "「" + examples[0].korean + "」是什麼意思？", examples[0].chinese,
+      [...examples.slice(1).map(e => e.chinese),
+       ...others.map(c => c.chinese_traditional), ...genericZh]),
+    mkQ("應用例句", "「" + examples[1].chinese + "」用韓文怎麼說？", examples[1].korean,
+      [...examples.filter((_, i) => i !== 1).map(e => e.korean),
+       ...dialogue.map(l => l.korean), ...genericKo]),
+    dialogueQ(quizDialogueLine),
     mkQ("實用會話", "想跟店員說「請給我" + zh + "」，要說哪一句？",
       ko + " 주세요.",
       [...others.map(c => c.korean + " 주세요."), ko + " 얼마예요?", "봉투 주세요."])
@@ -748,6 +818,52 @@ function buildProductLesson(content, entry, allContents) {
     examples, dialogueTitle: curated ? curated.dialogueTitle : "買" + zh,
     dialogue, dialogueNote, quiz };
 }
+/* Grading (pure): 10 points per question; only a perfect 100 passes. */
+function scoreQuiz(quiz, selections) {
+  const list = quiz || [], sel = selections || [];
+  const results = list.map((q, qi) => {
+    const selected = Number.isInteger(sel[qi]) ? sel[qi] : null;
+    return { qi, selected, answerIndex: q.answerIndex,
+      correct: selected !== null && selected === q.answerIndex };
+  });
+  const answered = results.filter(r => r.selected !== null).length;
+  const correctCount = results.filter(r => r.correct).length;
+  const score = correctCount * QUIZ_POINTS_PER_QUESTION;
+  const total = list.length * QUIZ_POINTS_PER_QUESTION;
+  const complete = answered === list.length && list.length > 0;
+  return { results, answered, correctCount, score, total, complete,
+    passed: complete && total === QUIZ_PASS_SCORE && score === QUIZ_PASS_SCORE };
+}
+/* Submit = grade, then stamp ONLY on a perfect score (existing stamp
+   rules unchanged: same product max 1/day, 25-slot card). */
+function submitQuiz(quiz, selections, stamps, productId, dateStr) {
+  const grading = scoreQuiz(quiz, selections);
+  const base = { ...grading, stamps: [...(stamps || [])],
+    totalStamps: (stamps || []).length, stampComplete: false };
+  if (!grading.complete) return { ...base, awarded: false, reason: "incomplete" };
+  if (!grading.passed) return { ...base, awarded: false, reason: "not-perfect" };
+  const r = awardStamp(stamps, productId, dateStr);
+  return { ...base, awarded: r.awarded, reason: r.reason, stamps: r.stamps,
+    totalStamps: r.total, stampComplete: r.complete };
+}
+/* Review list after submitting: per-question verdict, your answer and
+   the correct answer, each Korean text with its own play button. */
+function renderQuizReviewHTML(lesson, grading) {
+  const items = grading.results.map(r => {
+    const q = lesson.quiz[r.qi];
+    const yours = r.selected === null ? "（未作答）" : q.options[r.selected];
+    const answer = q.options[q.answerIndex];
+    const speakFor = t => { const ko = koreanSpeechText(t);
+      return ko ? speakBtnHTML(ko, "small") : ""; };
+    return `<li>${r.correct ? "✅" : "❌"} 第 ${r.qi + 1} 題：${esc(q.prompt)}` +
+      (q.speak ? speakBtnHTML(q.speak, "small") : "") +
+      `<br>你的答案：${esc(yours)}${speakFor(yours)}` +
+      (r.correct ? "" : `<br>正解：${esc(answer)}${speakFor(answer)}`) + `</li>`;
+  }).join("");
+  return `<p class="quiz-score">得分：${grading.score} / ${grading.total} 分` +
+    `（答對 ${grading.correctCount} / ${lesson.quiz.length} 題）</p>` +
+    `<ol class="quiz-review">${items}</ol>`;
+}
 /* Speech plan (pure): browser speechSynthesis ko-KR, normal/slow rates.
    Unsupported environments get a friendly fallback, never an error. */
 function speechPlan(text, slow, supported) {
@@ -756,9 +872,12 @@ function speechPlan(text, slow, supported) {
   return { ok: true, text: String(text || ""), lang: "ko-KR",
     rate: slow ? 0.55 : 0.9, pitch: 1 };
 }
+function speakBtnHTML(korean, cls) {
+  return `<button type="button" class="speak-btn${cls ? " " + cls : ""}" data-speak="${esc(korean)}" aria-label="播放 ${esc(korean)}">▶</button>`;
+}
 function speakBtnsHTML(korean) {
   return `<span class="speak-btns">
-    <button type="button" class="speak-btn" data-speak="${esc(korean)}" aria-label="播放 ${esc(korean)}">▶</button>
+    ${speakBtnHTML(korean)}
     <button type="button" class="speak-btn slow" data-speak="${esc(korean)}" data-slow="1" aria-label="慢速播放 ${esc(korean)}">慢速</button>
   </span>`;
 }
@@ -774,21 +893,26 @@ function renderProductLessonHTML(lesson) {
       <div class="zh-line">${esc(l.chinese)} <span class="rom">${esc(l.romanization)}</span></div>
       ${speakBtnsHTML(l.korean)}</div></div>`).join("");
   const quiz = lesson.quiz.map((q, qi) => `<div class="quiz-q" data-q="${qi}">
-      <span class="quiz-kind">${esc(q.kind)}</span><span class="quiz-prompt">${esc(q.prompt)}</span>
-      ${q.speak ? speakBtnsHTML(q.speak) : ""}
+      <div class="quiz-head"><span class="quiz-kind">${qi + 1} · ${esc(q.kind)}</span><span class="quiz-prompt">${esc(q.prompt)}</span>
+      ${q.speak ? speakBtnsHTML(q.speak) : ""}</div>
       <div class="quiz-opts">${q.options.map((o, oi) =>
-        `<button type="button" class="quiz-opt" data-q="${qi}" data-opt="${oi}">${esc(o)}</button>`).join("")}</div>
-      <div class="quiz-feedback" aria-live="polite"></div></div>`).join("");
+        `<div class="quiz-opt-wrap"><button type="button" class="quiz-opt" data-q="${qi}" data-opt="${oi}" aria-pressed="false">${esc(o)}</button>` +
+        `${q.optionSpeak && q.optionSpeak[oi] ? speakBtnHTML(q.optionSpeak[oi], "small") : ""}</div>`).join("")}</div>
+    </div>`).join("");
   return `<h3 class="lesson-band band-orange">실용 문장 · 應用例句</h3>
     <section class="lesson-panel">${examples}</section>
     <h3 class="lesson-band band-green">오늘의 표현 · 應用對話：${esc(lesson.dialogueTitle)}</h3>
     <section class="lesson-panel">${bubbles}
       ${lesson.dialogueNote ? `<p class="note">${esc(lesson.dialogueNote)}</p>` : ""}
       <p class="note" data-speech-note hidden></p></section>
-    <h3 class="lesson-band band-red">오늘의 퀴즈 · 商品測驗 <span class="badge">${lesson.quiz.length}題</span></h3>
+    <h3 class="lesson-band band-red">오늘의 퀴즈 · 商品測驗 <span class="badge">${lesson.quiz.length}題 · 100分蓋章</span></h3>
     <section class="lesson-panel" id="productQuiz" data-product-id="${esc(lesson.product_id)}">
-      <p class="note">全部答對就完成這個商品的測驗，集得一個樂夫超市章！答錯可以再選一次。</p>
-      ${quiz}<div id="quizResult" aria-live="polite"></div></section>`;
+      <p class="note">共 ${lesson.quiz.length} 題，每題 ${QUIZ_POINTS_PER_QUESTION} 分，滿分 ${QUIZ_PASS_SCORE} 分才可以蓋章。選完 ${lesson.quiz.length} 題後交卷計分，交卷前可以改選；題目和選項裡的韓文都可以按 ▶ 播放。</p>
+      <p class="quiz-progress" id="quizProgress" aria-live="polite">已作答 0 / ${lesson.quiz.length} 題</p>
+      ${quiz}
+      <div class="quiz-actions"><span class="note" id="quizSubmitHint">還剩 ${lesson.quiz.length} 題未作答，答完才能交卷。</span>
+      <button type="button" class="quiz-submit" id="quizSubmit" disabled>交卷計分</button></div>
+      <div id="quizResult" aria-live="polite"></div></section>`;
 }
 /* ── Stamp card （集章）: finish a product quiz -> 1 LOVE MART seal.
    Same product at most 1 stamp per day (no farming); another day can earn
@@ -838,7 +962,7 @@ function renderStampCard(stamps, todayStr) {
     <p class="note" data-redeem-note aria-live="polite"></p>` : "";
   return `<section class="stamp-card" aria-label="樂夫超市集章卡">
     <h3 style="margin:0">도장 카드 · 樂夫超市集章卡 <span class="badge red">${total} / ${STAMP_GOAL}</span></h3>
-    <p class="note">完成一個商品測驗集 1 個章（同一商品每天最多 1 個），集滿 ${STAMP_GOAL} 個傳訊息給店長換禮物。</p>
+    <p class="note">商品測驗滿分 100 分集 1 個章（同一商品每天最多 1 個），集滿 ${STAMP_GOAL} 個傳訊息給店長換禮物。</p>
     <div class="stamp-grid">${slots}</div>${redeem}</section>`;
 }
 
@@ -1048,42 +1172,89 @@ function speakKorean(text, slow) {
 }
 document.addEventListener("click", e => {
   const btn = e.target.closest("[data-speak]");
-  if (btn) speakKorean(btn.dataset.speak, btn.dataset.slow === "1");
+  if (btn) { e.stopPropagation(); speakKorean(btn.dataset.speak, btn.dataset.slow === "1"); }
 });
 function bindQuiz(lesson) {
   const root = $("productQuiz");
   if (!root) return;
-  const solved = new Set();
+  const selections = new Array(lesson.quiz.length).fill(null);
+  const submitBtn = $("quizSubmit"), progress = $("quizProgress"),
+    hint = $("quizSubmitHint"), resultEl = $("quizResult");
+  const refresh = () => {
+    const answered = selections.filter(x => x !== null).length;
+    const left = lesson.quiz.length - answered;
+    if (progress) progress.textContent =
+      "已作答 " + answered + " / " + lesson.quiz.length + " 題";
+    if (hint) hint.textContent = left > 0
+      ? "還剩 " + left + " 題未作答，答完才能交卷。"
+      : lesson.quiz.length + " 題都答完了，可以交卷計分。";
+    if (submitBtn) submitBtn.disabled = left > 0;
+  };
   root.querySelectorAll(".quiz-opt").forEach(btn =>
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", e => {
+      if (e.target.closest("[data-speak]")) return; // play never selects
       const qi = Number(btn.dataset.q), oi = Number(btn.dataset.opt);
-      const q = lesson.quiz[qi];
-      const box = root.querySelector(`.quiz-q[data-q="${qi}"]`);
-      const fb = box.querySelector(".quiz-feedback");
-      if (oi === q.answerIndex) {
-        btn.classList.add("correct"); btn.classList.remove("wrong");
-        box.querySelectorAll(".quiz-opt").forEach(b => { b.disabled = true; });
-        fb.textContent = "✅ 答對了！";
-        solved.add(qi);
-        if (solved.size === lesson.quiz.length) finishQuiz(lesson);
-      } else {
-        btn.classList.add("wrong");
-        fb.textContent = "再想想，換一個答案試試。";
-      }
+      selections[qi] = oi; // re-selecting before submit just changes it
+      root.querySelectorAll(`.quiz-opt[data-q="${qi}"]`).forEach(b => {
+        const on = Number(b.dataset.opt) === oi;
+        b.classList.toggle("selected", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      refresh();
     }));
+  if (submitBtn) submitBtn.addEventListener("click", () => {
+    const grading = scoreQuiz(lesson.quiz, selections);
+    if (!grading.complete) { refresh(); return; } // guard: no early submit
+    root.querySelectorAll(".quiz-opt").forEach(b => { b.disabled = true; });
+    submitBtn.disabled = true;
+    grading.results.forEach(r => {
+      const box = root.querySelector(`.quiz-q[data-q="${r.qi}"]`);
+      if (!box) return;
+      box.querySelectorAll(".quiz-opt").forEach(b => {
+        const oi = Number(b.dataset.opt);
+        if (oi === r.answerIndex) b.classList.add("correct");
+        else if (oi === r.selected) b.classList.add("wrong");
+      });
+    });
+    finishQuiz(lesson, selections, grading, () => {
+      selections.fill(null);
+      root.querySelectorAll(".quiz-opt").forEach(b => {
+        b.disabled = false;
+        b.classList.remove("selected", "correct", "wrong");
+        b.setAttribute("aria-pressed", "false");
+      });
+      if (resultEl) resultEl.innerHTML = "";
+      refresh();
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  refresh();
 }
-function finishQuiz(lesson) {
-  const result = awardStamp(loadStamps(), lesson.product_id, todayStr());
-  saveStamps(result.stamps);
+function finishQuiz(lesson, selections, grading, onRetry) {
   const el = $("quizResult");
-  if (result.awarded) {
-    el.innerHTML = `<div class="quiz-done">🎉 測驗全部答對，集得一個樂夫超市章！目前 ${result.total} / ${STAMP_GOAL} 個章。` +
-      (result.complete ? "集滿了，傳訊息給店長換禮物吧！" : "") + `</div>`;
-  } else if (result.reason === "already-today") {
-    el.innerHTML = `<div class="quiz-done">🎉 測驗全部答對！這個商品今天已經集過章了，明天再來可以再集一個。目前 ${result.total} / ${STAMP_GOAL} 個章。</div>`;
-  } else {
-    el.innerHTML = `<div class="quiz-done">🎉 測驗全部答對！集章卡已集滿 ${STAMP_GOAL} 個，傳訊息給店長換禮物吧。</div>`;
+  const review = renderQuizReviewHTML(lesson, grading);
+  if (!grading.passed) {
+    // Below 100: no stamp. Show the review and let them retake.
+    if (el) el.innerHTML = review +
+      `<div class="quiz-fail">未滿 ${QUIZ_PASS_SCORE} 分，這次不蓋章。看完檢討，再測一次拿滿分吧！</div>` +
+      `<button type="button" class="quiz-retry" id="quizRetry">再測一次</button>`;
+    const retry = $("quizRetry");
+    if (retry && onRetry) retry.addEventListener("click", onRetry);
+    return;
   }
+  const result = submitQuiz(lesson.quiz, selections, loadStamps(),
+    lesson.product_id, todayStr());
+  saveStamps(result.stamps);
+  let msg;
+  if (result.awarded) {
+    msg = `<div class="quiz-done">🎉 滿分 ${QUIZ_PASS_SCORE} 分，集得一個樂夫超市章！目前 ${result.totalStamps} / ${STAMP_GOAL} 個章。` +
+      (result.stampComplete ? "集滿了，傳訊息給店長換禮物吧！" : "") + `</div>`;
+  } else if (result.reason === "already-today") {
+    msg = `<div class="quiz-done">🎉 滿分 ${QUIZ_PASS_SCORE} 分！這個商品今天已經集過章了，明天再來可以再集一個。目前 ${result.totalStamps} / ${STAMP_GOAL} 個章。</div>`;
+  } else {
+    msg = `<div class="quiz-done">🎉 滿分 ${QUIZ_PASS_SCORE} 分！集章卡已集滿 ${STAMP_GOAL} 個，傳訊息給店長換禮物吧。</div>`;
+  }
+  if (el) el.innerHTML = review + msg;
   renderStampCards();
 }
 

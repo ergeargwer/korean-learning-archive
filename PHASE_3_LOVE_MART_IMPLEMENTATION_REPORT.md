@@ -210,3 +210,53 @@ ko-KR normal/slow + fallback, stamp same-day dedupe / next-day re-earn /
 25-full redeem trigger / reset / defensive storage parsing.
 NOT VERIFIED: actual speech audio quality and in-browser clicking /
 390/768/1440px layout (no browser in this environment).
+
+## Addendum — Quiz: 10 questions, stamp only at 100, Korean speech everywhere (2026-12-18)
+
+User spec (Messenger, 2026-12-18): 「測驗題目固定為10題，100分才可以蓋章，
+題目中有韓文的部分都有語音播放功能」
+
+- **Exactly 10 questions per product**, deterministic from the product's
+  canonical content (single source of truth, so Complete DM and Daily DM
+  ask identical questions): product name 韓→中 / 中→韓 (2), related words
+  韓→中 ×3 + 中→韓 ×1 (4), applied example comprehension + production
+  (2), applied dialogue comprehension (1; line chosen to not duplicate an
+  example prompt), practical sentence 「請給我…」 (1). Distractors are
+  deterministic from other products / related words; generic vocabulary
+  is only a last-resort filler so future products with no related words
+  or examples still get exactly 10 valid questions (romanization /
+  dialogue-template substitutes). Options are always 4, unique, with a
+  unique reachable answer; prompts are unique. No prices/promotions are
+  quizzed or invented.
+- **Scoring / submit flow**: 10 points per question, 100 total. Learners
+  select all 10 (changeable before submitting; progress counter shown,
+  submit disabled with a remaining-count hint until complete), then
+  交卷計分. Only a perfect 100 earns a stamp (`submitQuiz` grades first,
+  stamps only when passed; existing rules unchanged — same product max
+  1 stamp/day, 25-slot card, redeem message + reset). Below 100: no
+  stamp, per-question review （你的答案 / 正解） and a 再測一次 retake
+  button that resets selections. Old copy （全部答對 / 答錯可以再選）
+  removed; UI states 「10題・每題10分・100分才可以蓋章」.
+- **Speech on every Korean segment**: `koreanSpeechText` extracts the
+  Hangul segment of each prompt/option; prompts with Korean get
+  play + slow buttons, every Korean option gets its own play button
+  (sibling of the select button, never nested, so playing never selects
+  or submits), and Korean correct/your answers in the review also get
+  play buttons. Playback reuses `speechSynthesis` ko-KR (0.9 / slow
+  0.55) with the existing friendly unsupported-browser fallback.
+  Mobile: options collapse to one column under 560px so play buttons
+  never squeeze the option text.
+- Archived snapshots, index, manifest, vocabulary and canonical index
+  unchanged (SHA-256 before/after verified); Messenger scheduling,
+  SQLite and Phase 2.3 untouched; no other phase advanced.
+
+Evidence: `node --test tests/canonical.test.mjs tests/viewer.test.mjs
+tests/lesson-stamp.test.mjs` → **42/42 PASS** (4 new): exactly-10 +
+unique prompts/options per product, fallback product still 10,
+scoring 9/10=90 no stamp / 10/10=100 stamp / incomplete cannot stamp,
+rendered-HTML `data-speak` coverage for every Korean prompt and option
+(count-checked, no nested buttons), review score + Korean-answer play
+button, both-entry-point detail identity unchanged.
+NOT VERIFIED: in-browser clicking (select / submit / retake / play),
+actual speech audio, and 390/768/1440px layout (no browser in this
+environment).
