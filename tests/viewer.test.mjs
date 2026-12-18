@@ -16,8 +16,9 @@ const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(pure + `
 ;this.__api = { esc, validatePromotion, imageSources, manifestEntry, cardModel,
-  renderCard, renderDMSections, groupByCategory, renderProductDetail,
-  renderLessonSections, sortLessonsDesc, placeholderHTML,
+  renderCard, renderDMFormat, groupByCategory, placeholderHTML,
+  buildCanonicalRegistry, buildCompleteCatalog, resolveLearningContent,
+  renderCanonicalDetail,
   REAL_PRODUCT_IMAGES, realProductImage, imageSourceHTML };`, ctx);
 const api = ctx.__api;
 
@@ -116,7 +117,7 @@ test("one DM format at any collection size: filled grid + card category bars", (
   assert.ok(groups.every(g => g.products.length > 0));
   // 3 products, one per category: one filled grid, category as card bar,
   // no full-width section heads leaving empty grid tracks (density fix)
-  const dm = api.renderDMSections(lesson, manifest, BASE, NOW);
+  const dm = api.renderDMFormat(lesson.products, manifest, BASE, NOW);
   for (const frag of ["과일", "水果", "정육", "肉品", "간식", "點心", "cat-bar", "dm-grid--fill", 'data-count="3"'])
     assert.ok(dm.includes(frag), frag);
   assert.ok(!dm.includes("cat-head"), "no sparse single-card sections");
@@ -125,7 +126,7 @@ test("one DM format at any collection size: filled grid + card category bars", (
   // grid, category as card bar, never category section heads (format
   // consistency between 總 DM and 各天促銷 DM)
   const many = { products: [...lesson.products, ...lesson.products.map(p => ({ ...p, id: p.id + "-2" }))] };
-  const dmMany = api.renderDMSections(many, manifest, BASE, NOW);
+  const dmMany = api.renderDMFormat(many.products, manifest, BASE, NOW);
   assert.ok(!dmMany.includes("cat-head"), "no section-head layout branch at any size");
   assert.ok(dmMany.includes("cat-bar") && dmMany.includes('data-count="6"'));
   assert.equal((dmMany.match(/class="pcard"/g) || []).length, 6);
@@ -135,7 +136,7 @@ test("one DM format at any collection size: filled grid + card category bars", (
   ]);
   assert.equal(merged.length, 2);
   assert.equal(merged[0].products.length, 2);
-  const noCat = api.renderDMSections({ products: [{ ...lesson.products[0], categoryKo: "", categoryZh: "" }] }, manifest, BASE, NOW);
+  const noCat = api.renderDMFormat([{ ...lesson.products[0], categoryKo: "", categoryZh: "" }], manifest, BASE, NOW);
   assert.ok(!noCat.includes("cat-head")); assert.ok(!noCat.includes("cat-bar"));
 });
 
@@ -182,20 +183,22 @@ test("promotional sticker claims are suppressed without verified promotion", () 
 });
 
 test("product detail preserves full learning content, image and attribution", () => {
+  const registry = api.buildCanonicalRegistry([lesson]);
+  const catalog = api.buildCompleteCatalog([lesson], registry);
+  const allContents = Object.values(registry.products)
+    .map(r => r.versions[r.current_version]);
   for (const p of lesson.products) {
-    const d = api.renderProductDetail(lesson, p, manifest, BASE, NOW);
-    for (const frag of [p.korean, p.chinese, p.romanization, p.pronunciation, p.description,
-                        p.sentence.korean, p.sentence.grammar])
+    const entry = catalog.find(e => e.product_id === p.id);
+    const content = api.resolveLearningContent(registry, entry);
+    const d = api.renderCanonicalDetail(content, entry, manifest, BASE, NOW, allContents);
+    for (const frag of [p.korean, p.chinese, p.romanization, p.description])
       assert.ok(d.includes(frag), `${p.id} missing ${frag}`);
     assert.ok(d.includes("<img"), "detail image: " + p.id);
-    assert.ok(!d.includes("教學示範價"), p.id);
     for (const w of p.related) assert.ok(d.includes(w.korean), p.id);
-  }
-  // 2026-12-18: detail shows the real-image source attribution with a
-  // link to the original page; the AI illustration is labelled as the
-  // load-failure fallback only. Archived fields stay untouched.
-  for (const p of lesson.products) {
-    const d = api.renderProductDetail(lesson, p, manifest, BASE, NOW);
+    // no dev/test copy in the customer-facing detail
+    for (const marker of ["product_id ", "learning_content_id", "封存檔案",
+      "lesson.json", "音檔參照"])
+      assert.ok(!d.includes(marker), p.id + " dev marker removed: " + marker);
     const real = api.realProductImage(p);
     assert.ok(real, p.id + " has real image");
     assert.ok(d.includes("圖片來源：" + real.source), p.id + " source label");
@@ -206,34 +209,21 @@ test("product detail preserves full learning content, image and attribution", ()
   }
 });
 
-test("lesson sections preserve conversations, vocabulary, grammar, pronunciation, quiz", () => {
-  const s = api.renderLessonSections(lesson, BASE, entry);
-  assert.ok(s.includes(lesson.conversations[0].lines[0].korean));
-  for (const v of lesson.vocabulary) assert.ok(s.includes(v.korean), v.korean);
-  assert.ok(s.includes(lesson.grammar[0].grammar));
-  assert.ok(s.includes(lesson.pronunciation[0].note));
-  assert.ok(s.includes(lesson.quiz[0].prompt));
-  assert.ok(s.includes(lesson.content_hash));
-  assert.ok(s.includes(entry.lesson_url) && s.includes(entry.markdown_url) && s.includes(entry.manifest_url));
-  assert.ok(!s.includes("教學示範價"), "price_notice not rendered as a disclaimer");
-});
-
-test("history archive search UI removed; latest lesson still sorts first", () => {
-  const fake = [
-    { date: "2026-12-17", title: "겨울 장보기" },
-    { date: "2027-01-05", title: "봄 장보기" }
-  ];
-  assert.equal(api.sortLessonsDesc(fake)[0].date, "2027-01-05");
-  // User spec 2026-12-18: the whole 歷史教材封存 search/browse block is
-  // gone from the shipped page (data files themselves are untouched).
+test("no test/intermediate data in viewer: editions only, no lesson picker", () => {
+  // User spec 2026-12-18: 歷史教材封存 search block, 每日 DM and the
+  // 選擇日期教材 lesson picker are all gone; intermediate lesson titles
+  // must never be displayed. Only formal biweekly editions are presented.
   for (const marker of ["歷史教材封存", "搜尋韓文、中文、拼音", "全部年份",
     "全部月份", "全部主題", "全部程度", "archiveGrid", "archiveEmpty",
-    "renderArchive", "filterLessons", "教材為不可變歷史封存", "lcard"])
-    assert.ok(!html.includes(marker), "history UI marker removed: " + marker);
-  // DM entry points and date/edition selectors remain
-  assert.ok(html.includes('id="lessonSelect"'));
-  assert.ok(html.includes('id="editionSelect"'));
-  assert.ok(!html.includes('id="modeDaily"') && !html.includes('每日精選'), 'no daily DM');
+    "renderArchive", "filterLessons", "教材為不可變歷史封存", "lcard",
+    "選擇日期教材", "lessonSelect", "selectLesson", "renderLessonSections",
+    "renderProductDetail", "sortLessonsDesc", "진짜 인기 상품",
+    "真實熱門商品", "熱門商品補齊", "SNS 인기 상품 · 社群熱門商品",
+    "겨울 장보기 · 冬天逛超市", "每日 DM", "每日精選", "modeDaily",
+    "buildDailySnapshot", "封存檔案", "canonical-ids"])
+    assert.ok(!html.includes(marker), "test-data marker removed: " + marker);
+  assert.ok(html.includes('id="editionSelect"'), "formal edition selector kept");
+  assert.ok(html.includes("選擇總 DM 版次"));
 });
 
 test("dynamic text is escaped", () => {

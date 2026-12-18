@@ -20,7 +20,7 @@ vm.runInContext(pure + `
 ;this.__api = { buildCanonicalRegistry,
   buildCompleteCatalog, buildProductLesson, renderDMFormat,
   renderEditionBanner, selectCompleteEntries, imageSources, renderCanonicalDetail,
-  aiImageOverride, validateEdition, sortLessonsDesc, resolveLearningContent,
+  aiImageOverride, validateEdition, resolveLearningContent,
   REAL_PRODUCT_IMAGES, realProductImage, imageSourceHTML };`, ctx);
 const api = ctx.__api;
 const plain = v => JSON.parse(JSON.stringify(v));
@@ -175,9 +175,10 @@ test("each new product: full content, curated lesson, 10-question quiz", () => {
 });
 
 test("first Friday edition shipped: 25 entries, banner, selector data", () => {
-  const newestEntry = api.sortLessonsDesc(index.lessons)[0];
-  assert.equal(newestEntry.lesson_id, "love-mart-catalog-25-01",
-    "same-date tie: later index entry is the newer lesson");
+  assert.ok(!html.includes("lessonSelect") && !html.includes("選擇日期教材"),
+    "no lesson/date picker: formal editions only");
+  assert.ok(!html.includes("진짜 인기 상품") && !html.includes("熱門商品補齊"),
+    "no intermediate lesson titles displayed");
   const shipped = JSON.parse(readFileSync(
     new URL("editions/edition-2026-12-18.json", root), "utf8"));
   assert.equal(shipped.entries.length, 25);

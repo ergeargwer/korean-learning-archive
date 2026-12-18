@@ -609,3 +609,33 @@ today is the first edition.
   snapshot SHA unchanged). NOT VERIFIED: live browser clicking, speech
   hearing, 390/768/1440px layouts, real-image hotlink behaviour on
   device (curl cross-site Referer verified 200 for all 10).
+
+### Addendum 2026-12-18 (later): test/intermediate data cleared from viewer
+
+User screenshot: the 「選擇日期教材」 dropdown still listed intermediate
+lessons (인기 상품 25선 · 熱門商品補齊 25 件 / 진짜 인기 상품 · 真實熱門商品 /
+SNS 인기 상품 · 社群熱門商品 / 겨울 장보기 · 冬天逛超市) after the formal DM
+was sent to the customer. Cleared:
+
+- **Lesson/date picker removed**: 「選擇日期教材」 select, `selectLesson`
+  switching path and dead pure helpers (`renderLessonSections`,
+  `renderProductDetail`, `sortLessonsDesc`, `renderDMSections`) deleted.
+  The viewer presents formal biweekly editions only; edition-2026-12-18
+  (25 products) is the default and only content. 「選擇總 DM 版次」 lists
+  validated formal editions only (currently 1), kept for future history.
+- **Daily/test copy removed**: title/meta/announce no longer say 每日 DM;
+  fallback banner pre-first-edition explainer deleted; product detail no
+  longer shows dev copy (product_id / learning_content_id / version /
+  publication_status / 音檔參照 / 封存檔案 lesson.json links / date+level
+  badges). Source attribution, 網友激推原因 and 教學示範價 notices kept.
+- **Data layer unchanged**: `index.json` lesson entries remain because the
+  canonical learning content (25 products' detail/examples/dialogue/quiz)
+  is sourced from those archived snapshots; removing them would break
+  canonical resolution. They are now data sources only, never displayed.
+  Snapshot files untouched (SHA asserted in tests). Vocabulary index
+  product entries are exactly the 25 formal products (집/자동차 etc. occur
+  only as related category words, not as withdrawn generic products).
+- Tests: **60/60 PASS**, including new no-test-data marker assertions
+  （選擇日期教材/lessonSelect/진짜 인기 상품/熱門商品補齊/每日 DM = absent)
+  and edition-selector-formal-only. NOT VERIFIED: live browser clicking,
+  speech hearing, mobile layouts.

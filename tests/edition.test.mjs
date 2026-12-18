@@ -206,7 +206,8 @@ test("current edition resolution, historical editions, fallback", () => {
   const fallback = api.selectCompleteEntries([], catalog, "2026-12-17", "");
   assert.equal(fallback.isFallback, true);
   assert.equal(fallback.entries.length, 3, "no edition yet: full catalog fallback");
-  assert.ok(api.renderEditionBanner(fallback).includes("2026-12-18"));
+  assert.ok(!api.renderEditionBanner(fallback).includes("首版"),
+    "no pre-first-edition explainer copy");
   const current = api.selectCompleteEntries(editions, catalog, "2027-01-02", "");
   assert.equal(current.edition.edition_id, "edition-2027-01-01");
   assert.equal(current.entries.length, 26);
@@ -257,4 +258,18 @@ test("viewer glue loads editions optionally and never breaks fallback", () => {
     "complete DM goes through edition selection");
   assert.ok(!html.includes("buildDailySnapshot") && !html.includes("modeDaily"),
     "no daily DM in glue (removed 2026-12-18)");
+});
+
+test("edition selector lists formal editions only (no lesson/test entries)", () => {
+  const index = JSON.parse(readFileSync(new URL("editions/index.json", root), "utf8"));
+  assert.equal(index.editions.length, 1, "one formal edition shipped");
+  assert.equal(index.editions[0].edition_id, "edition-2026-12-18");
+  assert.equal(index.editions[0].product_count, 25);
+  // selector options are built from validated editions, never from lessons
+  assert.ok(html.includes("[...editions].reverse().map(e =>"),
+    "options from editions only");
+  assert.ok(!html.includes("lessonSelect") && !html.includes("選擇日期教材"),
+    "no lesson/date picker");
+  for (const marker of ["진짜 인기 상품", "熱門商品補齊", "真實熱門商品"])
+    assert.ok(!html.includes(marker), "intermediate title gone: " + marker);
 });

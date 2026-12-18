@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LOVE MART 樂夫超市 · 오늘의 한국 마트 每日 DM</title>
-<meta name="description" content="LOVE MART 樂夫超市：韓國超市 DM 風格韓文學習教材封存，每天逛一次韓國超市，每天學會一點真正用得到的韓文。">
+<title>LOVE MART 樂夫超市 · 오늘의 한국 마트 總 DM</title>
+<meta name="description" content="LOVE MART 樂夫超市：韓國超市 DM 風格韓文學習，每兩週星期五更新一版總 DM，逛超市學真正用得到的韓文。">
 <style>
 :root{
   --red:#d92323; --red-dark:#a81212; --yellow:#ffe45c; --yellow-deep:#f2c94c;
@@ -100,8 +100,6 @@ input,select{padding:6px 8px;border:2px solid var(--red);border-radius:4px;font-
 .panel p{margin:5px 0}
 .panel ul{margin:4px 0;padding-left:18px}
 .price-big{color:var(--red);font-size:34px;font-weight:900;line-height:1}
-/* Complete / Daily Special DM entry-point toggle */
-.canonical-ids{font-size:11px;color:var(--muted);word-break:break-all}
 /* Biweekly Complete DM edition banner */
 .edition-banner{background:var(--ink);color:#fff;border-radius:6px;padding:8px 10px;margin:4px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .edition-banner .edition-theme{font-weight:900;font-size:16px}
@@ -191,7 +189,7 @@ body.modal-open{overflow:hidden}
       <span class="stamp-count" id="stampBtnCount">0/25</span>
     </button>
   </div>
-  <div class="announce" id="announce">오늘의 장보기 · 每日韓國超市 DM</div>
+  <div class="announce" id="announce">오늘의 한국 마트 · 樂夫超市總 DM</div>
 </header>
 
 <!-- Stamp card: standalone item, opened from the masthead button -->
@@ -209,14 +207,11 @@ body.modal-open{overflow:hidden}
   <!-- Complete DM (dense flyer), biweekly Friday editions -->
   <section id="dmView" aria-label="完整商品 DM">
     <div class="controls">
-      <label class="grow">選擇日期教材
-        <select id="lessonSelect" aria-label="選擇日期教材"></select>
-      </label>
-      <label id="editionWrap" hidden>選擇總 DM 版次
+      <label class="grow" id="editionWrap" hidden>選擇總 DM 版次
         <select id="editionSelect" aria-label="選擇總 DM 版次"></select>
       </label>
     </div>
-    <div id="dmStatus" aria-live="polite"><p class="note">教材載入中…</p></div>
+    <div id="dmStatus" aria-live="polite"><p class="note">DM 載入中…</p></div>
     <div id="dmSections"></div>
 
   </section>
@@ -489,7 +484,7 @@ function imgTag(m, cls) {
 
 /* Category bar color is a deterministic function of the category itself,
    never of position within a collection, so the same product's card is
-   byte-identical in the Complete DM and in any day's Daily Special DM. */
+   identical in every edition of the Complete DM. */
 function categoryColorIndex(categoryKo, categoryZh) {
   const key = (categoryKo || "") + "|" + (categoryZh || "");
   let h = 0;
@@ -551,85 +546,11 @@ function groupByCategory(products) {
   return groups;
 }
 
-/* A lesson's products render through the same single DM format as every
-   other entry point (see renderDMFormat). */
-function renderDMSections(lesson, manifest, base, now = new Date()) {
-  return renderDMFormat((lesson && lesson.products) || [], manifest, base, now);
-}
-
-function sortLessonsDesc(lessons) {
-  /* Newest first; same-date lessons keep reverse index order (the index
-     appends, so a later entry is the newer lesson — e.g. two catalog
-     expansion lessons on 2026-12-18). */
-  return (lessons || []).map((l, i) => ({ l, i }))
-    .sort((a, b) => String(b.l.date).localeCompare(String(a.l.date)) || b.i - a.i)
-    .map(x => x.l);
-}
-
-
-/* Full learning detail for one product + the whole lesson. Every archived
-   content field is preserved here; the image source stays as attribution. */
-function renderProductDetail(lesson, product, manifest, base, now = new Date()) {
-  const m = cardModel(product, manifest, base, now);
-  const entry = manifestEntry(product, manifest);
-  const price = Number.isFinite(m.price) ? fmtNum(m.price) : "—";
-  const promoInfo = m.promo
-    ? `<p class="note">驗證促銷：${esc(fmtNum(m.promo.originalPrice))} → ${esc(fmtNum(m.promo.salePrice))} ${esc(m.promo.currency)}` +
-      `${m.promo.scope ? "（" + esc(m.promo.scope) + "）" : ""}，效期 ${esc(m.promo.validFrom)} ～ ${esc(m.promo.validUntil)}，` +
-      `查證於 ${esc(m.promo.verifiedAt)}，來源：<a href="${esc(m.promo.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(m.promo.sourceUrl)}</a></p>`
-    : "";
-  const imageInfo =
-    `<p>${imgTag(m, "hero-img")}</p>` + imageSourceHTML(product, entry);
-  const related = (product.related || []).map(w =>
-    `<li><span lang="ko">${esc(w.korean)}</span>（${esc(w.romanization)}）— ${esc(w.chinese)}${w.pronunciation ? " " + esc(w.pronunciation) : ""}</li>`).join("");
-  const s = product.sentence || {};
-  return `<article class="detail-hero">
-    <span class="badge red">${esc(lesson.lesson_date)}</span><span class="badge">${esc(lesson.title)}</span>
-    <h2><span lang="ko">${esc(product.korean)}</span>（${esc(product.chinese)}）</h2>
-    <p>${esc(product.categoryKo)} · ${esc(product.categoryZh)}｜${esc(product.romanization)}</p>
-    <p>${esc(product.pronunciation || "")}</p>
-    <p><span class="price-big">${esc(price)}원</span> <span class="note">${esc(product.unit)}</span></p>
-    ${promoInfo}
-    <p>${esc(product.description)}</p>
-    ${imageInfo}
-    <h3>관련 단어 · 相關單字</h3><ul>${related}</ul>
-    <h3>실용 문장 · 實用句</h3>
-    <p><strong lang="ko">${esc(s.korean)}</strong>（${esc(s.romanization)}）— ${esc(s.chinese)}</p>
-    <p>${esc(s.grammar)}</p><p class="note">${esc(s.scenario)}</p>
-  </article>`;
-}
-
-function renderLessonSections(lesson, base, urls) {
-  const conv = (lesson.conversations || []).map(c => `<section class="panel">
-    <h3>오늘의 표현 · ${esc(c.titleZh)}（<span lang="ko">${esc(c.titleKo)}</span>）</h3>
-    ${(c.lines || []).map(x => `<p><strong><span lang="ko">${esc(x.speaker)}</span>（${esc(x.speakerZh)}）</strong>：<span lang="ko">${esc(x.korean)}</span>（${esc(x.romanization)}）— ${esc(x.chinese)}</p>`).join("")}
-    <p>${esc(c.note)}</p></section>`).join("");
-  const vocab = `<section class="panel"><h3>단어장 · 本課單字</h3><ul>${(lesson.vocabulary || []).map(v =>
-    `<li><span lang="ko">${esc(v.korean)}</span>（${esc(v.romanization)}）— ${esc(v.chinese_traditional)} · ${esc(v.category)}` +
-    `${v.example_korean ? `<br><span lang="ko">${esc(v.example_korean)}</span> ${esc(v.example_chinese || "")}` : ""}` +
-    `${v.grammar_notes ? `<br><span class="note">${esc(v.grammar_notes)}</span>` : ""}</li>`).join("")}</ul></section>`;
-  const grammar = (lesson.grammar || []).length ? `<section class="panel"><h3>문법 · 文法</h3>${lesson.grammar.map(g =>
-    `<p><strong lang="ko">${esc(g.sentence_korean)}</strong><br>${esc(g.grammar)}<br><span class="note">${esc(g.scenario)}</span></p>`).join("")}</section>` : "";
-  const pron = (lesson.pronunciation || []).length ? `<section class="panel"><h3>발음 · 發音筆記</h3><ul>${lesson.pronunciation.map(p =>
-    `<li><span lang="ko">${esc(p.text)}</span>${p.note ? " — " + esc(p.note) : ""}</li>`).join("")}</ul>
-</section>` : "";
-  const quiz = (lesson.quiz || []).length ? `<section class="panel"><h3>퀴즈 · 本課測驗</h3>${lesson.quiz.map((q, i) =>
-    `<p><strong>${i + 1}. ${esc(q.kind)}</strong> ${esc(q.prompt)}<br><span class="note">${(q.options || []).map(esc).join(" ／ ")}</span></p>`).join("")}</section>` : "";
-  const links = urls ? `<section class="panel"><h3>封存檔案</h3><p class="note">
-    content_hash ${esc(lesson.content_hash || "")}<br>
-    <a href="${esc(base + urls.lesson_url)}" target="_blank" rel="noopener noreferrer">lesson.json</a> ·
-    <a href="${esc(base + urls.markdown_url)}" target="_blank" rel="noopener noreferrer">lesson.md</a> ·
-    <a href="${esc(base + urls.manifest_url)}" target="_blank" rel="noopener noreferrer">manifest.json</a></p></section>` : "";
-  return `<p class="note">${esc(lesson.difficulty || lesson.level || "")}</p>` +
-    conv + vocab + grammar + pron + quiz + links;
-}
-
-/* ── Canonical learning content (Phase 3 mandatory consistency, AC-25~33) ──
-   Complete Product DM and Daily Special DM are two entry points onto ONE
-   canonical learning content per product. Daily selection records carry
+/* ── Canonical learning content ──
+   One canonical learning content per product. Edition entries carry
    display information + a learning_content_id/version reference only; they
    never duplicate vocabulary, conversations, grammar, pronunciation or
-   audio, and never generate a separate course. */
+   audio. */
 function slugifyId(s) {
   return String(s ?? "").toLowerCase().trim()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -1030,7 +951,6 @@ function renderEditionBanner(selection) {
   return `<div class="edition-banner" aria-label="總 DM 版次">
     <span class="edition-theme">전체 상품 · 完整商品 DM</span>
     <span class="edition-meta">目前 ${esc(n)}件</span>
-    <span class="edition-note">雙週版次首版 ${esc(EDITION_ANCHOR_DATE)}（週五）發布，之後每兩週更新一版（25–30件）</span>
   </div>`;
 }
 /* The ONE resolution path both entry points use (AC-27/28). A reference
@@ -1074,7 +994,7 @@ function canonicalIndexDocument(lessons) {
 }
 /* ── Per-product lesson: examples, spoken dialogue, quiz ────────────────
    Built deterministically from the canonical content (single source of
-   truth), so Complete DM and Daily DM show byte-identical teaching for
+   truth), so every edition shows identical teaching for
    the same product. Curated lines for known products; a template fallback
    from archived fields for future products. No prices/promotions invented
    (the one price line uses the archived display price, as before). */
@@ -1494,7 +1414,7 @@ function buildProductLesson(content, entry, allContents) {
     ((content.conversations || [])[0] && content.conversations[0].note) || "";
   /* Quiz: exactly 10 questions, deterministic from this product's
      canonical content (name, related words, applied examples, dialogue,
-     practical sentence), so Complete DM and Daily DM ask identical
+     practical sentence), so every edition asks identical
      questions for the same product. Distractors come from other
      products / related words, with generic vocabulary only as a last
      resort so future products still get 10 valid questions. No prices
@@ -1723,8 +1643,7 @@ function renderStampCard(stamps, todayStr) {
     <div class="stamp-grid">${slots}</div>${redeem}</section>`;
 }
 
-/* Detail rendered from the resolved canonical content — identical bytes
-   whichever entry point opened it. Ids shown small for verification. */
+/* Detail rendered from the resolved canonical content. */
 function renderCanonicalDetail(content, entry, manifest, base, now = new Date(), allContents) {
   const displayProduct = { ...entry, id: entry.product_id, teachingPrice: entry.price };
   const m = cardModel(displayProduct, manifest, base, now);
@@ -1746,10 +1665,7 @@ function renderCanonicalDetail(content, entry, manifest, base, now = new Date(),
       ? "商品圖為來源站實際商品圖，來源標示見下方圖片說明。"
       : "商品圖為 AI 生成示意圖，非實際包裝。"}</p>
   </section>` : "";
-  const audioRefs = (content.audio_references || []).length
-    ? `<p class="canonical-ids">音檔參照：${content.audio_references.map(esc).join(" · ")}（播放使用瀏覽器韓文語音）</p>` : "";
   return `<article class="detail-hero">
-    <span class="badge red">${esc(entry.selection_date || content.source_lesson_date || "")}</span><span class="badge">${esc(content.level || "")}</span>
     ${brandLine}<h2><span lang="ko">${esc(content.korean)}</span>（${esc(content.chinese_traditional)}） ${speakBtnsHTML(content.korean)}</h2>
     <p>${esc(entry.categoryKo)} · ${esc(entry.categoryZh)}｜${esc(content.romanization)}</p>
     ${hook ? `<p class="hook-line">${esc(hook)}</p>` : ""}
@@ -1760,19 +1676,13 @@ function renderCanonicalDetail(content, entry, manifest, base, now = new Date(),
     <p>${imgTag(m, "hero-img")}</p>
     ${imageSourceHTML(entry, null)}
   </article>` +
-  renderProductLessonHTML(lesson) +
-  `<section class="panel"><p class="canonical-ids">product_id ${esc(content.product_id)} · learning_content_id ${esc(content.learning_content_id)} · version ${esc(content.learning_content_version)} · ${esc(content.publication_status)}</p>${audioRefs}</section>`;
+  renderProductLessonHTML(lesson);
 }
-/* THE one DM format. Complete Product DM （總 DM) and every day's Daily
-   Special / promotional DM （各天促銷 DM) render through this exact path:
-   same dense flyer grid, same card structure and hierarchy (category bar,
-   photo, Korean name, Chinese name, unit/category, big red price, sticker),
-   same CSS. The ONLY difference between entry points is which products are
-   in the collection. No per-entry-point markup, classes or layout branch:
-   category is always the colored bar on the card (never a section head in
-   one DM and a bar in the other), and the grid wrapper is always identical
-   (fill rules only widen few-product rows so small collections stay
-   dense; larger collections flow into the same responsive columns). */
+/* THE one DM format. The Complete Product DM （總 DM) renders through this
+   exact path: dense flyer grid, one card structure and hierarchy
+   (category bar, photo, Korean name, Chinese name, unit/category, big red
+   price, sticker), one CSS. Historical editions use the same format; only
+   the product collection differs. */
 function renderDMFormat(entries, manifest, base, now = new Date()) {
   const list = entries || [];
   const cards = list.map(e => renderCard(e, manifest, base, now)).join("");
@@ -1798,10 +1708,7 @@ window.__imgFallback = img => {
   }
 };
 
-let lessons = [];        // index entries, newest first
-let currentEntry = null; // selected index entry
-let currentLesson = null;
-let currentManifest = null;
+let lessons = [];        // canonical content source index (not displayed)
 const lessonCache = new Map();
 let registry = null;     // canonical learning-content registry (all lessons)
 let allLessons = [];     // every archived lesson snapshot
@@ -1831,19 +1738,17 @@ function completeSelection() {
     selectedEditionId);
 }
 function renderDM() {
-  const lesson = currentLesson;
   const selection = completeSelection();
   $("announce").textContent = selection.edition
     ? `${selection.edition.theme_ko} ${selection.edition.theme_zh} · ${editionPeriodLabel(selection.edition)} · 전체 상품 完整商品 DM`
-    : `${lesson.lesson_date} · ${lesson.theme || ""} ${lesson.theme_zh || ""} · ${lesson.difficulty || lesson.level || ""} · 전체 상품 完整商品 DM`;
+    : "오늘의 한국 마트 · 전체 상품 完整商品 DM";
   const editionWrap = $("editionWrap");
   if (editionWrap) editionWrap.hidden = !editions.length;
-  /* Complete DM shows the current biweekly Friday edition (25-30
-     products); before/without an edition it falls back to the full
-     catalog. Entries reference canonical learning content; clicking
-     resolves through the one resolveLearningContent path. */
+  /* The Complete DM shows the current biweekly Friday edition
+     (25-30 products). Entries reference canonical learning content;
+     clicking resolves through the one resolveLearningContent path. */
   $("dmStatus").innerHTML = renderEditionBanner(selection);
-  $("dmSections").innerHTML = renderEntrySections(selection.entries, currentManifest, BASE);
+  $("dmSections").innerHTML = renderEntrySections(selection.entries, null, BASE);
   updateStampUI();
   document.querySelectorAll(".pcard").forEach(card =>
     card.addEventListener("click", () => openEntry({
@@ -1852,25 +1757,6 @@ function renderDM() {
       learning_content_version: card.dataset.learningContentVersion,
       entry_point: card.dataset.entryPoint
     })));
-}
-
-
-async function selectLesson(lessonId, scrollTop) {
-  const entry = lessons.find(l => l.lesson_id === lessonId) || lessons[0];
-  if (!entry) return;
-  currentEntry = entry;
-  $("lessonSelect").value = entry.lesson_id;
-  $("dmStatus").innerHTML = `<p class="note">教材載入中…</p>`;
-  try {
-    const { lesson, manifest } = await loadLesson(entry);
-    currentLesson = lesson; currentManifest = manifest;
-    showDM();
-    renderDM();
-    if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
-  } catch (e) {
-    $("dmSections").innerHTML = "";
-    $("dmStatus").innerHTML = `<p class="error">教材載入失敗：${esc(e.message)}。請稍後重新整理。</p>`;
-  }
 }
 
 
@@ -2090,23 +1976,19 @@ function openEntry(ref) {
     editions.flatMap(e => e.entries).find(e => e.product_id === ref.product_id) ||
     completeCatalog.find(e => e.product_id === ref.product_id);
   if (!entry) return;
-  const sourceEntry = lessons.find(l => l.lesson_id === entry.source_lesson_id) || currentEntry;
-  const source = lessonCache.get(sourceEntry.lesson_id) || { lesson: currentLesson, manifest: currentManifest };
+  const sourceEntry = lessons.find(l => l.lesson_id === entry.source_lesson_id) || lessons[0];
+  const source = lessonCache.get(sourceEntry.lesson_id) || { manifest: null };
   const allContents = Object.values(registry.products)
     .map(r => r.versions[r.current_version]);
   $("detail").innerHTML =
-    renderCanonicalDetail(content, entry, source.manifest, BASE, new Date(), allContents) +
-    `<section class="panel"><p class="note">封存檔案：
-      <a href="${esc(BASE + sourceEntry.lesson_url)}" target="_blank" rel="noopener noreferrer">lesson.json</a> ·
-      <a href="${esc(BASE + sourceEntry.markdown_url)}" target="_blank" rel="noopener noreferrer">lesson.md</a> ·
-      <a href="${esc(BASE + sourceEntry.manifest_url)}" target="_blank" rel="noopener noreferrer">manifest.json</a></p></section>`;
+    renderCanonicalDetail(content, entry, source.manifest, BASE, new Date(), allContents);
   bindQuiz(buildProductLesson(content, entry, allContents));
   updateStampUI();
   $("dmView").hidden = true;
   $("detailView").hidden = false;
   window.scrollTo(0, 0);
   $("backBtn").focus();
-  history.replaceState(null, "", "#" + sourceEntry.date + "/" + ref.product_id);
+  history.replaceState(null, "", "#" + ref.product_id);
 }
 
 function openProduct(productId) {
@@ -2122,20 +2004,17 @@ function showDM() {
 
 $("backBtn").addEventListener("click", () => {
   showDM();
-  history.replaceState(null, "", "#" + (currentEntry ? currentEntry.date : ""));
+  history.replaceState(null, "", location.pathname + location.search);
 });
-$("lessonSelect").addEventListener("change", e => selectLesson(e.target.value, false));
 $("editionSelect").addEventListener("change", e => {
   selectedEditionId = e.target.value; // "" = current edition
   showDM(); renderDM();
 });
 bindStampModal();
-updateStampUI(); // masthead progress is right even before lessons load
+updateStampUI(); // masthead progress is right even before data loads
 
-/* Biweekly editions are optional data: a missing/invalid edition index
-   or snapshot never breaks the DM — the Complete DM falls back to the
-   full catalog. Only editions passing validateEdition (incl. canonical
-   references against the registry) are offered. */
+/* Only formal editions passing validateEdition (incl. canonical
+   references against the registry) are listed in the edition selector. */
 async function loadEditions() {
   try {
     const index = await fetchJSON(BASE + "editions/index.json");
@@ -2156,27 +2035,24 @@ async function loadEditions() {
 
 (async function init() {
   try {
+    // index.json lists the archived snapshots that source the canonical
+    // learning content. They are data sources only — the viewer presents
+    // formal biweekly editions, never a lesson/date picker.
     const data = await fetchJSON(BASE + "index.json");
-    lessons = sortLessonsDesc(data.lessons || []);
-    if (!lessons.length) throw new Error("索引中沒有教材");
-    $("lessonSelect").innerHTML = lessons.map(l =>
-      `<option value="${esc(l.lesson_id)}">${esc(l.date)} · ${esc(l.title)}</option>`).join("");
-
-    // Canonical registry over every archived lesson: Complete DM and
-    // Daily Special DM resolve to the same learning content/version.
+    lessons = data.lessons || [];
+    if (!lessons.length) throw new Error("內容索引為空");
     const loaded = await Promise.all(lessons.map(e => loadLesson(e)));
     allLessons = loaded.map(x => x.lesson);
     registry = buildCanonicalRegistry(allLessons);
     completeCatalog = buildCompleteCatalog(allLessons, registry);
     await loadEditions();
-
-    // Deep link: #YYYY-MM-DD or #YYYY-MM-DD/product-id
-    const [datePart, productPart] = location.hash.replace(/^#/, "").split("/");
-    const target = lessons.find(l => l.date === datePart) || lessons[0];
-    await selectLesson(target.lesson_id, false);
-    if (productPart && currentLesson) openProduct(productPart);
+    showDM();
+    renderDM();
+    // Deep link: #product-id (legacy #YYYY-MM-DD/product-id also works)
+    const productPart = location.hash.replace(/^#/, "").split("/").pop();
+    if (productPart) openProduct(productPart);
   } catch (e) {
-    $("dmStatus").innerHTML = `<p class="error">教材索引載入失敗：${esc(e.message)}。請檢查網路後重新整理。</p>`;
+    $("dmStatus").innerHTML = `<p class="error">DM 載入失敗：${esc(e.message)}。請檢查網路後重新整理。</p>`;
   }
 })();
 </script>

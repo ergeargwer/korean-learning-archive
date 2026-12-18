@@ -86,9 +86,9 @@ test("AC-33: learning sections identical across both entry points (exact, not vi
     const htmlDaily = api.renderCanonicalDetail(a, d, manifest, BASE, NOW);
     const htmlComplete = api.renderCanonicalDetail(b, { ...c, selection_date: d.selection_date }, manifest, BASE, NOW);
     assert.equal(htmlDaily, htmlComplete, d.product_id);
-    assert.ok(htmlDaily.includes("product_id " + d.product_id));
-    assert.ok(htmlDaily.includes("learning_content_id " + d.learning_content_id));
-    assert.ok(htmlDaily.includes("version " + d.learning_content_version));
+    for (const marker of ["product_id ", "learning_content_id", "封存檔案"])
+      assert.ok(!htmlDaily.includes(marker),
+        "no dev copy in detail: " + marker);
   }
 });
 
@@ -286,7 +286,7 @@ test("DM format: card format does not change with collection size or order", () 
 });
 
 test("DM format: Complete DM ships through the one renderDMFormat path", () => {
-  assert.ok(html.includes("renderEntrySections(selection.entries, currentManifest, BASE)"),
+  assert.ok(html.includes("renderEntrySections(selection.entries, null, BASE)"),
     "DOM glue renders Complete DM via renderEntrySections");
   assert.ok(html.includes("function renderDMFormat("), "single format function shipped");
   assert.equal((html.match(/class="dm-grid/g) || []).length, 1,
