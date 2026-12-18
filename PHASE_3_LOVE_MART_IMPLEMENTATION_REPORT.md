@@ -123,3 +123,45 @@ Phase 3 AC-01 ~ AC-24: not provided, not implemented, not assessed.
 - Commit: see git log (`[Mia] Phase 3 canonical learning content consistency (AC-25~33)` + report commit).
 - GitHub Pages: https://ergeargwer.github.io/korean-learning-archive/
   (build status and HTTP verification recorded at delivery).
+
+## DM format consistency — 總 DM 與各天促銷 DM 同一格式 (2026-12-18)
+
+User requirement: the Complete Product DM （總 DM, 전체 상품) and every
+day's Daily Special / promotional DM （各天促銷 DM, 오늘의 특가) must use
+exactly the same DM format — dense supermarket-flyer layout, LOVE MART
+masthead, category bars, product-card hierarchy, price and sticker
+presentation. Only the product collection may differ (all products vs the
+day's selection).
+
+Audit found the two entry points already shared `renderCard` and CSS, but
+three format divergences remained:
+
+1. Card markup carried a `data-entry-point` attribute, so the same
+   product's card HTML differed between DMs.
+2. Category-bar color was assigned by position within the collection, so
+   the same product could render with a different category color in the
+   Complete DM (sorted by product_id) than in a Daily DM (lesson order).
+3. Layout branched on collection size: few-product / single-per-category
+   collections used one filled grid with category bars, while larger
+   multi-product collections switched to full-width category section
+   heads — so a growing Complete DM would have changed format relative to
+   every Daily DM.
+
+Fix: one rendering path, `renderDMFormat(entries, manifest, base, now)`,
+used by both entry points (and by `renderDMSections` for a lesson's
+products). Always the same wrapper (`dm-grid dm-grid--fill`, fill rules
+only widen few-product rows), category always as the colored bar on the
+card, category color a deterministic function of the category itself, no
+entry-point marker in card markup, category section-head CSS removed.
+Canonical consistency (AC-25~33), search/filters, history selector,
+whole-card click, archived snapshots and content hashes unchanged
+(SHA-256 verified before/after); Messenger, SQLite and Phase 2.3 untouched.
+
+Evidence: `node --test tests/viewer.test.mjs tests/canonical.test.mjs` →
+**29/29 PASS** (3 new format-consistency tests): same product's card is
+byte-identical in Complete and Daily HTML; wrapper identical modulo
+`data-count`; card format unchanged in a 12-product catalog, alone in a
+one-product daily DM, and under reversed collection order; shipped code
+contains exactly one DM-grid markup site and one product-card markup site.
+NOT VERIFIED: in-browser visual comparison at 390/768/1440px (no browser
+in this environment).

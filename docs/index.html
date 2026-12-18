@@ -36,8 +36,6 @@ input,select{padding:6px 8px;border:2px solid var(--red);border-radius:4px;font-
 input[type="search"]{width:100%}
 
 /* ── dense DM category sections + grid ───────── */
-.cat-head{margin:8px 0 0;padding:4px 10px;color:#fff;font-size:16px;font-weight:900;letter-spacing:.02em;display:flex;gap:8px;align-items:baseline}
-.cat-head .zh{font-size:13px;font-weight:800;opacity:.92}
 .cat-0{background:#2e8b3a}.cat-1{background:var(--red-dark)}.cat-2{background:#e07b12}
 .cat-3{background:#1d6fb8}.cat-4{background:#7a3fa0}.cat-5{background:#0f7a6d}
 .dm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
@@ -260,6 +258,16 @@ function imgTag(m, cls) {
     loading="lazy" referrerpolicy="no-referrer" onerror="window.__imgFallback(this)">`;
 }
 
+/* Category bar color is a deterministic function of the category itself,
+   never of position within a collection, so the same product's card is
+   byte-identical in the Complete DM and in any day's Daily Special DM. */
+function categoryColorIndex(categoryKo, categoryZh) {
+  const key = (categoryKo || "") + "|" + (categoryZh || "");
+  let h = 0;
+  for (let i = 0; i < key.length; i++) h = (Math.imul(h, 31) + key.charCodeAt(i)) >>> 0;
+  return h % 6;
+}
+
 /* Whole card is the click target (native <button>: Enter/Space work).
    No romanization, grammar, vocabulary, description or learning CTA. */
 function renderCard(product, manifest, base, now = new Date(), catIndex = -1) {
@@ -269,12 +277,11 @@ function renderCard(product, manifest, base, now = new Date(), catIndex = -1) {
   const was = m.promo ? `<span class="was">${esc(fmtNum(m.promo.originalPrice))}</span>` : "";
   const price = Number.isFinite(m.price) ? fmtNum(m.price) : "—";
   const meta = [m.unit, [m.categoryKo, m.categoryZh].filter(Boolean).join(" · ")].filter(Boolean).join(" · ");
-  const catBar = (catIndex >= 0 && (m.categoryKo || m.categoryZh))
-    ? `<span class="cat-bar cat-${catIndex % 6}"><span lang="ko">${esc(m.categoryKo)}</span> ${esc(m.categoryZh)}</span>` : "";
+  const catBar = (m.categoryKo || m.categoryZh)
+    ? `<span class="cat-bar cat-${categoryColorIndex(m.categoryKo, m.categoryZh)}"><span lang="ko">${esc(m.categoryKo)}</span> ${esc(m.categoryZh)}</span>` : "";
   const canonicalAttrs =
     (product.learning_content_id ? ` data-learning-content-id="${esc(product.learning_content_id)}"` : "") +
-    (product.learning_content_version ? ` data-learning-content-version="${esc(product.learning_content_version)}"` : "") +
-    (product.entry_point ? ` data-entry-point="${esc(product.entry_point)}"` : "");
+    (product.learning_content_version ? ` data-learning-content-version="${esc(product.learning_content_version)}"` : "");
   return `<button type="button" class="pcard" data-product-id="${esc(m.id)}"${canonicalAttrs}
       aria-label="${esc(m.korean)} ${esc(m.chinese)} ${esc(price)}원">
     ${catBar}<span class="media">${imgTag(m)}${promoBadge}${sticker}</span>
@@ -305,28 +312,10 @@ function groupByCategory(products) {
   return groups;
 }
 
+/* A lesson's products render through the same single DM format as every
+   other entry point (see renderDMFormat). */
 function renderDMSections(lesson, manifest, base, now = new Date()) {
-  const products = lesson.products || [];
-  const groups = groupByCategory(products);
-  /* Daily lessons carry 1-3 products, usually one per category: splitting
-     them into full-width category sections leaves most of each grid row
-     empty, which reads as a sparse catalog, not a dense flyer. In that
-     case (few products, or every category holding a single product) use
-     one filled grid and carry the category as a colored bar on each card.
-     Larger multi-product lessons keep category sections. */
-  if (products.length && (products.length <= 3 || groups.every(g => g.products.length === 1))) {
-    const catIndex = new Map(groups.map((g, i) => [g.categoryKo + "|" + g.categoryZh, i]));
-    const cards = products.map(p => renderCard(p, manifest, base, now,
-      catIndex.get((p.categoryKo || "") + "|" + (p.categoryZh || "")))).join("");
-    return `<section aria-label="每日 DM 商品"><div class="dm-grid dm-grid--fill" data-count="${products.length}">${cards}</div></section>`;
-  }
-  return groups.map((g, i) => {
-    const head = (g.categoryKo || g.categoryZh)
-      ? `<h2 class="cat-head cat-${i % 6}"><span lang="ko">${esc(g.categoryKo)}</span><span class="zh">${esc(g.categoryZh)}</span></h2>`
-      : "";
-    return `<section aria-label="${esc([g.categoryKo, g.categoryZh].filter(Boolean).join(" "))}">${head}` +
-      `<div class="dm-grid">${g.products.map(p => renderCard(p, manifest, base, now)).join("")}</div></section>`;
-  }).join("");
+  return renderDMFormat((lesson && lesson.products) || [], manifest, base, now);
 }
 
 function sortLessonsDesc(lessons) {
@@ -634,22 +623,23 @@ function renderCanonicalDetail(content, entry, manifest, base, now = new Date())
     <p class="canonical-ids">product_id ${esc(content.product_id)} · learning_content_id ${esc(content.learning_content_id)} · version ${esc(content.learning_content_version)} · ${esc(content.publication_status)}</p>
   </article>`;
 }
-/* Render display entries (either DM) with the dense flyer layout. */
+/* THE one DM format. Complete Product DM （總 DM) and every day's Daily
+   Special / promotional DM （各天促銷 DM) render through this exact path:
+   same dense flyer grid, same card structure and hierarchy (category bar,
+   photo, Korean name, Chinese name, unit/category, big red price, sticker),
+   same CSS. The ONLY difference between entry points is which products are
+   in the collection. No per-entry-point markup, classes or layout branch:
+   category is always the colored bar on the card (never a section head in
+   one DM and a bar in the other), and the grid wrapper is always identical
+   (fill rules only widen few-product rows so daily 1-3 product DMs stay
+   dense; larger collections flow into the same responsive columns). */
+function renderDMFormat(entries, manifest, base, now = new Date()) {
+  const list = entries || [];
+  const cards = list.map(e => renderCard(e, manifest, base, now)).join("");
+  return `<section aria-label="DM 商品"><div class="dm-grid dm-grid--fill" data-count="${list.length}">${cards}</div></section>`;
+}
 function renderEntrySections(entries, manifest, base, now = new Date()) {
-  const groups = groupByCategory(entries);
-  if (entries.length && (entries.length <= 3 || groups.every(g => g.products.length === 1))) {
-    const catIndex = new Map(groups.map((g, i) => [g.categoryKo + "|" + g.categoryZh, i]));
-    const cards = entries.map(e => renderCard(e, manifest, base, now,
-      catIndex.get((e.categoryKo || "") + "|" + (e.categoryZh || "")))).join("");
-    return `<section aria-label="DM 商品"><div class="dm-grid dm-grid--fill" data-count="${entries.length}">${cards}</div></section>`;
-  }
-  return groups.map((g, i) => {
-    const head = (g.categoryKo || g.categoryZh)
-      ? `<h2 class="cat-head cat-${i % 6}"><span lang="ko">${esc(g.categoryKo)}</span><span class="zh">${esc(g.categoryZh)}</span></h2>`
-      : "";
-    return `<section aria-label="${esc([g.categoryKo, g.categoryZh].filter(Boolean).join(" "))}">${head}` +
-      `<div class="dm-grid">${g.products.map(e => renderCard(e, manifest, base, now)).join("")}</div></section>`;
-  }).join("");
+  return renderDMFormat(entries, manifest, base, now);
 }
 /*PURE-END*/
 

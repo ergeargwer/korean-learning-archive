@@ -91,7 +91,7 @@ test("product images are not blocked by unverified rights_status", () => {
   assert.ok(api.placeholderHTML({ alt: "x", ko: "감귤", cat: "과일 · 水果" }).includes("감귤"));
 });
 
-test("category sections group products, preserve order, never empty", () => {
+test("one DM format at any collection size: filled grid + card category bars", () => {
   const groups = api.groupByCategory(lesson.products);
   assert.deepEqual([...groups.map(g => g.categoryKo)], ["과일", "정육", "간식"]);
   assert.ok(groups.every(g => g.products.length > 0));
@@ -102,11 +102,14 @@ test("category sections group products, preserve order, never empty", () => {
     assert.ok(dm.includes(frag), frag);
   assert.ok(!dm.includes("cat-head"), "no sparse single-card sections");
   assert.equal((dm.match(/class="pcard"/g) || []).length, 3);
-  // larger multi-product lessons keep category sections
+  // larger collections use the SAME DM format as a daily DM: one filled
+  // grid, category as card bar, never category section heads (format
+  // consistency between 總 DM and 各天促銷 DM)
   const many = { products: [...lesson.products, ...lesson.products.map(p => ({ ...p, id: p.id + "-2" }))] };
   const dmMany = api.renderDMSections(many, manifest, BASE, NOW);
-  assert.ok(dmMany.includes("cat-head"), "sections kept for 6 products in 3 categories");
-  assert.ok(dmMany.indexOf("과일") < dmMany.indexOf("감귤"), "section head before its cards");
+  assert.ok(!dmMany.includes("cat-head"), "no section-head layout branch at any size");
+  assert.ok(dmMany.includes("cat-bar") && dmMany.includes('data-count="6"'));
+  assert.equal((dmMany.match(/class="pcard"/g) || []).length, 6);
   // same-category products merge into one section; uncategorized gets no head
   const merged = api.groupByCategory([
     { categoryKo: "과일", categoryZh: "水果" }, { categoryKo: "과일", categoryZh: "水果" }, {}

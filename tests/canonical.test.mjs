@@ -18,7 +18,7 @@ vm.runInContext(pure + `\n;this.__api = { canonicalProductId,
   canonicalLearningContentId, extractLearningContent, learningContentVersion,
   buildCanonicalRegistry, buildDailySnapshot, buildCompleteCatalog,
   resolveLearningContent, reviseLearningContent, canonicalIndexDocument,
-  renderCanonicalDetail, renderEntrySections, renderCard };`, ctx);
+  renderCanonicalDetail, renderEntrySections, renderDMFormat, renderCard };`, ctx);
 const api = ctx.__api;
 // Objects built inside the vm have a foreign prototype; normalize for deepEqual.
 const plain = v => JSON.parse(JSON.stringify(v));
@@ -136,7 +136,8 @@ test("cards from both DMs carry the three identifiers for resolution", () => {
       assert.ok(htmlCards.includes(`data-product-id="${e.product_id}"`));
       assert.ok(htmlCards.includes(`data-learning-content-id="${e.learning_content_id}"`));
       assert.ok(htmlCards.includes(`data-learning-content-version="${e.learning_content_version}"`));
-      assert.ok(htmlCards.includes(`data-entry-point="${e.entry_point}"`));
+      assert.ok(!htmlCards.includes("data-entry-point"),
+        "card markup carries no entry-point marker: format is entry-point-independent");
     }
   }
   assert.ok(html.includes('id="modeDaily"') && html.includes('id="modeComplete"'),
@@ -227,4 +228,65 @@ test("AC-32: shipped canonical index file matches deterministic regeneration", (
     assert.ok(p.product_id && p.learning_content_id && p.current_version);
     assert.ok(p.versions[p.current_version], p.product_id);
   }
+});
+
+/* ── DM format consistency （總 DM 與各天促銷 DM 同一格式） ──
+   Complete Product DM and every day's Daily Special DM must use exactly
+   the same DM format; only the product collection may differ. */
+const cardOf = (htmlCards, productId) => {
+  const m = htmlCards.match(new RegExp(
+    `<button type="button" class="pcard" data-product-id="${productId}"[\\s\\S]*?</button>`));
+  assert.ok(m, "card present: " + productId);
+  return m[0];
+};
+
+test("DM format: same product card is byte-identical in Complete DM and Daily Special DM", () => {
+  const dailyHtml = api.renderDMFormat(daily.entries, manifest, BASE, NOW);
+  const completeHtml = api.renderDMFormat(complete, manifest, BASE, NOW);
+  for (const d of daily.entries)
+    assert.equal(cardOf(completeHtml, d.product_id), cardOf(dailyHtml, d.product_id),
+      d.product_id + " card markup identical across entry points");
+  // identical wrapper format; only data-count (collection size) may differ
+  const wrapper = h => h.replace(/data-count="\d+"/, 'data-count="N"')
+    .replace(/<button[\s\S]*?<\/button>/g, "<card/>");
+  assert.equal(wrapper(completeHtml).replace(/<card\/>/g, ""),
+               wrapper(dailyHtml).replace(/<card\/>/g, ""));
+  for (const h of [dailyHtml, completeHtml]) {
+    assert.ok(h.includes('class="dm-grid dm-grid--fill"'));
+    assert.ok(!h.includes("cat-head"), "no category section heads in either DM");
+    assert.ok(!h.includes("data-entry-point"));
+  }
+});
+
+test("DM format: card format does not change with collection size or order", () => {
+  // A large Complete catalog (products repeated across categories) and a
+  // one-product Daily DM: the shared product's card must not change format
+  // (no section-head layout branch, category color not position-dependent).
+  const big = [];
+  for (let i = 0; i < 4; i++)
+    for (const e of complete) big.push({ ...e, product_id: e.product_id + "-" + i });
+  const bigHtml = api.renderDMFormat(big, manifest, BASE, NOW);
+  assert.ok(!bigHtml.includes("cat-head"), "large catalog keeps card-bar format");
+  assert.equal((bigHtml.match(/class="pcard"/g) || []).length, 12);
+  const single = api.renderDMFormat([daily.entries[1]], manifest, BASE, NOW);
+  const inDaily = cardOf(api.renderDMFormat(daily.entries, manifest, BASE, NOW),
+    daily.entries[1].product_id);
+  assert.equal(cardOf(single, daily.entries[1].product_id), inDaily,
+    "same card alone in a daily DM as among the day's products");
+  // reversed collection order: category color and card bytes unchanged
+  const reversed = api.renderDMFormat([...daily.entries].reverse(), manifest, BASE, NOW);
+  const dailyHtml = api.renderDMFormat(daily.entries, manifest, BASE, NOW);
+  for (const d of daily.entries)
+    assert.equal(cardOf(reversed, d.product_id), cardOf(dailyHtml, d.product_id),
+      d.product_id + " card unchanged by collection order");
+});
+
+test("DM format: both entry points ship through the one renderDMFormat path", () => {
+  assert.ok(html.includes("renderEntrySections(entries, currentManifest, BASE)"),
+    "DOM glue renders both modes via renderEntrySections");
+  assert.ok(html.includes("function renderDMFormat("), "single format function shipped");
+  assert.equal((html.match(/class="dm-grid/g) || []).length, 1,
+    "exactly one DM grid markup site in shipped code");
+  assert.equal((html.match(/class="pcard"/g) || []).length, 1,
+    "exactly one product-card markup site in shipped code");
 });
