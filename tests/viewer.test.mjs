@@ -17,7 +17,8 @@ vm.createContext(ctx);
 vm.runInContext(pure + `
 ;this.__api = { esc, validatePromotion, imageSources, manifestEntry, cardModel,
   renderCard, renderDMSections, groupByCategory, renderProductDetail,
-  renderLessonSections, sortLessonsDesc, placeholderHTML };`, ctx);
+  renderLessonSections, sortLessonsDesc, placeholderHTML,
+  REAL_PRODUCT_IMAGES, realProductImage, imageSourceHTML };`, ctx);
 const api = ctx.__api;
 
 const index = JSON.parse(readFileSync(new URL("index.json", root), "utf8"));
@@ -77,23 +78,32 @@ test("product images are not blocked by unverified rights_status", () => {
     assert.ok(card.includes(p.imageAlt), "alt text: " + p.id);
     assert.ok(card.includes("onerror"), "fallback chain wired: " + p.id);
   }
-  // direct image source joins the fallback chain; web-page source does not
+  // 2026-12-18: real product image (source-site URL) first, AI
+  // illustration in the repo as fallback, then archived fields.
+  // Archived snapshot fields are untouched; a web-page imageSource is
+  // never used as img src.
   const gamgyul = lesson.products.find(p => p.id === "gamgyul");
-  assert.deepEqual([...api.imageSources(gamgyul, BASE)], [BASE + gamgyul.image, gamgyul.imageSource]);
-  // 2026-12-18: samgyeopsal/hoppang display AI-generated repo images
-  // (display-layer override); the archived snapshot fields are untouched
-  // and the unverified web-page source is never used as img src.
-  for (const id of ["samgyeopsal", "hoppang"]) {
-    const p = lesson.products.find(x => x.id === id);
-    assert.deepEqual([...api.imageSources(p, BASE)],
-      [BASE + "assets/products/" + id + ".jpg"], id);
-    assert.ok(api.renderCard(p, manifest, BASE, NOW)
-      .includes(BASE + "assets/products/" + id + ".jpg"), "AI image on card: " + id);
-    assert.ok(!api.renderCard(p, manifest, BASE, NOW).includes(p.imageSource),
-      "web-page source not used as img src: " + id);
+  for (const p of lesson.products) {
+    const real = api.realProductImage(p);
+    const srcs = [...api.imageSources(p, BASE)];
+    if (real) {
+      assert.equal(srcs[0], real.url, p.id + " real image first");
+      assert.ok(real.source && real.sourcePage && real.checkedDate,
+        p.id + " attribution data");
+      const note = api.imageSourceHTML(p, null);
+      assert.ok(note.includes("圖片來源：" + real.source), p.id + " source label");
+      assert.ok(note.includes(real.sourcePage.replace(/&/g, "&amp;")), p.id + " source page link");
+      assert.ok(note.includes("AI 生成示意圖"), p.id + " fallback labelled");
+    }
+    if (p.id === "samgyeopsal" || p.id === "hoppang") {
+      assert.ok(srcs.includes(BASE + "assets/products/" + p.id + ".jpg"),
+        p.id + " AI fallback in chain");
+      assert.ok(!srcs.includes(p.imageSource),
+        "web-page source not used as img src: " + p.id);
+    }
   }
   // missing image fields / manifest never break rendering
-  const bare = { ...gamgyul, image: "", imageSource: "" };
+  const bare = { ...gamgyul, id: "no-such-product", image: "", imageSource: "" };
   assert.ok(api.renderCard(bare, null, BASE, NOW).includes("placeholder"));
   assert.ok(api.renderCard(gamgyul, null, BASE, NOW).includes("<img"));
   assert.ok(api.placeholderHTML({ alt: "x", ko: "감귤", cat: "과일 · 水果" }).includes("감귤"));
@@ -180,17 +190,18 @@ test("product detail preserves full learning content, image and attribution", ()
     assert.ok(!d.includes("教學示範價"), p.id);
     for (const w of p.related) assert.ok(d.includes(w.korean), p.id);
   }
-  // gamgyul keeps its recorded source attribution; samgyeopsal/hoppang
-  // show the AI-generated label and never link the unverified web page.
-  const gamgyul = lesson.products.find(p => p.id === "gamgyul");
-  const gd = api.renderProductDetail(lesson, gamgyul, manifest, BASE, NOW);
-  assert.ok(gd.includes(gamgyul.imageSource) && gd.includes("unverified"));
-  assert.ok(gd.includes('rel="noopener noreferrer"'));
-  for (const id of ["samgyeopsal", "hoppang"]) {
-    const p = lesson.products.find(x => x.id === id);
+  // 2026-12-18: detail shows the real-image source attribution with a
+  // link to the original page; the AI illustration is labelled as the
+  // load-failure fallback only. Archived fields stay untouched.
+  for (const p of lesson.products) {
     const d = api.renderProductDetail(lesson, p, manifest, BASE, NOW);
-    assert.ok(d.includes("圖片來源：AI 生成示意圖"), id);
-    assert.ok(!d.includes(p.imageSource), "unverified page not linked: " + id);
+    const real = api.realProductImage(p);
+    assert.ok(real, p.id + " has real image");
+    assert.ok(d.includes("圖片來源：" + real.source), p.id + " source label");
+    assert.ok(d.includes(real.sourcePage.replace(/&/g, "&amp;")),
+      p.id + " source page link");
+    assert.ok(d.includes('rel="noopener noreferrer"'), p.id);
+    assert.ok(d.includes(real.url.replace(/&/g, "&amp;")), p.id + " real img src");
   }
 });
 

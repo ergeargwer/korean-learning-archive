@@ -512,3 +512,33 @@ Tests: 59/59 PASS (canonical, catalog-expansion, edition,
 lesson-stamp, viewer). NOT VERIFIED: live browser click/hover feel and
 speech listening on device; 감귤 external photo rights remain
 unverified (pre-existing, not changed in this batch).
+
+## Addendum 2026-12-18 — Real product images by source link
+
+User spec: use actual product images. Implementation boundary:
+third-party product photos are NOT downloaded or copied into this
+public repo; each of the 15 Complete DM products displays the real
+image by direct URL from its source site (`REAL_PRODUCT_IMAGES`
+display-layer map in `docs/index.html`: url/source/sourcePage/
+checkedDate), with attribution and original-page link in the detail
+view. Load failure falls back to the existing AI-generated
+illustration in the repo, then to the placeholder. Archived lesson
+snapshots, manifests and index are untouched (SHA-256 verified).
+
+Sources (checked 2026-12-18, cross-origin Referer curl 200 +
+image content type for all 15; content visually confirmed):
+brand-official for POP MART CRYBABY, Tesla Model Y, Samsung
+Bespoke, Brompton JP store, Amoremall Laneige; official retail for
+Oasis Market gamgyul, Coupang hoppang, Daiso Mall honey butter
+chips, Olive Young Global TIRTIR, GS SHOP banana milk; retail/
+platform for Hiver Jordan 1, Bluebasket turtle chips, Lookfantastic
+Beauty of Joseon; listing/stock for Cheongdam detached house
+(Realmir) and samgyeopsal (Crowdpic). No social-user photos, no
+signed/expiring CDN URLs, no login/paywall/hotlink bypass.
+Runbook §5 updated with the source-link image rule.
+
+Tests: 59/59 PASS (image chain order real -> AI fallback,
+attribution rendering, no signed URLs, snapshot SHA unchanged,
+Complete/Daily card byte-identity). NOT VERIFIED: live browser
+image loading / hotlink behaviour on device; source sites may
+change or remove images later, in which case the AI fallback shows.

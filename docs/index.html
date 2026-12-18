@@ -277,41 +277,109 @@ function validatePromotion(promo, now = new Date()) {
   };
 }
 
-/* Product image sources, in load order: the archived local asset first
-   (works once media is synced into the archive), then the recorded source
-   URL when it is a direct image file. Private learning use: display is not
-   blocked by rights_status; the original rights metadata in the manifest is
-   preserved untouched. A source that is a web page (not an image file) is
-   kept as attribution only, never used as an <img> src. */
+/* Product image sources, in load order (2026-12-18 user spec: use
+   actual product images): (1) the real product image at its source
+   site, displayed by direct URL with attribution — third-party photos
+   are never downloaded or copied into this public repo; (2) the
+   AI-generated illustration kept in the repo as fallback; (3) the
+   recorded archived asset / direct source URL. Load failure walks the
+   chain via window.__imgFallback and ends at the placeholder.
+   Archived snapshots and their content hashes are untouched; this is
+   display-layer data only. */
 const DIRECT_IMAGE = /\.(?:jpe?g|png|webp|gif|avif)(?:\?.*)?$/i;
-/* Display-layer AI image overrides (2026-12-18): samgyeopsal/hoppang
-   were archived with web-page image sources (rights unverified) and no
-   synced local asset, so they rendered as placeholders. AI-generated
-   product images now live in the repo and take precedence in display
-   only — the archived snapshot, its content hash and the canonical
-   learning content are untouched. */
+/* Real product images by product_id: stable direct image URL at the
+   source site (brand official > official retail > Wikimedia Commons
+   > news/platform), verified loadable cross-origin on checkedDate.
+   No signed/expiring CDN URLs, no social-user photos. */
+const REAL_PRODUCT_IMAGES = {
+  "gamgyul": { url: "https://oasisprodproduct.edge.naverncp.com/58030/detail/detail_58030_1_9595de5a-8ba7-4d60-96cc-641c0e05dd8c.jpg",
+    source: "오아시스마켓 (Oasis Market)",
+    sourcePage: "https://m.oasis.co.kr/product/detail/58030-1065598", checkedDate: "2026-12-18" },
+  "samgyeopsal": { url: "https://cdn.crowdpic.net/list-thumb/thumb_l_BCF9991E49C2DAFA065BF17F3CDA92AD.jpg?",
+    source: "크라우드픽 (Crowdpic)",
+    sourcePage: "https://www.crowdpic.net/photos/chilled", checkedDate: "2026-12-18" },
+  "hoppang": { url: "https://thumbnail.coupangcdn.com/thumbnails/remote/q89/image/retail/images/10143042304723-5755cd50-5340-4387-9004-416595192de6.jpg",
+    source: "쿠팡 (Coupang)",
+    sourcePage: "https://www.coupang.com/vp/products/5453525179?vendorItemId=75618767403", checkedDate: "2026-12-18" },
+  "cheongdam-dandokjutaek": { url: "https://realmir.co.kr/uploads/item/60651/1747893095_0c7aa20227a4289f04d3d48e65cf2cb3.jpg",
+    source: "Realmir 부동산 매물",
+    sourcePage: "https://realmir.co.kr/uploads/item/60651/1747893095_0c7aa20227a4289f04d3d48e65cf2cb3.jpg", checkedDate: "2026-12-18" },
+  "eoeojodeon-hanjeongpan": { url: "https://image.brandi.co.kr/cproduct/HIVER/2024/04/18/bbdb0837-89d6-42ef-9025-9f6a4fe7fd32/SB000000000141461664_1713410830_image1_M.webp",
+    source: "하이버 (Hiver)",
+    sourcePage: "https://www.hiver.co.kr/products/146827261", checkedDate: "2026-12-18" },
+  "keuraibeibi": { url: "https://prod-global-biz.popmart.com/globalAdmin/1795415734137_04f34a6bd9023456c4992a14198e0146.jpg?x-oss-process=image/resize,w_1600/quality,q_90/format,webp",
+    source: "POP MART 공식",
+    sourcePage: "https://www.popmart.com/us/products/1532/crybaby-crying-again-series-figures", checkedDate: "2026-12-18" },
+  "teseulla-modeul-wai": { url: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-2-Hero-Desktop-SA.jpg",
+    source: "Tesla 공식",
+    sourcePage: "https://www.tesla.com/es_co/modely", checkedDate: "2026-12-18" },
+  "biseupokeu-naengjanggo": { url: "https://image-us.samsung.com/SamsungUS/home/home-appliances/bespoke/03172022/6900-White-Glass.jpg?$product-details-zoomed-png$",
+    source: "Samsung 공식",
+    sourcePage: "https://www.samsung.com/us/business/refrigerators/french-door/bespoke-3-door-french-door-refrigerator-30-cu-ft-with-top-left-and-family-hub-panel-in-white-glass-and-matte-grey-glass-bottom-door-panel-sku-rf30bb69006maa/", checkedDate: "2026-12-18" },
+  "beuromteun-jajeongeo": { url: "https://cdn11.bigcommerce.com/s-y6rxtt0m81/products/1681/images/71483/MLL0JJB00B000000B0060120JJJJ00JP_2_xF__15524.1773071274.1280.1280.jpg?c=1",
+    source: "Brompton 일본 공식 스토어",
+    sourcePage: "https://jp.brompton.com/p/1681/c-line-12-speed-jp/?Colour=Flamingo+Pink&Handlebars=Mid", checkedDate: "2026-12-18" },
+  "heonibeoteochip": { url: "https://cdn.daisomall.co.kr/file/resize/PD/20250326/thumbnail/850/ZEW5v9ZweUBr2JaiKjsH101961154_00_00ZEW5v9ZweUBr2JaiKjsH.jpg",
+    source: "다이소몰 (Daiso Mall)",
+    sourcePage: "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=101961154", checkedDate: "2026-12-18" },
+  "kkobukchip-choko": { url: "https://bluebasket.com/cdn/shop/products/2097001047927_i1_750_1200x1200.jpg?v=1638965677",
+    source: "Bluebasket",
+    sourcePage: "https://bluebasket.com/en-au/products/kkobuk-turtle-chips-chocolate-churros-flavour-65g-%EA%BC%AC%EB%B6%81%EC%B9%A9-%EC%B4%88%EC%BD%94%EC%B8%84%EB%9F%AC%EC%8A%A4%EB%A7%9B-65g-orion", checkedDate: "2026-12-18" },
+  "bananamatuyu": { url: "https://asset.m-gs.kr/prod/1025912144/1/550",
+    source: "GS SHOP",
+    sourcePage: "https://m.gsshop.com/search/searchSect.gs?tq=%EB%B0%94%EB%82%98%EB%82%98%EC%9A%B0%EC%9C%A0&mseq=406355&ab=df", checkedDate: "2026-12-18" },
+  "malgeunssal-seonkeurim": { url: "https://static.thcdn.com/productimg/original/16277438-6255223259281126.jpg",
+    source: "Lookfantastic",
+    sourcePage: "https://www.lookfantastic.ie/p/beauty-of-joseon-essentials-duo/16277438/", checkedDate: "2026-12-18" },
+  "maseukeu-pit-kusyeon": { url: "https://cdn-image.oliveyoung.com/item/1961/bd35a969-afbe-4fec-8791-afb4c9fd64ce.jpg?SF=webp&QT=80",
+    source: "올리브영 글로벌 (Olive Young Global)",
+    sourcePage: "https://global.oliveyoung.com/product/detail?prdtNo=GA240724688&accParam=30", checkedDate: "2026-12-18" },
+  "rip-seulliping-maseukeu": { url: "https://images-kr.amoremall.com/products/111970000474/111970000474_01.png?1732466969532&resize=1100:1100&shrink=1100:1100",
+    source: "아모레몰 (Amoremall) 공식",
+    sourcePage: "https://www.amoremall.com/kr/ko/product/detail?onlineProdSn=20978&onlineProdCode=111970001785", checkedDate: "2026-12-18" }
+};
+function realProductImage(product) {
+  if (!product) return null;
+  try { return REAL_PRODUCT_IMAGES[canonicalProductId(product)] || null; }
+  catch { return null; }
+}
+/* AI-generated fallback images in the repo. samgyeopsal/hoppang were
+   archived with web-page image sources and no synced local asset, so
+   their AI images are display-layer overrides; the 12 SNS-popular
+   products carry their AI image path in the archived `image` field. */
 const AI_GENERATED_IMAGES = {
   samgyeopsal: "assets/products/samgyeopsal.jpg",
   hoppang: "assets/products/hoppang.jpg"
 };
 function aiImageOverride(product) {
   if (!product) return null;
-  return AI_GENERATED_IMAGES[canonicalProductId(product)] || null;
+  try { return AI_GENERATED_IMAGES[canonicalProductId(product)] || null; }
+  catch { return null; }
 }
 function imageSources(product, base) {
-  const override = aiImageOverride(product);
-  if (override) return [base + override];
   const srcs = [];
-  if (product && product.image) srcs.push(base + product.image);
+  const real = realProductImage(product);
+  if (real && real.url) srcs.push(real.url);
+  const override = aiImageOverride(product);
+  if (override) srcs.push(base + override);
+  else if (product && product.image) srcs.push(base + product.image);
   if (product && typeof product.imageSource === "string" && DIRECT_IMAGE.test(product.imageSource))
     srcs.push(product.imageSource);
-  return srcs;
+  return [...new Set(srcs)];
 }
-/* Attribution shown in the detail view: AI-generated images are labelled
-   as such and never linked to the unverified external page recorded in
-   the archive; a non-URL imageSource (e.g. "AI 生成示意圖") is shown as
-   plain text, a URL as a link. */
+/* Attribution shown in the detail view. Real image: source site name
+   plus a link to the original page, and a note that the AI
+   illustration is only the load-failure fallback. Without a real
+   image, AI-generated images are labelled as such; a non-URL
+   imageSource is plain text, a URL is a link. */
 function imageSourceHTML(product, entry) {
+  const real = realProductImage(product);
+  if (real && real.url) {
+    const page = real.sourcePage
+      ? `（<a href="${esc(real.sourcePage)}" target="_blank" rel="noopener noreferrer">原頁</a>）` : "";
+    return `<p class="note">圖片來源：${esc(real.source || "來源站")}${page}` +
+      `，實際商品圖以來源連結顯示；載入失敗時顯示 AI 生成示意圖。</p>`;
+  }
   if (aiImageOverride(product))
     return `<p class="note">圖片來源：AI 生成示意圖</p>`;
   const src = product && product.imageSource;
@@ -1530,7 +1598,9 @@ function renderCanonicalDetail(content, entry, manifest, base, now = new Date(),
     <p>${esc(social.reason || "")}</p>
     ${(social.sources || []).length ? `<p class="src">查證來源（${esc(social.checked_at || "")}）：${social.sources.map(x =>
       `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label || x.url)}</a>`).join(" · ")}</p>` : ""}
-    <p class="src">網友感受轉述，非功效保證；價格為教學示範價，非真實促銷。商品圖為 AI 生成示意圖，非實際包裝。</p>
+    <p class="src">網友感受轉述，非功效保證；價格為教學示範價，非真實促銷。${realProductImage(entry)
+      ? "商品圖為來源站實際商品圖，來源標示見下方圖片說明。"
+      : "商品圖為 AI 生成示意圖，非實際包裝。"}</p>
   </section>` : "";
   const audioRefs = (content.audio_references || []).length
     ? `<p class="canonical-ids">音檔參照：${content.audio_references.map(esc).join(" · ")}（播放使用瀏覽器韓文語音）</p>` : "";

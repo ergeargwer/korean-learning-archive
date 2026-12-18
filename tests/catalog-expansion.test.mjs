@@ -20,7 +20,8 @@ vm.runInContext(pure + `
 ;this.__api = { buildCanonicalRegistry, buildDailySnapshot,
   buildCompleteCatalog, buildProductLesson, renderDMFormat,
   renderEditionBanner, selectCompleteEntries, imageSources, renderCanonicalDetail,
-  aiImageOverride, validateEdition, sortLessonsDesc };`, ctx);
+  aiImageOverride, validateEdition, sortLessonsDesc,
+  REAL_PRODUCT_IMAGES, realProductImage, imageSourceHTML };`, ctx);
 const api = ctx.__api;
 const plain = v => JSON.parse(JSON.stringify(v));
 const BASE = "https://raw.githubusercontent.com/ergeargwer/korean-learning-archive/main/";
@@ -84,16 +85,43 @@ test("complete DM fallback shows 15 products incl. snacks + beauty", () => {
   assert.ok(dm.includes("왜 인기예요?"), "social tap pill");
 });
 
-test("backfilled + new products render repo images, never placeholders", () => {
+test("real product image first, AI illustration fallback, never placeholders", () => {
+  // 2026-12-18: actual product images displayed by source-site URL
+  // (never copied into the repo); AI illustration is the fallback.
+  let realCount = 0;
   for (const e of catalog) {
     const srcs = [...api.imageSources(e, BASE)];
     assert.ok(srcs.length >= 1, e.product_id);
-    if (e.product_id === "gamgyul") continue; // pre-existing external photo
-    assert.ok(srcs[0].startsWith(BASE + "assets/products/"),
-      e.product_id + " first src is repo asset: " + srcs[0]);
-    const rel = srcs[0].slice(BASE.length);
-    assert.ok(existsSync(new URL(rel, root)), "image file exists: " + rel);
+    const real = api.realProductImage(e);
+    if (real) {
+      realCount++;
+      assert.equal(srcs[0], real.url, e.product_id + " real image first");
+      assert.match(real.url, /^https:\/\//, e.product_id + " https image");
+      assert.ok(!/[?&](token|expires|signature|sig)=/i.test(real.url),
+        e.product_id + " no signed/expiring URL");
+      assert.ok(real.source && real.sourcePage && real.checkedDate,
+        e.product_id + " attribution data");
+      const note = api.imageSourceHTML(e, null);
+      assert.ok(note.includes("圖片來源：" + real.source),
+        e.product_id + " source label");
+      assert.ok(note.includes(real.sourcePage.replace(/&/g, "&amp;")),
+        e.product_id + " source page link");
+      // AI fallback still in the chain (except gamgyul, whose archived
+      // asset was never synced; its chain ends at the recorded source)
+      if (e.product_id !== "gamgyul")
+        assert.ok(srcs.some(s => s.startsWith(BASE + "assets/products/")),
+          e.product_id + " AI fallback in chain: " + srcs.join(","));
+    } else {
+      assert.ok(srcs[0].startsWith(BASE + "assets/products/"),
+        e.product_id + " AI image first when no real image: " + srcs[0]);
+    }
+    for (const s of srcs.filter(x => x.startsWith(BASE))) {
+      const rel = s.slice(BASE.length);
+      if (rel === "assets/products/gamgyul.jpg") continue; // never synced
+      assert.ok(existsSync(new URL(rel, root)), "image file exists: " + rel);
+    }
   }
+  assert.ok(realCount >= 10, "most products use real images: " + realCount);
   for (const id of ["samgyeopsal", "hoppang", ...EXPANSION_IDS])
     assert.ok(existsSync(new URL("assets/products/" + id + ".jpg", root)), id);
   const dm = api.renderDMFormat(catalog, null, BASE, NOW);
