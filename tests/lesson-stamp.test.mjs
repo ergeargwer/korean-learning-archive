@@ -23,7 +23,7 @@ const api = ctx.__api;
 const plain = v => JSON.parse(JSON.stringify(v));
 
 const index = JSON.parse(readFileSync(new URL("index.json", root), "utf8"));
-const entry = index.lessons[0];
+const entry = index.lessons.find(l => l.lesson_id === "sample-winter-01");
 const lesson = JSON.parse(readFileSync(new URL(entry.lesson_url, root), "utf8"));
 const manifest = JSON.parse(readFileSync(new URL(entry.manifest_url, root), "utf8"));
 const BASE = "https://raw.githubusercontent.com/ergeargwer/korean-learning-archive/main/";

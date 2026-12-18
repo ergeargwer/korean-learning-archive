@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "總 DM 雙週版次 snapshot: display information + canonical learning_content_id/version references only. Learning content itself lives in the canonical registry (sourced from the edition Monday's archived lesson snapshot) and must never be copied into entries. See BIWEEKLY_DM_RUNBOOK.md.",
+  "properties": {
+    "edition_id": {
+      "pattern": "^edition-\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+    },
+    "entries": {
+      "items": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vocabulary"
+              ]
+            },
+            {
+              "required": [
+                "related_vocabulary"
+              ]
+            },
+            {
+              "required": [
+                "related_words"
+              ]
+            },
+            {
+              "required": [
+                "related"
+              ]
+            },
+            {
+              "required": [
+                "conversations"
+              ]
+            },
+            {
+              "required": [
+                "grammar"
+              ]
+            },
+            {
+              "required": [
+                "pronunciation"
+              ]
+            },
+            {
+              "required": [
+                "pronunciation_notes"
+              ]
+            },
+            {
+              "required": [
+                "sentence"
+              ]
+            },
+            {
+              "required": [
+                "example_sentences"
+              ]
+            },
+            {
+              "required": [
+                "audio"
+              ]
+            },
+            {
+              "required": [
+                "audio_references"
+              ]
+            },
+            {
+              "required": [
+                "description"
+              ]
+            },
+            {
+              "required": [
+                "romanization"
+              ]
+            },
+            {
+              "required": [
+                "learning_content"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "categoryKo": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "categoryZh": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "chinese": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "display_order": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "entry_point": {
+            "const": "complete"
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imageAlt": {
+            "type": "string"
+          },
+          "imageSource": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "korean": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "learning_content_id": {
+            "pattern": "^lc-",
+            "type": "string"
+          },
+          "learning_content_version": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "price": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "product_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "selection_date": {
+            "format": "date",
+            "type": "string"
+          },
+          "source_lesson_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "sticker": {
+            "type": "string"
+          },
+          "unit": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id",
+          "learning_content_id",
+          "learning_content_version",
+          "korean",
+          "chinese",
+          "price",
+          "unit",
+          "categoryKo",
+          "categoryZh",
+          "display_order",
+          "selection_date",
+          "source_lesson_id"
+        ],
+        "type": "object"
+      },
+      "maxItems": 30,
+      "minItems": 25,
+      "type": "array"
+    },
+    "kind": {
+      "const": "biweekly-complete-dm-edition"
+    },
+    "price_notice": {
+      "pattern": "教學示範價",
+      "type": "string"
+    },
+    "product_count": {
+      "maximum": 30,
+      "minimum": 25,
+      "type": "integer"
+    },
+    "publish_date": {
+      "format": "date",
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "source_lesson_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "theme_ko": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "theme_zh": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "valid_from": {
+      "format": "date",
+      "type": "string"
+    },
+    "valid_until": {
+      "format": "date",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "edition_id",
+    "publish_date",
+    "valid_from",
+    "valid_until",
+    "theme_ko",
+    "theme_zh",
+    "price_notice",
+    "source_lesson_id",
+    "product_count",
+    "entries"
+  ],
+  "title": "Biweekly Complete DM Edition Snapshot",
+  "type": "object"
+}

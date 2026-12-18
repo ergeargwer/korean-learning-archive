@@ -17,11 +17,11 @@ vm.createContext(ctx);
 vm.runInContext(pure + `
 ;this.__api = { esc, validatePromotion, imageSources, manifestEntry, cardModel,
   renderCard, renderDMSections, groupByCategory, renderProductDetail,
-  renderLessonSections, filterLessons, sortLessonsDesc, placeholderHTML };`, ctx);
+  renderLessonSections, sortLessonsDesc, placeholderHTML };`, ctx);
 const api = ctx.__api;
 
 const index = JSON.parse(readFileSync(new URL("index.json", root), "utf8"));
-const entry = index.lessons[0];
+const entry = index.lessons.find(l => l.lesson_id === "sample-winter-01");
 const lesson = JSON.parse(readFileSync(new URL(entry.lesson_url, root), "utf8"));
 const manifest = JSON.parse(readFileSync(new URL(entry.manifest_url, root), "utf8"));
 const BASE = "https://raw.githubusercontent.com/ergeargwer/korean-learning-archive/main/";
@@ -60,8 +60,9 @@ test("dense DM card: reference price, existing sticker, no labels or CTA", () =>
     assert.ok(!visible.includes(p.romanization), "romanization on card: " + p.id);
     assert.ok(!card.includes(p.description), "description on card: " + p.id);
   }
-  // shipped page carries no teaching-price label or disclaimer banner at all
-  assert.ok(!html.includes("教學示範價"));
+  // DM cards carry no teaching-price label/disclaimer; the phrase only
+  // exists in edition data validation (price_notice), never rendered.
+  assert.ok(!html.includes("價格為教學示範價"));
   assert.ok(!html.includes("點開學韓文"));
   assert.ok(!html.includes("price-strip"));
 });
@@ -188,19 +189,22 @@ test("lesson sections preserve conversations, vocabulary, grammar, pronunciation
   assert.ok(!s.includes("教學示範價"), "price_notice not rendered as a disclaimer");
 });
 
-test("archive search and filters work; latest lesson sorts first", () => {
+test("history archive search UI removed; latest lesson still sorts first", () => {
   const fake = [
-    { date: "2026-12-17", title: "겨울 장보기", theme: "겨울 장보기", level: "beginner", keywords: ["감귤"] },
-    { date: "2027-01-05", title: "봄 장보기", theme: "봄 장보기", level: "beginner", keywords: ["딸기"] }
+    { date: "2026-12-17", title: "겨울 장보기" },
+    { date: "2027-01-05", title: "봄 장보기" }
   ];
   assert.equal(api.sortLessonsDesc(fake)[0].date, "2027-01-05");
-  assert.equal(api.filterLessons(fake, { q: "감귤" }).length, 1);
-  assert.equal(api.filterLessons(fake, { year: "2027" }).length, 1);
-  assert.equal(api.filterLessons(fake, { month: "12" }).length, 1);
-  assert.equal(api.filterLessons(fake, { theme: "봄 장보기" }).length, 1);
-  assert.equal(api.filterLessons(fake, { level: "beginner" }).length, 2);
-  assert.equal(api.filterLessons(fake, { q: "없는것" }).length, 0);
-  assert.equal(api.filterLessons(index.lessons, { q: "감귤" }).length, 1);
+  // User spec 2026-12-18: the whole 歷史教材封存 search/browse block is
+  // gone from the shipped page (data files themselves are untouched).
+  for (const marker of ["歷史教材封存", "搜尋韓文、中文、拼音", "全部年份",
+    "全部月份", "全部主題", "全部程度", "archiveGrid", "archiveEmpty",
+    "renderArchive", "filterLessons", "教材為不可變歷史封存", "lcard"])
+    assert.ok(!html.includes(marker), "history UI marker removed: " + marker);
+  // DM entry points and date/edition selectors remain
+  assert.ok(html.includes('id="lessonSelect"'));
+  assert.ok(html.includes('id="editionSelect"'));
+  assert.ok(html.includes('id="modeDaily"') && html.includes('id="modeComplete"'));
 });
 
 test("dynamic text is escaped", () => {

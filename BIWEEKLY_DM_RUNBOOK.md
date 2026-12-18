@@ -1,0 +1,189 @@
+# 總 DM 雙週版次更新 Runbook（BIWEEKLY_DM_RUNBOOK）
+
+給排程 agent 照著執行的發布手冊。用戶規格（2026-12-18）：
+「總dm 每兩週更新一版（星期一更新）商品數量25～30件」
+
+## 1. 錨點與雙週判定
+
+- **首版：2026-12-21（週一）**。其後每 14 天一個週一：
+2027-01-04、01-18、02-01、02-15、03-01、03-15、03-29、04-12、…
+- 判定公式：`publish_date` 是週一，且
+`(publish_date − 2026-12-21) % 14 == 0` 且差值 ≥ 0。
+Viewer 的 `isEditionPublishDate()` 就是這個規則，非錨點週一
+（例如 2026-12-28）會被驗證拒絕。
+- 版期 14 天：`valid_from = publish_date`（週一），
+`valid_until = publish_date + 13 天`（隔週週日）。
+例：2026-12-21 版 → 12/21–1/3。
+- 排程當天若已過週一（延遲執行），仍以該週一為 `publish_date`
+補發，**不要把錨點往後推**，下一版照原錨點走。
+- 若該版已發布（`editions/edition-<publish_date>.json` 已存在），
+不要重發、不要覆寫；確認 index 有登記後回報「本版已發布」即可。
+
+## 2. 資料模型（先懂再動手）
+
+| 檔案 | 內容 |
+|---|---|
+| `lessons/YYYY/MM/<publish_date>/lesson.json`（+ `lesson.md`、`manifest.json`） | 該版 25–30 件商品的**學習內容 canonical 來源**，不可變封存快照 |
+| `editions/edition-<publish_date>.json` | 版次 snapshot：主題、版期、25–30 件 **display 資訊 + `learning_content_id`/`learning_content_version` 參照** |
+| `editions/index.json` | 版次索引（anchor、cadence、各版 metadata） |
+| `index.json`、`vocabulary/vocabulary-index.json`、`canonical/learning-content-index.json` | 既有索引，新增 lesson 後同步更新 |
+
+鐵則（比照 AC-29 daily snapshot 原則）：
+
+- 版次 snapshot **不複製**單字、對話、文法、發音、例句、音檔、
+描述、羅馬拼音。`validateEdition()` 會拒絕這些欄位出現在 entries。
+- 學習內容只走 canonical 單一來源：總 DM 與每日精選 DM 同商品
+解析到同一 `learning_content_id` + version，詳細頁 byte-identical。
+- 已發布的 lesson snapshot 與 edition snapshot **永不改寫**。
+商品內容要修訂，就在下一版 lesson 裡以同 `product_id` 寫新內容，
+系統自動產生新 version，歷史版次仍參照舊 version、可重現。
+- 每日精選 DM 維持 1–3 件：viewer 會從最新 lesson 以日期輪替
+取 3 件，不要為了每日 DM 另外建小 lesson。
+
+## 3. 選題與選品
+
+### 主題（依季節/節慶，一版一個）
+
+主題韓文 + 繁中，例如 `겨울 장보기 · 冬天逛超市`。選題原則：
+
+- 依發布時點的季節與生活情境：冬至/聖誕/年末聚餐、農曆新年
+採買（설날，日期每年不同，**先查當年日曆不要憑記憶**）、
+春季野餐/櫻花、梅雨、夏季消暑/冷麵/西瓜、秋夕（추석，同樣
+查當年日期）、秋季豐收、泡菜季（김장，約 11–12 月）等。
+- 主題要能自然帶出當季商品，但整版仍是「逛一次超市」的完整
+採買清單，不是單一品類專題。
+
+### 分類配比建議（以 28 件為例，25–30 件等比例增減）
+
+| 分類（categoryKo · categoryZh） | 件數 |
+|---|---|
+| 과일 · 水果 | 4 |
+| 채소 · 蔬菜 | 5 |
+| 정육 · 肉品 | 3 |
+| 수산물 · 海鮮 | 3 |
+| 유제품/계란 · 乳品蛋 | 3 |
+| 냉동/간편식 · 冷凍即食 | 3 |
+| 간식 · 零食 | 3 |
+| 음료 · 飲料 | 2 |
+| 생활용품 · 生活用品 | 2 |
+
+- 初學者實用優先：超市真的會買、點餐/結帳用得到、韓文名好記。
+- 可沿用舊版商品（同 `product_id`，例如 감귤），但建議每版
+至少約一半是新商品或換季商品，不要整版照抄上一版。
+- 同版內 `product_id` 不可重複；id 用羅馬拼音 slug
+（例：`tteokguk-tteok`），一旦用過就固定，不要改名。
+
+## 4. 每商品 canonical 內容必填欄位
+
+寫在該版 `lesson.json` 的 `products[]`，欄位比照既有
+`lessons/2026/12/2026-12-17/lesson.json`：
+
+- `id`（product_id slug）、`korean`、`chinese`（繁中）、
+`romanization`（Revised Romanization）、`pronunciation`
+（發音提示，含收音/連音/緊音化說明）、`categoryKo`、`categoryZh`
+- `unit`（例 `100g`、`1개`、`3kg/박스`）、`teachingPrice`（見 §5）、
+`sticker`（季節貼紙，例 `겨울 제철!`；**不可**寫特價/限時/
+折扣/% off 等促銷宣稱，viewer 會抑制、也不准捏造）
+- `description`：繁中 1–2 句，講季節/吃法/超市情境
+- `related`：恰好 3 個相關單字，各含 `korean`/`chinese`/`romanization`
+（有特殊發音加 `pronunciation`）
+- `sentence`：實用句 `korean`/`chinese`/`romanization`/`grammar`
+（文法說明）/`scenario`（使用情境）
+- `image` / `imageAlt` / `imageSource`：見 §5 圖片規則
+- `audio`、`sentence.audio`：**省略或 null**。播放走瀏覽器
+speechSynthesis 韓文語音，不要寫不存在的 mp3 路徑。
+
+例句（3 句）、客人/店員對話、固定 10 題測驗由 viewer 依
+canonical 內容確定性生成（`buildProductLesson` 模板），所以
+`related` 與 `sentence` 的品質直接決定教學品質，務必寫好。
+測驗規則不變：10 題、每題 10 分、100 分才蓋章、韓文題幹與
+選項都有語音播放。
+
+Lesson 層級欄位：`lesson_id` 用 `edition-<publish_date>`、
+`lesson_date` = publish_date、`schema_version`/`content_version`
+`1.0.0`、`title`/`theme`/`theme_zh`/`level: beginner`/`difficulty`、
+`price_notice`（教學示範價聲明）、`vocabulary`（本課單字表：
+每商品 + 相關單字，欄位比照既有 lesson）、`vocabulary_ids`、
+`conversations`（至少 1 組問價錢/要袋子類實用對話）、`grammar`
+（每商品 1 條，含 `product_id`）、`pronunciation`、`content_hash`
+（見 §6）。`lesson.md` 寫人類可讀版（比照既有格式）。
+
+## 5. 價格與圖片鐵則
+
+- **價格一律教學示範價**：`teachingPrice` 用合理整數（韓元），
+`price_notice` 必須含「教學示範價」。不查真實售價、不寫
+折扣/限時/排名/銷量，不讓人誤以為是真實促銷。
+`originalPrice` 可省略（卡片永不顯示）。
+- **圖片權利未驗證就用 placeholder**：`image: null`、
+`imageSource: null`、`imageAlt` 寫描述，viewer 會顯示韓文名 +
+分類的 placeholder 卡。不要抓網路圖片充數。
+- 只有自製或權利已驗證的圖才放 `assets/products/<product_id>.jpg`
+並在 manifest `media` 登記 `rights_status` 與來源。
+
+## 6. 發布步驟（照順序，失敗就停）
+
+1. 確認今天對應的 `publish_date`（§1 公式）與該版尚未發布；
+`git status` 乾淨、`git pull` 最新 main。
+2. 建 `lessons/YYYY/MM/<publish_date>/lesson.json` 與 `lesson.md`
+（25–30 件，欄位 §4）。`content_hash` 計算方式（新版起統一）：
+lesson 物件移除 `content_hash` 欄位後，JSON 以 key 排序、
+緊湊分隔、UTF-8 編碼做 SHA-256 hex。範例（Python）：
+```python
+import json, hashlib
+d = json.load(open("lesson.json"))
+d.pop("content_hash", None)
+s = json.dumps(d, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+d["content_hash"] = hashlib.sha256(s.encode()).hexdigest()
+```
+（2026-12-17 範例課的 hash 是舊算法產物，不要重算或改它。）
+3. 建 `manifest.json`：`lesson_id`/`lesson_date`/`content_hash`
+與 lesson 一致，`files[]` 登記 lesson.json、lesson.md 的
+`size_bytes` 與檔案 SHA-256；無媒體就 `media: []`。
+4. 更新 `index.json`：`lessons[]` 新增本版 entry（欄位比照既有，
+`product_count` 25–30、`keywords` 含商品 id/韓文/繁中/相關單字），
+`lesson_count` 與 `generated_at` 同步。不要改既有 entry。
+5. 更新 `vocabulary/vocabulary-index.json`：新單字 append
+（`vocabulary_id` 接續最大值 +1），沿用單字在 `lessons[]`
+補上本版參照；`vocabulary_count`、`generated_at` 同步。
+6. 重生 canonical index：`node scripts/build-canonical-index.mjs`
+7. 建版次 snapshot 並登記 index：
+```sh
+node scripts/build-edition.mjs --lesson edition-<publish_date> \
+--theme-ko "<韓文主題>" --theme-zh "<繁中主題>"
+```
+腳本會用 viewer 同一套 `validateEdition` 驗證（件數 25–30、
+週一錨點、14 天版期、product_id 不重複、canonical 參照存在），
+不合格直接失敗且不寫檔；已發布版次內容不同會拒絕覆寫。
+8. 跑全部測試，必須全過：
+```sh
+node --test tests/canonical.test.mjs tests/viewer.test.mjs \
+tests/lesson-stamp.test.mjs tests/edition.test.mjs
+```
+另抽查 2–3 件新商品的例句/對話/10 題測驗生成合理
+（題目不重複、選項唯一、答案可達）。
+9. 確認既有封存未被改動：`git diff` 只應出現本版新增檔案與
+三個 index 的 append/重生；舊 lesson/edition 檔案零改動。
+10. Commit（`[Mia]` 開頭，例：
+`[Mia] Biweekly edition 2026-12-21: 겨울 장보기 28 products`）
+→ push main → 驗證 Pages：
+`https://ergeargwer.github.io/korean-learning-archive/` HTTP 200，
+且 `editions/index.json`（raw）含本版 `edition_id`
+（Pages 可能延遲約 1 分鐘，以內容為準重查）。
+11. Messenger 回報（促銷推播文案風格，季節鉤子開頭），格式：
+```
+🍊 <季節鉤子，例如：冬天就是要來顆橘子～>
+<theme_ko> · <theme_zh>
+<M/D–M/D 版 · N件> 上架：主打 <韓文商品1>、<韓文商品2>、<韓文商品3>…
+每件都有例句、對話與 10 題測驗，100 分蓋一章，集滿 25 章換禮物！
+開啟完整 DM：https://ergeargwer.github.io/korean-learning-archive/
+※ 價格為教學示範價，非真實促銷。
+```
+
+## 7. 失敗處理
+
+- 任一步失敗（驗證不過、測試紅、push 失敗、Pages 未更新）：
+**保留舊版、不要發布半成品**。未 push 的變更留在工作區或
+revert，不要 force push、不要改已發布版次湊數。
+- 商品湊不到 25 件或內容品質不足：寧可延後並回報原因，
+不要用重複商品或灌水內容湊件數（驗證也會擋重複 id）。
+- 回報時明說卡在哪一步、舊版是否仍正常顯示、下一步需要什麼。

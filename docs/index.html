@@ -32,7 +32,6 @@ a{color:var(--red-dark);word-break:break-all}
 .announce{background:var(--ink);color:var(--yellow);font-weight:800;font-size:13px;padding:4px 10px;text-align:center;letter-spacing:.02em}
 
 main{max-width:1400px;margin:0 auto;padding:6px}
-h2.section{font-size:17px;font-weight:900;margin:14px 0 6px;background:var(--ink);color:var(--yellow);padding:4px 10px}
 .note{color:var(--muted);font-size:13px;margin:4px 0}
 .error{background:#fff;border:2px solid var(--red);padding:10px;font-weight:700}
 
@@ -41,7 +40,6 @@ h2.section{font-size:17px;font-weight:900;margin:14px 0 6px;background:var(--ink
 .controls label{font-size:11px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;gap:2px}
 .controls .grow{flex:1 1 170px}
 input,select{padding:6px 8px;border:2px solid var(--red);border-radius:4px;font-size:15px;background:#fff;color:var(--ink);max-width:100%}
-input[type="search"]{width:100%}
 
 /* ── dense DM category sections + grid ───────── */
 .cat-0{background:#2e8b3a}.cat-1{background:var(--red-dark)}.cat-2{background:#e07b12}
@@ -79,14 +77,6 @@ input[type="search"]{width:100%}
 .pcard .price .won{font-size:.52em;font-weight:900}
 .pcard .was{color:var(--muted);text-decoration:line-through;font-weight:700;font-size:13px;margin-right:5px}
 
-/* ── archive list ────────────────────────────── */
-.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-@media (max-width:479px){.archive-grid{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:1024px){.archive-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.lcard{appearance:none;text-align:left;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer;min-width:0}
-.lcard:hover{border-color:var(--yellow-deep)}
-.lcard[aria-current="true"]{border-color:var(--red);box-shadow:0 0 0 2px var(--yellow) inset}
-.lcard h3{margin:3px 0 2px;font-size:16px;font-weight:900}
 .badge{display:inline-block;background:var(--yellow);border-radius:999px;padding:1px 8px;font-weight:800;font-size:12px;margin-right:4px}
 .badge.red{background:var(--red);color:#fff}
 
@@ -100,12 +90,16 @@ input[type="search"]{width:100%}
 .panel p{margin:5px 0}
 .panel ul{margin:4px 0;padding-left:18px}
 .price-big{color:var(--red);font-size:34px;font-weight:900;line-height:1}
-footer{max-width:1400px;margin:0 auto;padding:4px 10px 20px}
 /* Complete / Daily Special DM entry-point toggle */
 .dm-toggle{display:flex;gap:6px;margin:2px 0 4px}
 .dm-toggle button{flex:1;appearance:none;font:inherit;font-weight:900;font-size:15px;padding:7px 6px;border:2px solid var(--red);border-radius:4px;background:#fff;color:var(--red-dark);cursor:pointer}
 .dm-toggle button[aria-pressed="true"]{background:var(--red);color:#fff}
 .canonical-ids{font-size:11px;color:var(--muted);word-break:break-all}
+/* Biweekly Complete DM edition banner */
+.edition-banner{background:var(--ink);color:#fff;border-radius:6px;padding:8px 10px;margin:4px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.edition-banner .edition-theme{font-weight:900;font-size:16px}
+.edition-banner .edition-meta{background:var(--yellow);color:var(--ink);border-radius:999px;padding:2px 9px;font-weight:900;font-size:13px}
+.edition-banner .edition-note{color:#e8ddc8;font-size:12px;font-weight:700}
 
 /* ── product lesson: examples / dialogue / quiz / stamps ── */
 .lesson-band{color:#fff;font-weight:900;font-size:17px;padding:7px 12px;border-radius:6px 6px 0 0;margin:10px 0 0}
@@ -215,22 +209,13 @@ body.modal-open{overflow:hidden}
       <label class="grow">選擇日期教材
         <select id="lessonSelect" aria-label="選擇日期教材"></select>
       </label>
+      <label id="editionWrap" hidden>選擇總 DM 版次
+        <select id="editionSelect" aria-label="選擇總 DM 版次"></select>
+      </label>
     </div>
     <div id="dmStatus" aria-live="polite"><p class="note">教材載入中…</p></div>
     <div id="dmSections"></div>
 
-    <h2 class="section">歷史教材封存</h2>
-    <div class="controls" role="search">
-      <label class="grow">搜尋
-        <input id="q" type="search" placeholder="搜尋韓文、中文、拼音…">
-      </label>
-      <label>年份<select id="year"><option value="">全部年份</option></select></label>
-      <label>月份<select id="month"><option value="">全部月份</option></select></label>
-      <label>主題<select id="theme"><option value="">全部主題</option></select></label>
-      <label>程度<select id="level"><option value="">全部程度</option></select></label>
-    </div>
-    <div class="archive-grid" id="archiveGrid"></div>
-    <p class="note" id="archiveEmpty" hidden>沒有符合的教材。</p>
   </section>
 
   <!-- Product / lesson detail -->
@@ -240,9 +225,6 @@ body.modal-open{overflow:hidden}
   </section>
 </main>
 
-<footer>
-  <p class="note">教材為不可變歷史封存（lesson.json 快照與 content hash 不因瀏覽而改變）。</p>
-</footer>
 
 <script>
 "use strict";
@@ -415,15 +397,6 @@ function sortLessonsDesc(lessons) {
   return [...(lessons || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 }
 
-function filterLessons(lessons, f) {
-  const q = (f.q || "").trim().toLowerCase();
-  return (lessons || []).filter(l =>
-    (!f.year || String(l.date).startsWith(f.year)) &&
-    (!f.month || String(l.date).slice(5, 7) === f.month) &&
-    (!f.theme || l.theme === f.theme) &&
-    (!f.level || l.level === f.level) &&
-    (!q || (l.title + " " + (l.keywords || []).join(" ")).toLowerCase().includes(q)));
-}
 
 /* Full learning detail for one product + the whole lesson. Every archived
    content field is preserved here; the image source stays as attribution. */
@@ -627,12 +600,29 @@ function displayEntry(product, lesson, registry, entryPoint, order) {
   };
 }
 /* AC-29: daily snapshot = display info + canonical reference only. The
-   version recorded is the one current when the selection is created. */
-function buildDailySnapshot(lesson, registry) {
+   version recorded is the one current when the selection is created.
+   Daily Special stays 1-3 products even when the source lesson is a
+   biweekly Complete DM edition lesson with 25-30 products: with a date,
+   the 3 picks rotate deterministically by day offset from the lesson
+   date, so each day of the edition features a different trio. */
+const DAILY_SPECIAL_MAX = 3;
+function buildDailySnapshot(lesson, registry, opts = {}) {
+  const products = lesson.products || [];
+  const limit = Math.max(1, Math.min(DAILY_SPECIAL_MAX, opts.limit || DAILY_SPECIAL_MAX));
+  let picks = products;
+  if (products.length > limit) {
+    let start = 0;
+    if (opts.date && lesson.lesson_date) {
+      const offset = Math.max(0, diffDays(lesson.lesson_date, opts.date));
+      start = (offset * limit) % products.length;
+    }
+    picks = Array.from({ length: limit },
+      (_, i) => products[(start + i) % products.length]);
+  }
   return {
     selection_date: lesson.lesson_date || null,
     source_lesson_id: lesson.lesson_id || null,
-    entries: (lesson.products || []).map((p, i) =>
+    entries: picks.map((p, i) =>
       displayEntry(p, lesson, registry, "daily-special", i))
   };
 }
@@ -647,6 +637,254 @@ function buildCompleteCatalog(lessons, registry) {
   return [...latest.values()]
     .sort((a, b) => canonicalProductId(a.p).localeCompare(canonicalProductId(b.p)))
     .map(({ p, lesson }, i) => displayEntry(p, lesson, registry, "complete", i));
+}
+/* ── Biweekly Complete DM editions （總 DM 雙週版次） ──────────────────
+   User spec (2026-12-18): the Complete Product DM （總 DM) updates every
+   two weeks on Monday, 25-30 products per edition. Anchor: first
+   edition Monday 2026-12-21, then 2027-01-04, 01-18, 02-01, ... Each
+   edition runs 14 days (Monday to the Sunday after next).
+   Data model: editions/index.json lists editions; editions/<edition_id>.json
+   is one immutable edition snapshot carrying DISPLAY information +
+   canonical learning_content_id/version references only (same AC-29
+   principle as the daily snapshot). Learning content itself lives in
+   the canonical registry, sourced from the edition Monday's archived
+   lesson snapshot — the edition file never copies vocabulary,
+   conversations, grammar, pronunciation or audio. Historical edition
+   files are never rewritten by a newer edition. See
+   BIWEEKLY_DM_RUNBOOK.md for the publishing procedure. */
+const EDITION_ANCHOR_DATE = "2026-12-21"; // first edition Monday
+const EDITION_PERIOD_DAYS = 14;
+const EDITION_MIN_PRODUCTS = 25;
+const EDITION_MAX_PRODUCTS = 30;
+const EDITION_PRICE_NOTICE = "教學示範價，非真實促銷 (fictional teaching prices, not real promotions)";
+function parseDateStr(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s ?? ""));
+  if (!m) return null;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.toISOString().slice(0, 10) === s ? d : null;
+}
+function formatDateStr(d) { return d.toISOString().slice(0, 10); }
+function addDays(dateStr, n) {
+  const d = parseDateStr(dateStr);
+  if (!d) return null;
+  d.setUTCDate(d.getUTCDate() + n);
+  return formatDateStr(d);
+}
+function diffDays(fromStr, toStr) {
+  const a = parseDateStr(fromStr), b = parseDateStr(toStr);
+  if (!a || !b) return NaN;
+  return Math.round((b - a) / 86400000);
+}
+function isMonday(dateStr) {
+  const d = parseDateStr(dateStr);
+  return !!d && d.getUTCDay() === 1;
+}
+/* A publish date is valid only on the biweekly Monday cadence anchored
+   at 2026-12-21: anchor + 14k days, k >= 0. */
+function isEditionPublishDate(dateStr) {
+  if (!isMonday(dateStr)) return false;
+  const diff = diffDays(EDITION_ANCHOR_DATE, dateStr);
+  return diff >= 0 && diff % EDITION_PERIOD_DAYS === 0;
+}
+function nextEditionDate(dateStr) {
+  const diff = diffDays(EDITION_ANCHOR_DATE, dateStr);
+  if (!Number.isFinite(diff) || diff <= 0) return EDITION_ANCHOR_DATE;
+  return addDays(EDITION_ANCHOR_DATE,
+    Math.ceil(diff / EDITION_PERIOD_DAYS) * EDITION_PERIOD_DAYS);
+}
+function editionIdFor(publishDate) { return "edition-" + publishDate; }
+function editionPeriod(publishDate) {
+  return { valid_from: publishDate,
+    valid_until: addDays(publishDate, EDITION_PERIOD_DAYS - 1) };
+}
+function shortDateLabel(dateStr) {
+  const d = parseDateStr(dateStr);
+  return d ? (d.getUTCMonth() + 1) + "/" + d.getUTCDate() : String(dateStr ?? "");
+}
+/* e.g. "12/21–1/3 版 · 28件" */
+function editionPeriodLabel(edition) {
+  if (!edition) return "";
+  const count = Array.isArray(edition.entries)
+    ? edition.entries.length : edition.product_count;
+  return shortDateLabel(edition.valid_from) + "–" +
+    shortDateLabel(edition.valid_until) + " 版 · " + count + "件";
+}
+const EDITION_FORBIDDEN_ENTRY_FIELDS = ["vocabulary", "related_vocabulary",
+  "related_words", "related", "conversations", "grammar", "pronunciation",
+  "pronunciation_notes", "sentence", "example_sentences", "audio",
+  "audio_references", "description", "romanization", "learning_content"];
+/* Validate one edition snapshot. With a registry, every canonical
+   reference must exist and match (id + a known version; the version
+   need not be current, so historical editions stay valid). Returns
+   { ok, errors } — never throws on bad data. */
+function validateEdition(edition, registry) {
+  const errors = [];
+  const bad = msg => errors.push(msg);
+  if (!edition || typeof edition !== "object")
+    return { ok: false, errors: ["edition is not an object"] };
+  const pub = edition.publish_date;
+  if (!parseDateStr(pub)) bad("publish_date must be YYYY-MM-DD: " + pub);
+  else {
+    if (!isMonday(pub)) bad("publish_date must be a Monday: " + pub);
+    else if (!isEditionPublishDate(pub))
+      bad("publish_date off the biweekly cadence anchored " +
+        EDITION_ANCHOR_DATE + ": " + pub);
+    if (edition.edition_id !== editionIdFor(pub))
+      bad("edition_id must be " + editionIdFor(pub) + ": " + edition.edition_id);
+    const period = editionPeriod(pub);
+    if (edition.valid_from !== period.valid_from)
+      bad("valid_from must equal publish_date " + period.valid_from +
+        ": " + edition.valid_from);
+    if (edition.valid_until !== period.valid_until)
+      bad("valid_until must be publish_date + 13 days (" +
+        period.valid_until + ", 14-day period): " + edition.valid_until);
+  }
+  if (!edition.theme_ko || !String(edition.theme_ko).trim())
+    bad("theme_ko is required");
+  if (!edition.theme_zh || !String(edition.theme_zh).trim())
+    bad("theme_zh is required");
+  if (!String(edition.price_notice || "").includes("教學示範價"))
+    bad("price_notice must state 教學示範價 (teaching demo prices)");
+  const entries = edition.entries;
+  if (!Array.isArray(entries)) bad("entries must be an array");
+  else {
+    if (entries.length < EDITION_MIN_PRODUCTS ||
+        entries.length > EDITION_MAX_PRODUCTS)
+      bad("edition must contain " + EDITION_MIN_PRODUCTS + "-" +
+        EDITION_MAX_PRODUCTS + " products, got " + entries.length);
+    if (edition.product_count !== undefined &&
+        edition.product_count !== entries.length)
+      bad("product_count " + edition.product_count +
+        " !== entries.length " + entries.length);
+    const seen = new Set(), orders = new Set();
+    entries.forEach((e, i) => {
+      const at = "entries[" + i + "]" + (e && e.product_id ? " " + e.product_id : "");
+      if (!e || typeof e !== "object") { bad(at + " is not an object"); return; }
+      for (const k of EDITION_FORBIDDEN_ENTRY_FIELDS)
+        if (k in e) bad(at + " duplicates learning content field: " + k);
+      if (!e.product_id) bad(at + " missing product_id");
+      else if (seen.has(e.product_id)) bad("duplicate product_id: " + e.product_id);
+      else seen.add(e.product_id);
+      if (!Number.isInteger(e.display_order) || e.display_order < 0)
+        bad(at + " display_order must be a non-negative integer");
+      else if (orders.has(e.display_order))
+        bad("duplicate display_order: " + e.display_order);
+      else orders.add(e.display_order);
+      for (const k of ["korean", "chinese", "unit", "categoryKo", "categoryZh",
+        "learning_content_id", "learning_content_version", "source_lesson_id"])
+        if (!e[k] || !String(e[k]).trim()) bad(at + " missing " + k);
+      if (!(Number(e.price) > 0)) bad(at + " price must be a positive teaching price");
+      if (e.image !== null && e.image !== undefined && typeof e.image !== "string")
+        bad(at + " image must be a path string or null (placeholder)");
+      if (registry && e.product_id) {
+        try { resolveLearningContent(registry, e); }
+        catch (err) { bad(at + " canonical reference invalid: " + err.message); }
+      }
+    });
+  }
+  return { ok: errors.length === 0, errors };
+}
+function validateEditionIndex(index) {
+  const errors = [];
+  if (!index || typeof index !== "object")
+    return { ok: false, errors: ["edition index is not an object"] };
+  if (index.anchor_date !== EDITION_ANCHOR_DATE)
+    errors.push("anchor_date must be " + EDITION_ANCHOR_DATE +
+      ": " + index.anchor_date);
+  if (!Array.isArray(index.editions)) errors.push("editions must be an array");
+  else {
+    const seen = new Set();
+    for (const meta of index.editions) {
+      if (!meta || !meta.edition_id) { errors.push("edition meta missing edition_id"); continue; }
+      if (seen.has(meta.edition_id)) errors.push("duplicate edition_id: " + meta.edition_id);
+      seen.add(meta.edition_id);
+      if (!isEditionPublishDate(meta.publish_date))
+        errors.push(meta.edition_id + " publish_date off cadence: " + meta.publish_date);
+      if (meta.edition_id !== editionIdFor(meta.publish_date))
+        errors.push(meta.edition_id + " id/date mismatch");
+      if (!meta.edition_url) errors.push(meta.edition_id + " missing edition_url");
+      if (!(meta.product_count >= EDITION_MIN_PRODUCTS &&
+            meta.product_count <= EDITION_MAX_PRODUCTS))
+        errors.push(meta.edition_id + " product_count out of range: " + meta.product_count);
+    }
+  }
+  return { ok: errors.length === 0, errors };
+}
+/* Build an edition snapshot from an archived lesson's products (the
+   canonical content source). Throws with every validation error when
+   the edition would be invalid, so a half-finished edition is never
+   written. */
+function buildEditionSnapshot({ publish_date, theme_ko, theme_zh, lesson, registry }) {
+  const period = editionPeriod(publish_date);
+  const edition = {
+    schema_version: "1.0.0",
+    kind: "biweekly-complete-dm-edition",
+    edition_id: editionIdFor(publish_date),
+    publish_date,
+    valid_from: period.valid_from,
+    valid_until: period.valid_until,
+    theme_ko, theme_zh,
+    price_notice: EDITION_PRICE_NOTICE,
+    source_lesson_id: lesson && lesson.lesson_id || null,
+    product_count: (lesson && lesson.products || []).length,
+    entries: (lesson && lesson.products || []).map((p, i) => ({
+      ...displayEntry(p, lesson, registry, "complete", i),
+      selection_date: publish_date
+    }))
+  };
+  const v = validateEdition(edition, registry);
+  if (!v.ok) throw new Error("invalid edition: " + v.errors.join("; "));
+  return edition;
+}
+function sortEditionsAsc(editions) {
+  return [...(editions || [])].sort((a, b) =>
+    String(a.publish_date).localeCompare(String(b.publish_date)));
+}
+/* The edition in force on a date: the one whose 14-day period contains
+   it; if that edition is late/missing, the most recent past edition
+   stays up (labelled with its own period) rather than blanking the DM.
+   Before the first edition: null (caller falls back to the catalog). */
+function resolveCurrentEdition(editions, dateStr) {
+  const sorted = sortEditionsAsc(editions);
+  const containing = sorted.find(e =>
+    e.valid_from <= dateStr && dateStr <= e.valid_until);
+  if (containing) return containing;
+  const past = sorted.filter(e => e.publish_date <= dateStr);
+  return past.length ? past[past.length - 1] : null;
+}
+/* What the Complete DM shows: an explicitly selected historical
+   edition, else the current edition, else (no edition yet) the full
+   catalog fallback. Entries always in display_order. */
+function selectCompleteEntries(editions, completeCatalog, dateStr, selectedEditionId) {
+  const sorted = sortEditionsAsc(editions);
+  const byOrder = entries => [...(entries || [])]
+    .sort((a, b) => a.display_order - b.display_order);
+  if (selectedEditionId) {
+    const chosen = sorted.find(e => e.edition_id === selectedEditionId);
+    if (chosen) return { entries: byOrder(chosen.entries), edition: chosen,
+      isFallback: false, isHistorical: chosen !== resolveCurrentEdition(sorted, dateStr) };
+  }
+  const current = resolveCurrentEdition(sorted, dateStr);
+  if (current) return { entries: byOrder(current.entries), edition: current,
+    isFallback: false, isHistorical: false };
+  return { entries: completeCatalog || [], edition: null,
+    isFallback: true, isHistorical: false };
+}
+function renderEditionBanner(selection) {
+  if (selection && selection.edition) {
+    const e = selection.edition;
+    return `<div class="edition-banner" aria-label="總 DM 版次">
+      <span class="edition-theme"><span lang="ko">${esc(e.theme_ko)}</span> · ${esc(e.theme_zh)}</span>
+      <span class="edition-meta">${esc(editionPeriodLabel(e))}</span>
+      ${selection.isHistorical ? `<span class="edition-note">歷史版次</span>` : ""}
+    </div>`;
+  }
+  const n = selection && selection.entries ? selection.entries.length : 0;
+  return `<div class="edition-banner" aria-label="總 DM 版次">
+    <span class="edition-theme">전체 상품 · 完整商品 DM</span>
+    <span class="edition-meta">目前 ${esc(n)}件</span>
+    <span class="edition-note">雙週版次首版 ${esc(EDITION_ANCHOR_DATE)}（週一）發布，之後每兩週更新一版（25–30件）</span>
+  </div>`;
 }
 /* The ONE resolution path both entry points use (AC-27/28). A reference
    whose learning_content_id does not match the product's canonical id, or
@@ -1077,6 +1315,8 @@ let allLessons = [];     // every archived lesson snapshot
 let dmMode = "daily";    // "daily" (Daily Special) | "complete" (Complete Product DM)
 let dailySnapshot = null;
 let completeCatalog = [];
+let editions = [];       // biweekly Complete DM edition snapshots (validated)
+let selectedEditionId = ""; // "" = current edition automatically
 
 async function fetchJSON(url) {
   const r = await fetch(url);
@@ -1095,19 +1335,30 @@ async function loadLesson(entry) {
   return lessonCache.get(entry.lesson_id);
 }
 
+function completeSelection() {
+  return selectCompleteEntries(editions, completeCatalog, todayStr(),
+    selectedEditionId);
+}
 function renderDM() {
   const lesson = currentLesson;
-  $("announce").textContent =
-    `${lesson.lesson_date} · ${lesson.theme || ""} ${lesson.theme_zh || ""} · ${lesson.difficulty || lesson.level || ""}` +
-    (dmMode === "complete" ? " · 전체 상품 完整商品 DM" : " · 오늘의 특가 每日精選 DM");
+  const selection = completeSelection();
+  $("announce").textContent = dmMode === "complete" && selection.edition
+    ? `${selection.edition.theme_ko} ${selection.edition.theme_zh} · ${editionPeriodLabel(selection.edition)} · 전체 상품 完整商品 DM`
+    : `${lesson.lesson_date} · ${lesson.theme || ""} ${lesson.theme_zh || ""} · ${lesson.difficulty || lesson.level || ""}` +
+      (dmMode === "complete" ? " · 전체 상품 完整商品 DM" : " · 오늘의 특가 每日精選 DM");
   $("modeDaily").setAttribute("aria-pressed", String(dmMode === "daily"));
   $("modeComplete").setAttribute("aria-pressed", String(dmMode === "complete"));
-  $("dmStatus").innerHTML = "";
-  /* Both entry points render display entries that reference the same
-     canonical learning content; clicking resolves through the one
-     resolveLearningContent path. */
-  dailySnapshot = buildDailySnapshot(lesson, registry);
-  const entries = dmMode === "complete" ? completeCatalog : dailySnapshot.entries;
+  const editionWrap = $("editionWrap");
+  if (editionWrap) editionWrap.hidden = !(dmMode === "complete" && editions.length);
+  /* Complete DM shows the current biweekly edition (25-30 products);
+     before the first edition it falls back to the full catalog.
+     Daily Special stays 1-3 rotating picks. Both render display
+     entries referencing the same canonical learning content; clicking
+     resolves through the one resolveLearningContent path. */
+  $("dmStatus").innerHTML = dmMode === "complete"
+    ? renderEditionBanner(selection) : "";
+  dailySnapshot = buildDailySnapshot(lesson, registry, { date: todayStr() });
+  const entries = dmMode === "complete" ? selection.entries : dailySnapshot.entries;
   $("dmSections").innerHTML = renderEntrySections(entries, currentManifest, BASE);
   updateStampUI();
   document.querySelectorAll(".pcard").forEach(card =>
@@ -1119,22 +1370,6 @@ function renderDM() {
     })));
 }
 
-function renderArchive() {
-  const list = filterLessons(lessons, {
-    q: $("q").value, year: $("year").value, month: $("month").value,
-    theme: $("theme").value, level: $("level").value
-  });
-  $("archiveEmpty").hidden = list.length > 0;
-  $("archiveGrid").innerHTML = list.map(l => `<button type="button" class="lcard" data-lesson-id="${esc(l.lesson_id)}"
-      aria-current="${currentEntry && l.lesson_id === currentEntry.lesson_id}">
-      <span class="badge red">${esc(l.date)}</span><span class="badge">${esc(l.level)}</span>
-      <h3>${esc(l.title)}</h3>
-      <span class="note">商品 ${esc(l.product_count)} 件 · 單字 ${esc(l.vocabulary_count)} 個<br>
-      content_hash ${esc(String(l.content_hash || "").slice(0, 12))}…</span>
-    </button>`).join("");
-  document.querySelectorAll(".lcard").forEach(c =>
-    c.addEventListener("click", () => selectLesson(c.dataset.lessonId, true)));
-}
 
 async function selectLesson(lessonId, scrollTop) {
   const entry = lessons.find(l => l.lesson_id === lessonId) || lessons[0];
@@ -1146,12 +1381,11 @@ async function selectLesson(lessonId, scrollTop) {
     const { lesson, manifest } = await loadLesson(entry);
     currentLesson = lesson; currentManifest = manifest;
     showDM();
-    renderDM(); renderArchive();
+    renderDM();
     if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (e) {
     $("dmSections").innerHTML = "";
-    $("dmStatus").innerHTML = `<p class="error">教材載入失敗：${esc(e.message)}。請稍後重新整理，或從下方歷史封存選擇其他教材。</p>`;
-    renderArchive();
+    $("dmStatus").innerHTML = `<p class="error">教材載入失敗：${esc(e.message)}。請稍後重新整理。</p>`;
   }
 }
 
@@ -1367,8 +1601,10 @@ function openEntry(ref) {
     $("dmStatus").innerHTML = `<p class="error">學習內容解析失敗：${esc(e.message)}</p>`;
     return;
   }
-  const pool = dmMode === "complete" ? completeCatalog : (dailySnapshot ? dailySnapshot.entries : []);
+  const pool = dmMode === "complete" ? completeSelection().entries
+    : (dailySnapshot ? dailySnapshot.entries : []);
   const entry = pool.find(e => e.product_id === ref.product_id) ||
+    editions.flatMap(e => e.entries).find(e => e.product_id === ref.product_id) ||
     completeCatalog.find(e => e.product_id === ref.product_id);
   if (!entry) return;
   const sourceEntry = lessons.find(l => l.lesson_id === entry.source_lesson_id) || currentEntry;
@@ -1392,6 +1628,7 @@ function openEntry(ref) {
 
 function openProduct(productId) {
   const entry = (dailySnapshot && dailySnapshot.entries.find(e => e.product_id === productId)) ||
+    completeSelection().entries.find(e => e.product_id === productId) ||
     completeCatalog.find(e => e.product_id === productId);
   if (entry) openEntry(entry);
 }
@@ -1408,10 +1645,34 @@ $("backBtn").addEventListener("click", () => {
 $("lessonSelect").addEventListener("change", e => selectLesson(e.target.value, false));
 $("modeDaily").addEventListener("click", () => { dmMode = "daily"; showDM(); renderDM(); });
 $("modeComplete").addEventListener("click", () => { dmMode = "complete"; showDM(); renderDM(); });
-["q", "year", "month", "theme", "level"].forEach(id =>
-  $(id).addEventListener("input", renderArchive));
+$("editionSelect").addEventListener("change", e => {
+  selectedEditionId = e.target.value; // "" = current edition
+  showDM(); renderDM();
+});
 bindStampModal();
 updateStampUI(); // masthead progress is right even before lessons load
+
+/* Biweekly editions are optional data: a missing/invalid edition index
+   or snapshot never breaks the DM — the Complete DM falls back to the
+   full catalog. Only editions passing validateEdition (incl. canonical
+   references against the registry) are offered. */
+async function loadEditions() {
+  try {
+    const index = await fetchJSON(BASE + "editions/index.json");
+    if (!validateEditionIndex(index).ok) return;
+    const loaded = await Promise.all((index.editions || []).map(meta =>
+      fetchJSON(BASE + meta.edition_url).catch(() => null)));
+    editions = sortEditionsAsc(loaded.filter(e =>
+      e && validateEdition(e, registry).ok));
+    const sel = $("editionSelect");
+    if (sel) {
+      sel.innerHTML = `<option value="">目前版次（自動）</option>` +
+        [...editions].reverse().map(e =>
+          `<option value="${esc(e.edition_id)}">${esc(editionPeriodLabel(e))} · ${esc(e.theme_zh)}</option>`).join("");
+      sel.value = selectedEditionId;
+    }
+  } catch { editions = []; }
+}
 
 (async function init() {
   try {
@@ -1420,13 +1681,6 @@ updateStampUI(); // masthead progress is right even before lessons load
     if (!lessons.length) throw new Error("索引中沒有教材");
     $("lessonSelect").innerHTML = lessons.map(l =>
       `<option value="${esc(l.lesson_id)}">${esc(l.date)} · ${esc(l.title)}</option>`).join("");
-    const fill = (id, vals) => [...new Set(vals)].sort().forEach(v => {
-      const o = document.createElement("option"); o.value = v; o.textContent = v; $(id).appendChild(o);
-    });
-    fill("year", lessons.map(l => String(l.date).slice(0, 4)));
-    fill("month", lessons.map(l => String(l.date).slice(5, 7)));
-    fill("theme", lessons.map(l => l.theme));
-    fill("level", lessons.map(l => l.level));
 
     // Canonical registry over every archived lesson: Complete DM and
     // Daily Special DM resolve to the same learning content/version.
@@ -1434,6 +1688,7 @@ updateStampUI(); // masthead progress is right even before lessons load
     allLessons = loaded.map(x => x.lesson);
     registry = buildCanonicalRegistry(allLessons);
     completeCatalog = buildCompleteCatalog(allLessons, registry);
+    await loadEditions();
 
     // Deep link: #YYYY-MM-DD or #YYYY-MM-DD/product-id
     const [datePart, productPart] = location.hash.replace(/^#/, "").split("/");

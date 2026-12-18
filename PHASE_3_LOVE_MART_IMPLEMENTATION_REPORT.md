@@ -301,3 +301,79 @@ perfect score; stamp/quiz/DM/canonical tests unregressed.
 NOT VERIFIED: in-browser clicking (open/close/Esc/focus), and
 390/768/1440px layout incl. button overlap on the banner (no browser in
 this environment).
+
+## Addendum — Biweekly Complete DM editions + history search removal (2026-12-18)
+
+User specs (Messenger, 2026-12-18): 「總dm 每兩週更新一版（星期一更新）
+商品數量25～30件」 and 「去除歷史教材搜尋功能」. No fake edition was
+published today; the first edition is scheduled Monday 2026-12-21.
+
+### Biweekly editions （總 DM 雙週版次）
+
+- **Cadence/anchor**: first edition Monday **2026-12-21**, then every
+  14 days (2027-01-04, 01-18, 02-01, …). Each edition runs 14 days
+  (Monday to the Sunday after next, e.g. 12/21–1/3), 25–30 products.
+  `isEditionPublishDate()` enforces Monday + anchor alignment;
+  off-cadence Mondays are rejected.
+- **Data model**: `editions/index.json` (anchor/cadence/edition list,
+  currently empty) + one immutable `editions/edition-<publish_date>.json`
+  snapshot per edition (schema: `schemas/edition.schema.json`).
+  An edition carries theme （韓+繁中）, period, `price_notice`
+  （教學示範價）, and 25–30 entries of **display information +
+  canonical `learning_content_id`/`learning_content_version`
+  references only** — the AC-29 principle. Learning content itself
+  stays in the canonical registry, sourced from the edition Monday's
+  archived lesson snapshot; `validateEdition()` rejects copied
+  learning fields (related/sentence/grammar/audio/…), counts outside
+  25–30, non-Monday/off-cadence dates, non-14-day periods, duplicate
+  product_ids, and canonical references that do not exist or match.
+  Historical edition files are never rewritten by a newer edition.
+- **Viewer behaviour**: Complete DM shows the current edition's
+  25–30 products with a banner （主題 + 「12/21–1/3 版 · 28件」);
+  a 版次 selector (complete mode only, when editions exist) can open
+  historical editions reproducibly. Before the first edition — or if
+  the edition index/snapshot is missing or invalid — it falls back to
+  the full catalog (currently 3 products) and says so in the banner.
+  Daily Special stays 1–3 products, rotating deterministically by day
+  within an edition lesson. Same product card/detail bytes identical
+  across edition Complete DM and Daily Special (tested).
+- **Publishing tooling**: `scripts/build-edition.mjs --lesson <id>
+  --theme-ko … --theme-zh …` builds + validates the snapshot with the
+  viewer's own pure functions and registers it in the index; refuses
+  to overwrite a published edition with different content.
+  `BIWEEKLY_DM_RUNBOOK.md` is the schedule agent's step-by-step:
+  anchor formula, seasonal theme principles, category mix
+  (28-product example), per-product canonical fields, example/
+  dialogue/10-question quiz generation, placeholder-only images when
+  rights are unverified, teaching-demo prices only, publish steps
+  (lesson snapshot → indexes → canonical regeneration → build-edition
+  → tests → commit `[Mia]` → push → Pages verify → Messenger report),
+  and keep-the-old-edition failure handling.
+
+### History archive search removal （去除歷史教材搜尋）
+
+- Removed the whole home-page 「歷史教材封存」 block: heading, search
+  input （搜尋韓文、中文、拼音）, year/month/theme/level filters,
+  history lesson card list, and the footer immutable-archive note.
+- Dead code cleaned with it: `filterLessons`, `renderArchive`, its
+  event listeners and filter-population code, archive/lcard CSS.
+  Date-lesson selector, DM toggle, edition selector, detail-page
+  source/content-hash info, and all data loading for canonical/edition
+  resolution remain. No data files were deleted: lessons/, index,
+  manifest, vocabulary and canonical index are byte-unchanged
+  (SHA-256 before/after verified).
+
+Evidence: `node --test tests/canonical.test.mjs tests/viewer.test.mjs
+tests/lesson-stamp.test.mjs tests/edition.test.mjs` → **54/54 PASS**
+(9 new edition tests: cadence/anchor, 28-product fixture renders
+Complete DM, 24/31 rejected, Monday/period validation, duplicate id
+and bad canonical reference rejection, daily ≤3 rotation + identical
+card/detail bytes, current/historical/fallback selection, shipped
+empty edition index + schema + runbook presence, optional-load glue;
+history-removal assertions replace the old archive-search test).
+Existing tests were also made index-order independent
+(`sample-winter-01` lookup; canonical index regenerated from all
+lessons) so future edition lessons do not break them.
+NOT VERIFIED: in-browser clicking (edition selector, fallback banner)
+and 390/768/1440px layout (no browser in this environment); the first
+real edition publishes 2026-12-21 per the runbook.

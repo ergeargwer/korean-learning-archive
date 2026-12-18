@@ -1,0 +1,10 @@
+{
+  "anchor_date": "2026-12-21",
+  "cadence_days": 14,
+  "editions": [],
+  "kind": "biweekly-edition-index",
+  "max_products": 30,
+  "min_products": 25,
+  "publish_weekday": "Monday",
+  "schema_version": "1.0.0"
+}

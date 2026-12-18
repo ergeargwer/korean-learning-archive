@@ -24,7 +24,7 @@ const api = ctx.__api;
 const plain = v => JSON.parse(JSON.stringify(v));
 
 const index = JSON.parse(readFileSync(new URL("index.json", root), "utf8"));
-const entry = index.lessons[0];
+const entry = index.lessons.find(l => l.lesson_id === "sample-winter-01");
 const lesson = JSON.parse(readFileSync(new URL(entry.lesson_url, root), "utf8"));
 const manifest = JSON.parse(readFileSync(new URL(entry.manifest_url, root), "utf8"));
 const BASE = "https://raw.githubusercontent.com/ergeargwer/korean-learning-archive/main/";
@@ -221,9 +221,12 @@ test("identical content across lessons yields identical version (no phantom revi
 test("AC-32: shipped canonical index file matches deterministic regeneration", () => {
   const shipped = JSON.parse(readFileSync(
     new URL("canonical/learning-content-index.json", root), "utf8"));
-  const regenerated = plain(api.canonicalIndexDocument([lesson]));
+  const allLessons = index.lessons.map(e =>
+    JSON.parse(readFileSync(new URL(e.lesson_url, root), "utf8")));
+  const regenerated = plain(api.canonicalIndexDocument(allLessons));
   assert.deepEqual(shipped, regenerated);
-  assert.equal(shipped.product_count, lesson.products.length);
+  assert.equal(shipped.product_count,
+    new Set(allLessons.flatMap(l => l.products.map(p => p.id))).size);
   for (const p of shipped.products) {
     assert.ok(p.product_id && p.learning_content_id && p.current_version);
     assert.ok(p.versions[p.current_version], p.product_id);
