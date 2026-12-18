@@ -98,6 +98,48 @@ footer{max-width:1400px;margin:0 auto;padding:4px 10px 20px}
 .dm-toggle button{flex:1;appearance:none;font:inherit;font-weight:900;font-size:15px;padding:7px 6px;border:2px solid var(--red);border-radius:4px;background:#fff;color:var(--red-dark);cursor:pointer}
 .dm-toggle button[aria-pressed="true"]{background:var(--red);color:#fff}
 .canonical-ids{font-size:11px;color:var(--muted);word-break:break-all}
+
+/* ── product lesson: examples / dialogue / quiz / stamps ── */
+.lesson-band{color:#fff;font-weight:900;font-size:17px;padding:7px 12px;border-radius:6px 6px 0 0;margin:10px 0 0}
+.band-green{background:#1d9e4b}.band-red{background:var(--red)}.band-orange{background:#e07b12}.band-black{background:var(--ink);color:var(--yellow)}
+.lesson-panel{background:#fff;border:1.5px solid var(--line);border-top:0;border-radius:0 0 6px 6px;padding:10px 12px;margin:0 0 6px}
+.example{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.example:last-child{border-bottom:0}
+.example .ko-big{font-size:20px;font-weight:900;line-height:1.3}
+.example .zh-line{font-size:14px;color:#4a4033}
+.example .rom{font-size:13px;color:var(--muted);font-style:italic}
+.speak-btns{display:flex;gap:5px;flex:none;margin-left:auto}
+.speak-btn{appearance:none;border:0;cursor:pointer;background:var(--red);color:#fff;width:42px;height:42px;border-radius:50%;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.speak-btn.slow{width:auto;border-radius:999px;background:#fff;color:var(--ink);border:2px solid var(--line);padding:0 12px;font-size:13px}
+.speak-btn:active{transform:scale(.94)}
+.bubble-row{display:flex;margin:8px 0}
+.bubble-row.me{justify-content:flex-end}
+.bubble{max-width:88%;border-radius:14px;padding:9px 12px;background:#f1ede6}
+.bubble-row.me .bubble{background:#fff3bf}
+.bubble .who{font-size:12px;color:var(--muted);font-weight:800}
+.bubble .ko-big{font-size:clamp(19px,4.6vw,24px);font-weight:900;line-height:1.3}
+.bubble .zh-line{font-size:14px}.bubble .rom{font-size:13px;color:var(--muted);font-style:italic}
+.bubble .speak-btns{margin:4px 0 0}
+.quiz-q{margin:12px 0}
+.quiz-kind{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:12px;border-radius:4px;padding:2px 8px;margin-right:6px}
+.quiz-prompt{font-size:17px;font-weight:800}
+.quiz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
+.quiz-opt{appearance:none;font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:11px 12px;font-size:16px;cursor:pointer;min-width:0}
+.quiz-opt:hover{border-color:var(--yellow-deep)}
+.quiz-opt.correct{border-color:#1d9e4b;background:#e6f7ec;font-weight:900}
+.quiz-opt.wrong{border-color:var(--red);background:#fff3cf;font-weight:900}
+.quiz-feedback{font-weight:800;margin-top:6px;min-height:1.2em}
+.quiz-done{background:#e6f7ec;border:2px solid #1d9e4b;border-radius:8px;padding:10px;font-weight:900;margin-top:10px}
+.stamp-card{background:#fff;border:2px dashed var(--red);border-radius:8px;padding:10px 12px;margin:8px 0}
+.stamp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:8px 0}
+.stamp-slot{aspect-ratio:1;border:2px dashed var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:900;font-size:13px;background:#fffdf4}
+.stamp-seal{width:100%;height:100%;border-radius:50%;border:3px solid var(--red);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.05;transform:rotate(-8deg);background:rgba(217,35,35,.06);text-align:center;padding:2px}
+.stamp-seal .love{font-size:clamp(11px,2.6vw,15px);letter-spacing:.04em}
+.stamp-seal .mart{font-size:clamp(9px,2.2vw,12px)}
+.redeem-btn{display:block;width:100%;appearance:none;border:0;cursor:pointer;background:var(--red);color:#fff;font:inherit;font-weight:900;font-size:16px;border-radius:8px;padding:12px;margin-top:8px;text-align:center;text-decoration:none}
+.redeem-sub{display:flex;gap:7px;margin-top:7px}
+.redeem-sub button,.redeem-sub a{flex:1;appearance:none;font:inherit;font-weight:800;font-size:14px;padding:9px;border-radius:8px;border:2px solid var(--red);background:#fff;color:var(--red-dark);cursor:pointer;text-align:center;text-decoration:none}
+
 </style>
 </head>
 <body>
@@ -123,6 +165,7 @@ footer{max-width:1400px;margin:0 auto;padding:4px 10px 20px}
         <select id="lessonSelect" aria-label="選擇日期教材"></select>
       </label>
     </div>
+    <div id="stampHome"></div>
     <div id="dmStatus" aria-live="polite"><p class="note">教材載入中…</p></div>
     <div id="dmSections"></div>
 
@@ -361,7 +404,6 @@ function renderProductDetail(lesson, product, manifest, base, now = new Date()) 
     ${promoInfo}
     <p>${esc(product.description)}</p>
     ${imageInfo}
-    <p class="note">發音音檔待同步至公開封存。</p>
     <h3>관련 단어 · 相關單字</h3><ul>${related}</ul>
     <h3>실용 문장 · 實用句</h3>
     <p><strong lang="ko">${esc(s.korean)}</strong>（${esc(s.romanization)}）— ${esc(s.chinese)}</p>
@@ -373,7 +415,7 @@ function renderLessonSections(lesson, base, urls) {
   const conv = (lesson.conversations || []).map(c => `<section class="panel">
     <h3>오늘의 표현 · ${esc(c.titleZh)}（<span lang="ko">${esc(c.titleKo)}</span>）</h3>
     ${(c.lines || []).map(x => `<p><strong><span lang="ko">${esc(x.speaker)}</span>（${esc(x.speakerZh)}）</strong>：<span lang="ko">${esc(x.korean)}</span>（${esc(x.romanization)}）— ${esc(x.chinese)}</p>`).join("")}
-    <p>${esc(c.note)}</p><p class="note">會話音檔待同步至公開封存。</p></section>`).join("");
+    <p>${esc(c.note)}</p></section>`).join("");
   const vocab = `<section class="panel"><h3>단어장 · 本課單字</h3><ul>${(lesson.vocabulary || []).map(v =>
     `<li><span lang="ko">${esc(v.korean)}</span>（${esc(v.romanization)}）— ${esc(v.chinese_traditional)} · ${esc(v.category)}` +
     `${v.example_korean ? `<br><span lang="ko">${esc(v.example_korean)}</span> ${esc(v.example_chinese || "")}` : ""}` +
@@ -382,7 +424,7 @@ function renderLessonSections(lesson, base, urls) {
     `<p><strong lang="ko">${esc(g.sentence_korean)}</strong><br>${esc(g.grammar)}<br><span class="note">${esc(g.scenario)}</span></p>`).join("")}</section>` : "";
   const pron = (lesson.pronunciation || []).length ? `<section class="panel"><h3>발음 · 發音筆記</h3><ul>${lesson.pronunciation.map(p =>
     `<li><span lang="ko">${esc(p.text)}</span>${p.note ? " — " + esc(p.note) : ""}</li>`).join("")}</ul>
-    <p class="note">音檔待同步至公開封存。</p></section>` : "";
+</section>` : "";
   const quiz = (lesson.quiz || []).length ? `<section class="panel"><h3>퀴즈 · 本課測驗</h3>${lesson.quiz.map((q, i) =>
     `<p><strong>${i + 1}. ${esc(q.kind)}</strong> ${esc(q.prompt)}<br><span class="note">${(q.options || []).map(esc).join(" ／ ")}</span></p>`).join("")}</section>` : "";
   const links = urls ? `<section class="panel"><h3>封存檔案</h3><p class="note">
@@ -595,33 +637,235 @@ function canonicalIndexDocument(lessons) {
       .sort((a, b) => a.product_id.localeCompare(b.product_id))
   };
 }
+/* ── Per-product lesson: examples, spoken dialogue, quiz ────────────────
+   Built deterministically from the canonical content (single source of
+   truth), so Complete DM and Daily DM show byte-identical teaching for
+   the same product. Curated lines for known products; a template fallback
+   from archived fields for future products. No prices/promotions invented
+   (the one price line uses the archived display price, as before). */
+const PRODUCT_LESSON_LINES = {
+  gamgyul: {
+    examples: [
+      { korean: "감귤이 달아요.", chinese: "柑橘很甜。", romanization: "gamgyuri darayo", note: "감귤 + 이（主詞助詞）+ 달아요（달다 禮貌形）；試吃稱讚水果甜就這樣說。" },
+      { korean: "이 감귤 시지 않아요?", chinese: "這柑橘不酸嗎？", romanization: "i gamgyul siji anayo", note: "시다（酸）的否定：시지 않아요。買水果前先問酸不酸很實用。" },
+      { korean: "감귤 한 박스 주세요.", chinese: "請給我一箱柑橘。", romanization: "gamgyul han bakseu juseyo", note: "한 박스 = 一箱；주세요 = 請給我，購物萬用句尾。" }
+    ],
+    dialogueTitle: "買柑橘：問甜不甜",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "이 감귤 달아요?", chinese: "這柑橘甜嗎？", romanization: "i gamgyul darayo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 아주 달아요. 시지 않아요.", chinese: "是的，很甜。不酸。", romanization: "ne, aju darayo. siji anayo" },
+      { speaker: "손님", speakerZh: "客人", korean: "감귤 한 박스 주세요.", chinese: "請給我一箱柑橘。", romanization: "gamgyul han bakseu juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "달다（甜）↔ 시다（酸）是一組；껍질 是果皮。얼마예요? 是問價錢萬用句，換掉商品名就能用。"
+  },
+  samgyeopsal: {
+    examples: [
+      { korean: "삼겹살 이인분 주세요.", chinese: "請給我兩人份五花肉。", romanization: "samgyeopsal iinbun juseyo", note: "이인분 = 2인분（兩人份）；烤肉店、肉品櫃檯都用得到。" },
+      { korean: "삼겹살을 구워 먹어요.", chinese: "把五花肉烤來吃。", romanization: "samgyeopsareul guwo meogeoyo", note: "굽다（烤）→ 구워；-아/어 먹어요 = 做來吃。" },
+      { korean: "쌈에 싸서 먹어요.", chinese: "包在生菜裡吃。", romanization: "ssame ssaseo meogeoyo", note: "쌈 = 包菜；싸서 = 包起來。韓式烤肉的經典吃法。" }
+    ],
+    dialogueTitle: "買五花肉：幾人份",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "삼겹살 이인분 주세요.", chinese: "請給我兩人份五花肉。", romanization: "samgyeopsal iinbun juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 쌈채소도 필요하세요?", chinese: "好的，也需要包菜用的生菜嗎？", romanization: "ne, ssamchaesodo piryohaseyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "네, 같이 주세요.", chinese: "好，請一起給我。", romanization: "ne, gachi juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "돼지고기 是豬肉總稱，삼겹살 是其中五花部位；필요하세요? = 需要嗎？結帳時店員常問 봉투 필요하세요?（需要袋子嗎？）"
+  },
+  hoppang: {
+    examples: [
+      { korean: "호빵 하나 주세요.", chinese: "請給我一個蒸包子。", romanization: "hoppang hana juseyo", note: "하나 = 一個（固有數詞，數東西用）；주세요 = 請給我。" },
+      { korean: "팥 호빵 있어요?", chinese: "有紅豆包嗎？", romanization: "pat hoppang isseoyo", note: "팥 = 紅豆；있어요? = 有嗎？問有沒有某商品就這樣說。" },
+      { korean: "따뜻해서 맛있어요.", chinese: "熱熱的，很好吃。", romanization: "ttatteuthaeseo masisseoyo", note: "따뜻하다（溫暖）+ -아서（因為）；冬天吃熱包子的幸福感。" }
+    ],
+    dialogueTitle: "買蒸包子：要熱的",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "팥 호빵 하나 주세요.", chinese: "請給我一個紅豆包。", romanization: "pat hoppang hana juseyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 따뜻하게 데워 드릴까요?", chinese: "好的，要幫您加熱嗎？", romanization: "ne, ttatteuthage dewo deurilkkayo" },
+      { speaker: "손님", speakerZh: "客人", korean: "네, 부탁해요.", chinese: "好，麻煩了。", romanization: "ne, butakhaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
+    ],
+    dialogueNote: "겨울（冬天）便利商店熱櫃的常客；데워 드릴까요? 是店員問「要加熱嗎？」的固定句，買便當也聽得到。"
+  }
+};
+function buildProductLesson(content, entry, allContents) {
+  const ko = content.korean || "", zh = content.chinese_traditional || "";
+  const rom = content.romanization || "";
+  const curated = PRODUCT_LESSON_LINES[content.product_id];
+  const sentence = (content.example_sentences || [])[0];
+  const examples = curated ? curated.examples : [
+    ...(sentence ? [{ korean: sentence.korean, chinese: sentence.chinese,
+      romanization: sentence.romanization, note: sentence.grammar || "" }] : []),
+    { korean: ko + " 얼마예요?", chinese: zh + "多少錢？",
+      romanization: (rom + " eolmayeyo").trim(), note: "얼마예요? 是問價錢萬用句，換掉商品名就能用。" },
+    { korean: ko + " 주세요.", chinese: "請給我" + zh + "。",
+      romanization: (rom + " juseyo").trim(), note: "주세요 = 請給我，購物萬用句尾。" }
+  ].slice(0, 3);
+  const dialogue = curated ? curated.dialogue : [
+    { speaker: "손님", speakerZh: "客人", korean: ko + " 얼마예요?",
+      chinese: zh + "多少錢？", romanization: (rom + " eolmayeyo").trim() },
+    { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.",
+      chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" },
+    { speaker: "손님", speakerZh: "客人", korean: ko + " 주세요.",
+      chinese: "請給我" + zh + "。", romanization: (rom + " juseyo").trim() },
+    { speaker: "점원", speakerZh: "店員", korean: "네, 감사합니다.",
+      chinese: "好的，謝謝。", romanization: "ne, gamsahamnida" }
+  ];
+  const dialogueNote = curated ? curated.dialogueNote :
+    ((content.conversations || [])[0] && content.conversations[0].note) || "";
+  /* Quiz: 4 questions, distractors deterministic from other products and
+     related words; option order rotated by product hash (stable). */
+  const others = (allContents || []).filter(c => c && c.product_id !== content.product_id);
+  const rotate = (arr, seed) => arr.map((_, i) => arr[(i + seed) % arr.length]);
+  const seed = parseInt(contentHashHex(content.product_id).slice(0, 4), 16);
+  const mkQ = (kind, prompt, answer, distractors, speak) => {
+    const opts = [...new Set([answer, ...distractors])].slice(0, 4);
+    const ordered = rotate(opts, seed % opts.length);
+    return { kind, prompt, options: ordered, answerIndex: ordered.indexOf(answer), speak: speak || null };
+  };
+  const related = (content.related_words || [])[0];
+  const quiz = [
+    mkQ("韓→中 認字", ko + " 是什麼意思？", zh,
+      [...others.map(c => c.chinese_traditional), "蘋果", "香蕉", "葡萄"], ko),
+    mkQ("中→韓 認字", "「" + zh + "」的韓文是？", ko,
+      [...others.map(c => c.korean), "소고기", "닭고기", "생선"]),
+    related
+      ? mkQ("相關單字", related.korean + " 是什麼意思？", related.chinese,
+          [...(content.related_words || []).slice(1).map(w => w.chinese),
+           ...others.flatMap(c => (c.related_words || []).map(w => w.chinese)), "冬天", "市場"],
+          related.korean)
+      : mkQ("實用會話", "想問店員「多少錢？」，要說哪一句？", "얼마예요?",
+          ["어디예요?", "몇 시예요?", "누구예요?"]),
+    mkQ("實用會話", "想跟店員說「請給我" + zh + "」，要說哪一句？",
+      ko + " 주세요.",
+      [...others.map(c => c.korean + " 주세요."), ko + " 얼마예요?", "봉투 주세요."])
+  ];
+  return { product_id: content.product_id,
+    learning_content_id: content.learning_content_id,
+    learning_content_version: content.learning_content_version,
+    examples, dialogueTitle: curated ? curated.dialogueTitle : "買" + zh,
+    dialogue, dialogueNote, quiz };
+}
+/* Speech plan (pure): browser speechSynthesis ko-KR, normal/slow rates.
+   Unsupported environments get a friendly fallback, never an error. */
+function speechPlan(text, slow, supported) {
+  if (!supported) return { ok: false,
+    message: "這個瀏覽器不支援語音播放，請看拼音跟著唸唸看。" };
+  return { ok: true, text: String(text || ""), lang: "ko-KR",
+    rate: slow ? 0.55 : 0.9, pitch: 1 };
+}
+function speakBtnsHTML(korean) {
+  return `<span class="speak-btns">
+    <button type="button" class="speak-btn" data-speak="${esc(korean)}" aria-label="播放 ${esc(korean)}">▶</button>
+    <button type="button" class="speak-btn slow" data-speak="${esc(korean)}" data-slow="1" aria-label="慢速播放 ${esc(korean)}">慢速</button>
+  </span>`;
+}
+function renderProductLessonHTML(lesson) {
+  const examples = lesson.examples.map(e => `<div class="example">
+      <div><div class="ko-big" lang="ko">${esc(e.korean)}</div>
+      <div class="zh-line">${esc(e.chinese)} <span class="rom">${esc(e.romanization)}</span></div>
+      ${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}</div>
+      ${speakBtnsHTML(e.korean)}</div>`).join("");
+  const bubbles = lesson.dialogue.map((l, i) => `<div class="bubble-row${l.speakerZh === "店員" ? " me" : ""}">
+      <div class="bubble"><div class="who"><span lang="ko">${esc(l.speaker)}</span> · ${esc(l.speakerZh)}</div>
+      <div class="ko-big" lang="ko">${esc(l.korean)}</div>
+      <div class="zh-line">${esc(l.chinese)} <span class="rom">${esc(l.romanization)}</span></div>
+      ${speakBtnsHTML(l.korean)}</div></div>`).join("");
+  const quiz = lesson.quiz.map((q, qi) => `<div class="quiz-q" data-q="${qi}">
+      <span class="quiz-kind">${esc(q.kind)}</span><span class="quiz-prompt">${esc(q.prompt)}</span>
+      ${q.speak ? speakBtnsHTML(q.speak) : ""}
+      <div class="quiz-opts">${q.options.map((o, oi) =>
+        `<button type="button" class="quiz-opt" data-q="${qi}" data-opt="${oi}">${esc(o)}</button>`).join("")}</div>
+      <div class="quiz-feedback" aria-live="polite"></div></div>`).join("");
+  return `<h3 class="lesson-band band-orange">실용 문장 · 應用例句</h3>
+    <section class="lesson-panel">${examples}</section>
+    <h3 class="lesson-band band-green">오늘의 표현 · 應用對話：${esc(lesson.dialogueTitle)}</h3>
+    <section class="lesson-panel">${bubbles}
+      ${lesson.dialogueNote ? `<p class="note">${esc(lesson.dialogueNote)}</p>` : ""}
+      <p class="note" data-speech-note hidden></p></section>
+    <h3 class="lesson-band band-red">오늘의 퀴즈 · 商品測驗 <span class="badge">${lesson.quiz.length}題</span></h3>
+    <section class="lesson-panel" id="productQuiz" data-product-id="${esc(lesson.product_id)}">
+      <p class="note">全部答對就完成這個商品的測驗，集得一個樂夫超市章！答錯可以再選一次。</p>
+      ${quiz}<div id="quizResult" aria-live="polite"></div></section>`;
+}
+/* ── Stamp card （集章）: finish a product quiz -> 1 LOVE MART seal.
+   Same product at most 1 stamp per day (no farming); another day can earn
+   again. 25 stamps -> message the store manager for a gift. Records live
+   in localStorage only; nothing is sent automatically. */
+const STAMP_GOAL = 25;
+const STAMP_STORAGE_KEY = "love-mart-stamps-v1";
+function parseStamps(raw) {
+  try {
+    const arr = JSON.parse(raw || "[]");
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(x => x && typeof x.date === "string" &&
+      typeof x.product_id === "string");
+  } catch { return []; }
+}
+function awardStamp(stamps, productId, dateStr) {
+  const list = [...(stamps || [])];
+  if (list.length >= STAMP_GOAL)
+    return { stamps: list, awarded: false, reason: "full", total: list.length, complete: true };
+  if (list.some(x => x.product_id === productId && x.date === dateStr))
+    return { stamps: list, awarded: false, reason: "already-today", total: list.length,
+      complete: list.length >= STAMP_GOAL };
+  list.push({ date: dateStr, product_id: productId });
+  return { stamps: list, awarded: true, reason: "awarded", total: list.length,
+    complete: list.length >= STAMP_GOAL };
+}
+function redeemMessage(stamps, dateStr) {
+  return "店長您好！我是 LOVE MART 樂夫超市的顧客，已經集滿 " + STAMP_GOAL +
+    " 個樂夫超市章（集滿日期：" + dateStr + "），想兌換禮物，請問要怎麼領取呢？감사합니다!";
+}
+function stampSealHTML() {
+  return `<span class="stamp-seal" role="img" aria-label="樂夫超市章">
+    <span class="love">LOVE</span><span class="mart">樂夫超市</span></span>`;
+}
+function renderStampCard(stamps, todayStr) {
+  const list = stamps || [];
+  const total = Math.min(list.length, STAMP_GOAL);
+  const slots = Array.from({ length: STAMP_GOAL }, (_, i) =>
+    `<div class="stamp-slot">${i < total ? stampSealHTML() : (i + 1)}</div>`).join("");
+  const redeem = total >= STAMP_GOAL ? `
+    <p class="quiz-done">🎉 集滿 ${STAMP_GOAL} 個章了！傳訊息給店長換禮物吧。</p>
+    <button type="button" class="redeem-btn" data-redeem-copy>複製兌換訊息給店長</button>
+    <div class="redeem-sub">
+      <a href="https://www.messenger.com/" target="_blank" rel="noopener noreferrer">開啟 Messenger 貼上傳送</a>
+      <button type="button" data-stamp-reset>兌換後重置集章卡</button>
+    </div>
+    <p class="note" data-redeem-note aria-live="polite"></p>` : "";
+  return `<section class="stamp-card" aria-label="樂夫超市集章卡">
+    <h3 style="margin:0">도장 카드 · 樂夫超市集章卡 <span class="badge red">${total} / ${STAMP_GOAL}</span></h3>
+    <p class="note">完成一個商品測驗集 1 個章（同一商品每天最多 1 個），集滿 ${STAMP_GOAL} 個傳訊息給店長換禮物。</p>
+    <div class="stamp-grid">${slots}</div>${redeem}</section>`;
+}
+
 /* Detail rendered from the resolved canonical content — identical bytes
    whichever entry point opened it. Ids shown small for verification. */
-function renderCanonicalDetail(content, entry, manifest, base, now = new Date()) {
+function renderCanonicalDetail(content, entry, manifest, base, now = new Date(), allContents) {
   const displayProduct = { ...entry, id: entry.product_id, teachingPrice: entry.price };
   const m = cardModel(displayProduct, manifest, base, now);
   const price = Number.isFinite(m.price) ? fmtNum(m.price) : "—";
-  const related = (content.related_words || []).map(w =>
-    `<li><span lang="ko">${esc(w.korean)}</span>（${esc(w.romanization)}）— ${esc(w.chinese)}${w.pronunciation ? " " + esc(w.pronunciation) : ""}</li>`).join("");
-  const s = (content.example_sentences || [])[0] || {};
-  const pron = (content.pronunciation_notes || []).map(p =>
-    `<p>${esc(p.note || "")}</p>`).join("");
+  const pron = (content.pronunciation_notes || []).map(x =>
+    `<p>${esc(x.note || "")}</p>`).join("");
+  const lesson = buildProductLesson(content, entry, allContents);
+  const audioRefs = (content.audio_references || []).length
+    ? `<p class="canonical-ids">音檔參照：${content.audio_references.map(esc).join(" · ")}（播放使用瀏覽器韓文語音）</p>` : "";
   return `<article class="detail-hero">
     <span class="badge red">${esc(entry.selection_date || content.source_lesson_date || "")}</span><span class="badge">${esc(content.level || "")}</span>
-    <h2><span lang="ko">${esc(content.korean)}</span>（${esc(content.chinese_traditional)}）</h2>
+    <h2><span lang="ko">${esc(content.korean)}</span>（${esc(content.chinese_traditional)}） ${speakBtnsHTML(content.korean)}</h2>
     <p>${esc(entry.categoryKo)} · ${esc(entry.categoryZh)}｜${esc(content.romanization)}</p>
     ${pron}
     <p><span class="price-big">${esc(price)}원</span> <span class="note">${esc(entry.unit)}</span></p>
     <p>${esc(content.description || "")}</p>
     <p>${imgTag(m, "hero-img")}</p>
     ${entry.imageSource ? `<p class="note">圖片來源：<a href="${esc(entry.imageSource)}" target="_blank" rel="noopener noreferrer">${esc(entry.imageSource)}</a></p>` : ""}
-    <p class="note">發音音檔待同步至公開封存。</p>
-    <h3>관련 단어 · 相關單字</h3><ul>${related}</ul>
-    <h3>실용 문장 · 實用句</h3>
-    <p><strong lang="ko">${esc(s.korean)}</strong>（${esc(s.romanization)}）— ${esc(s.chinese)}</p>
-    <p>${esc(s.grammar)}</p><p class="note">${esc(s.scenario)}</p>
-    <p class="canonical-ids">product_id ${esc(content.product_id)} · learning_content_id ${esc(content.learning_content_id)} · version ${esc(content.learning_content_version)} · ${esc(content.publication_status)}</p>
-  </article>`;
+  </article>` +
+  renderProductLessonHTML(lesson) +
+  `<div id="stampDetail"></div>
+  <section class="panel"><p class="canonical-ids">product_id ${esc(content.product_id)} · learning_content_id ${esc(content.learning_content_id)} · version ${esc(content.learning_content_version)} · ${esc(content.publication_status)}</p>${audioRefs}</section>`;
 }
 /* THE one DM format. Complete Product DM （總 DM) and every day's Daily
    Special / promotional DM （各天促銷 DM) render through this exact path:
@@ -700,6 +944,7 @@ function renderDM() {
   dailySnapshot = buildDailySnapshot(lesson, registry);
   const entries = dmMode === "complete" ? completeCatalog : dailySnapshot.entries;
   $("dmSections").innerHTML = renderEntrySections(entries, currentManifest, BASE);
+  renderStampCards();
   document.querySelectorAll(".pcard").forEach(card =>
     card.addEventListener("click", () => openEntry({
       product_id: card.dataset.productId,
@@ -745,6 +990,103 @@ async function selectLesson(lessonId, scrollTop) {
   }
 }
 
+
+/* ── Stamps, speech, quiz interaction ─────────── */
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+    "-" + String(d.getDate()).padStart(2, "0");
+};
+function loadStamps() {
+  try { return parseStamps(localStorage.getItem(STAMP_STORAGE_KEY)); }
+  catch { return []; }
+}
+function saveStamps(stamps) {
+  try { localStorage.setItem(STAMP_STORAGE_KEY, JSON.stringify(stamps)); } catch {}
+}
+function renderStampCards() {
+  const html = renderStampCard(loadStamps(), todayStr());
+  if ($("stampHome")) $("stampHome").innerHTML = html;
+  if ($("stampDetail")) $("stampDetail").innerHTML = html;
+  bindStampActions();
+}
+function bindStampActions() {
+  document.querySelectorAll("[data-redeem-copy]").forEach(btn =>
+    btn.addEventListener("click", async () => {
+      const msg = redeemMessage(loadStamps(), todayStr());
+      const note = btn.closest(".stamp-card").querySelector("[data-redeem-note]");
+      try {
+        await navigator.clipboard.writeText(msg);
+        if (note) note.textContent = "兌換訊息已複製，開啟 Messenger 貼上傳給店長即可。";
+      } catch {
+        if (note) note.textContent = "複製失敗，請手動複製這段訊息：" + msg;
+      }
+    }));
+  document.querySelectorAll("[data-stamp-reset]").forEach(btn =>
+    btn.addEventListener("click", () => {
+      if (!confirm("確定已兌換禮物，要重置集章卡重新集章嗎？")) return;
+      saveStamps([]);
+      renderStampCards();
+    }));
+}
+function speakKorean(text, slow) {
+  const supported = "speechSynthesis" in window &&
+    typeof SpeechSynthesisUtterance !== "undefined";
+  const plan = speechPlan(text, slow, supported);
+  if (!plan.ok) {
+    document.querySelectorAll("[data-speech-note]").forEach(n => {
+      n.hidden = false; n.textContent = plan.message;
+    });
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(plan.text);
+  u.lang = plan.lang; u.rate = plan.rate; u.pitch = plan.pitch;
+  const voice = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("ko"));
+  if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-speak]");
+  if (btn) speakKorean(btn.dataset.speak, btn.dataset.slow === "1");
+});
+function bindQuiz(lesson) {
+  const root = $("productQuiz");
+  if (!root) return;
+  const solved = new Set();
+  root.querySelectorAll(".quiz-opt").forEach(btn =>
+    btn.addEventListener("click", () => {
+      const qi = Number(btn.dataset.q), oi = Number(btn.dataset.opt);
+      const q = lesson.quiz[qi];
+      const box = root.querySelector(`.quiz-q[data-q="${qi}"]`);
+      const fb = box.querySelector(".quiz-feedback");
+      if (oi === q.answerIndex) {
+        btn.classList.add("correct"); btn.classList.remove("wrong");
+        box.querySelectorAll(".quiz-opt").forEach(b => { b.disabled = true; });
+        fb.textContent = "✅ 答對了！";
+        solved.add(qi);
+        if (solved.size === lesson.quiz.length) finishQuiz(lesson);
+      } else {
+        btn.classList.add("wrong");
+        fb.textContent = "再想想，換一個答案試試。";
+      }
+    }));
+}
+function finishQuiz(lesson) {
+  const result = awardStamp(loadStamps(), lesson.product_id, todayStr());
+  saveStamps(result.stamps);
+  const el = $("quizResult");
+  if (result.awarded) {
+    el.innerHTML = `<div class="quiz-done">🎉 測驗全部答對，集得一個樂夫超市章！目前 ${result.total} / ${STAMP_GOAL} 個章。` +
+      (result.complete ? "集滿了，傳訊息給店長換禮物吧！" : "") + `</div>`;
+  } else if (result.reason === "already-today") {
+    el.innerHTML = `<div class="quiz-done">🎉 測驗全部答對！這個商品今天已經集過章了，明天再來可以再集一個。目前 ${result.total} / ${STAMP_GOAL} 個章。</div>`;
+  } else {
+    el.innerHTML = `<div class="quiz-done">🎉 測驗全部答對！集章卡已集滿 ${STAMP_GOAL} 個，傳訊息給店長換禮物吧。</div>`;
+  }
+  renderStampCards();
+}
+
 function openEntry(ref) {
   let content;
   try { content = resolveLearningContent(registry, ref); }
@@ -758,9 +1100,16 @@ function openEntry(ref) {
   if (!entry) return;
   const sourceEntry = lessons.find(l => l.lesson_id === entry.source_lesson_id) || currentEntry;
   const source = lessonCache.get(sourceEntry.lesson_id) || { lesson: currentLesson, manifest: currentManifest };
+  const allContents = Object.values(registry.products)
+    .map(r => r.versions[r.current_version]);
   $("detail").innerHTML =
-    renderCanonicalDetail(content, entry, source.manifest, BASE) +
-    renderLessonSections(source.lesson, BASE, sourceEntry);
+    renderCanonicalDetail(content, entry, source.manifest, BASE, new Date(), allContents) +
+    `<section class="panel"><p class="note">封存檔案：
+      <a href="${esc(BASE + sourceEntry.lesson_url)}" target="_blank" rel="noopener noreferrer">lesson.json</a> ·
+      <a href="${esc(BASE + sourceEntry.markdown_url)}" target="_blank" rel="noopener noreferrer">lesson.md</a> ·
+      <a href="${esc(BASE + sourceEntry.manifest_url)}" target="_blank" rel="noopener noreferrer">manifest.json</a></p></section>`;
+  bindQuiz(buildProductLesson(content, entry, allContents));
+  renderStampCards();
   $("dmView").hidden = true;
   $("detailView").hidden = false;
   window.scrollTo(0, 0);

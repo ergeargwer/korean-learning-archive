@@ -165,3 +165,48 @@ one-product daily DM, and under reversed collection order; shipped code
 contains exactly one DM-grid markup site and one product-card markup site.
 NOT VERIFIED: in-browser visual comparison at 390/768/1440px (no browser
 in this environment).
+
+## Addendum — Per-product lesson + stamp card (2026-12-18)
+
+User feedback: the product detail teaching was dull (static text, word
+lists, "audio pending sync" lines). Detail pages now follow the earlier
+app style, per product:
+
+- **應用例句 (applied examples)**: 3 per product, Korean + Traditional
+  Chinese + romanization + usage note, each with play/slow buttons.
+  Curated lines for 감귤 （問甜不甜/一箱）, 삼겹살 （幾人份/烤/包菜）,
+  호빵 （紅豆/熱的）; deterministic template fallback from archived
+  fields for future products. No prices/promotions invented.
+- **應用對話 (spoken dialogue)**: guest/staff chat bubbles (left grey,
+  right yellow) with big Korean, Chinese, romanization, play + slow.
+  Speech uses browser `speechSynthesis` ko-KR (rate 0.9 / slow 0.55),
+  no dependency on unsynced audio files; unsupported browsers get a
+  friendly fallback note. All "音檔待同步" lines removed (audio
+  references kept small in the source/ids panel).
+- **商品測驗 (per-product quiz)**: 4 multiple-choice questions
+  （韓→中 / 中→韓 / 相關單字 / 實用會話）, distractors deterministic from
+  other products and related words, immediate feedback, wrong answers
+  can retry; all correct = quiz complete.
+- **集章 (stamp card)**: completing a product quiz earns 1 LOVE MART
+  seal （紅圓章 CSS/SVG-style, no external image). Same product max
+  1 stamp/day, next day can earn again. Records in localStorage
+  (`love-mart-stamps-v1`, date + product_id); 25-slot card shown on the
+  DM home and in detail. At 25: copy a redemption message (with
+  completion date) + open Messenger to paste/send to the store manager
+  (nothing auto-sent, no credentials), then reset the card after
+  redeeming (with confirmation).
+- Consistency: lesson/quiz/stamp state derive from canonical content +
+  product_id, so Complete DM and Daily DM show identical teaching
+  (byte-identical detail HTML asserted in tests). Archived snapshots,
+  index, manifest, vocabulary, canonical index and content hashes
+  unchanged (SHA-256 before/after); Messenger scheduling, SQLite and
+  Phase 2.3 untouched.
+
+Evidence: `node --test tests/viewer.test.mjs tests/canonical.test.mjs
+tests/lesson-stamp.test.mjs` → **38/38 PASS** (9 new): per-product
+examples/dialogue/quiz present and distinct, deterministic generation,
+both-entry-point teaching identity, quiz answers correct, speech plan
+ko-KR normal/slow + fallback, stamp same-day dedupe / next-day re-earn /
+25-full redeem trigger / reset / defensive storage parsing.
+NOT VERIFIED: actual speech audio quality and in-browser clicking /
+390/768/1440px layout (no browser in this environment).
