@@ -260,3 +260,44 @@ button, both-entry-point detail identity unchanged.
 NOT VERIFIED: in-browser clicking (select / submit / retake / play),
 actual speech audio, and 390/768/1440px layout (no browser in this
 environment).
+
+## Addendum — Stamp card as standalone item: masthead button + modal (2026-12-18)
+
+User spec (Messenger, 2026-12-18): 「集點卡為單獨顯示的項目，在標頭右邊
+設計一個按鈕或是建議方式，點選後開啟集點卡」
+
+- **Masthead button**: a pill button overlaid on the right side of the LOVE
+  MART banner — bottom-right corner, because top-right holds the
+  대파도 특가 speech bubble and the spokesperson's face is centre-frame;
+  this corner only overlays the scallion bag. White semi-opaque pill, red
+  seal-style border, 「도장 集點卡」 plus a red live-progress chip
+  (`stampProgressText`, e.g. 3/25), 44px tap target, smaller padding under
+  560px. Progress refreshes on load (before lessons fetch), on earning a
+  stamp, and on reset (`updateStampUI`); aria-label announces the count.
+- **Standalone modal**: clicking the button opens a centred dialog
+  (`role=dialog`, `aria-modal=true`, labelled 集點卡） with the full
+  25-slot card, progress, rules, and — when full — copy-redeem-message /
+  open-Messenger / reset, all working inside the modal. Closes via ✕,
+  backdrop click, or Esc; focus moves to the close button on open, Tab is
+  trapped inside, focus returns to the opener on close, and background
+  scrolling is locked (`body.modal-open`). Card re-renders fresh on open.
+- **Inline cards removed**: `#stampHome` (home) and `#stampDetail`
+  (product detail) rendering deleted; the card exists only in the modal.
+  A perfect-100 quiz result gains a 「查看集點卡」 button that opens the
+  modal directly (absent below 100).
+- **Rules unchanged**: 10 questions, stamp only at 100, same product max
+  1/day, 25 slots, redeem + reset, and the same localStorage key
+  (`love-mart-stamps-v1`) so existing stamps survive. Canonical
+  consistency, DM format, quiz speech untouched. Archived snapshots,
+  index, manifest, vocabulary and canonical index unchanged (SHA-256
+  before/after verified); Messenger scheduling, SQLite and Phase 2.3
+  untouched.
+
+Evidence: `node --test tests/canonical.test.mjs tests/viewer.test.mjs
+tests/lesson-stamp.test.mjs` → **45/45 PASS** (3 new): progress label
+0/25 · 3/25 · 25/25 · capped, masthead button + hidden modal dialog
+markup and no inline card in home/detail HTML, 查看集點卡 only on a
+perfect score; stamp/quiz/DM/canonical tests unregressed.
+NOT VERIFIED: in-browser clicking (open/close/Esc/focus), and
+390/768/1440px layout incl. button overlap on the banner (no browser in
+this environment).

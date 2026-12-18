@@ -15,6 +15,7 @@ vm.runInContext(pure + `\n;this.__api = { buildCanonicalRegistry,
   buildDailySnapshot, buildCompleteCatalog, resolveLearningContent,
   buildProductLesson, renderProductLessonHTML, renderCanonicalDetail,
   speechPlan, parseStamps, awardStamp, redeemMessage, renderStampCard,
+  stampCount, stampProgressText, stampButtonLabel,
   koreanSpeechText, scoreQuiz, submitQuiz, renderQuizReviewHTML,
   QUIZ_QUESTION_COUNT, QUIZ_POINTS_PER_QUESTION, QUIZ_PASS_SCORE,
   STAMP_GOAL, STAMP_STORAGE_KEY };`, ctx);
@@ -271,4 +272,67 @@ test("lesson HTML escapes and keeps keyboard-operable buttons", () => {
   assert.ok(out.includes('class="quiz-opt"'));
   assert.ok(out.includes('data-speak="'));
   assert.ok(!out.includes("待同步"));
+});
+
+test("stamp progress label: 0/25, 3/25, 25/25, capped", () => {
+  const mk = n => Array.from({ length: n },
+    (_, i) => ({ date: "2026-12-18", product_id: "p" + i }));
+  assert.equal(api.stampCount([]), 0);
+  assert.equal(api.stampProgressText([]), "0/25");
+  assert.equal(api.stampProgressText(mk(3)), "3/25");
+  assert.equal(api.stampProgressText(mk(25)), "25/25");
+  assert.equal(api.stampProgressText(mk(30)), "25/25", "never over goal");
+  assert.equal(api.stampButtonLabel(mk(3)), "도장 集點卡 3/25");
+  assert.equal(api.stampButtonLabel(null), "도장 集點卡 0/25");
+});
+
+test("masthead stamp button + standalone modal, no inline card", () => {
+  // header button with live-progress count
+  assert.ok(html.includes('id="stampOpenBtn"'), "masthead button shipped");
+  assert.ok(html.includes('class="stamp-open-btn"'));
+  assert.ok(html.includes('aria-haspopup="dialog"'));
+  assert.ok(html.includes('aria-controls="stampModal"'));
+  assert.ok(html.includes('id="stampBtnCount"'), "progress count element");
+  assert.ok(html.includes("도장") && html.includes("集點卡"));
+  // button sits inside the masthead, after the banner image
+  const masthead = html.split('<header class="masthead">')[1].split("</header>")[0];
+  assert.ok(masthead.indexOf("masthead-banner") <
+    masthead.indexOf("stampOpenBtn"), "button overlays the masthead");
+  // modal shell: hidden by default, dialog semantics, close button, body
+  assert.ok(/id="stampModal" hidden/.test(html), "modal hidden by default");
+  assert.ok(html.includes('role="dialog"') && html.includes('aria-modal="true"'));
+  assert.ok(html.includes('aria-labelledby="stampModalTitle"'));
+  assert.ok(html.includes('id="stampModalClose"'));
+  assert.ok(html.includes('aria-label="關閉集點卡"'));
+  assert.ok(html.includes('id="stampModalBody"'), "card container in modal");
+  // inline cards removed everywhere
+  assert.ok(!html.includes("stampHome"), "home inline card removed");
+  assert.ok(!html.includes("stampDetail"), "detail inline card removed");
+  assert.ok(!html.includes("renderStampCards"), "old inline renderer gone");
+  for (const ref of daily.entries) {
+    const content = api.resolveLearningContent(registry, ref);
+    const detail = api.renderCanonicalDetail(content, ref, manifest, BASE, NOW, allContents);
+    assert.ok(!detail.includes("stamp-card"), "detail has no inline stamp card");
+    assert.ok(!detail.includes("stamp-grid"), "detail has no inline stamp grid");
+  }
+  // modal behaviour glue: open/close, backdrop, Esc, focus return, no scroll
+  for (const marker of ["function openStampModal", "function closeStampModal",
+    "stampModalReturnFocus", "modal-open", '"Escape"',
+    "e.target === modal", "updateStampUI"])
+    assert.ok(html.includes(marker), marker);
+  assert.ok(html.includes("stampProgressText(stamps)"),
+    "button progress refreshes from stored stamps");
+  // storage key unchanged so existing stamps survive the redesign
+  assert.equal(api.STAMP_STORAGE_KEY, "love-mart-stamps-v1");
+});
+
+test("perfect-score result offers 查看集點卡, below-100 does not", () => {
+  assert.ok(html.includes('id="stampViewBtn"'));
+  assert.ok(html.includes("查看集點卡"));
+  const finish = html.split("function finishQuiz")[1].split("function openEntry")[0];
+  const failBranch = finish.split("if (!grading.passed)")[1].split("return;")[0];
+  assert.ok(!failBranch.includes("stampViewBtn"),
+    "no stamp-card button below 100");
+  assert.ok(finish.includes("openStampModal(e.currentTarget)"),
+    "button opens the modal");
 });

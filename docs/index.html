@@ -18,8 +18,16 @@ a{color:var(--red-dark);word-break:break-all}
 
 /* ── LOVE MART flyer masthead banner ─────────── */
 .masthead{background:var(--red);color:#fff;border-bottom:5px solid var(--yellow)}
-.masthead-inner{max-width:1400px;margin:0 auto}
+.masthead-inner{max-width:1400px;margin:0 auto;position:relative}
 .masthead-banner{display:block;width:100%;height:clamp(150px,42vw,380px);object-fit:cover;object-position:50% 22%}
+/* Stamp-card entry: pill button on the right side of the masthead.
+   Bottom-right, because top-right holds the 대파도 특가 speech bubble and
+   the spokesperson's face is centre-frame; this corner only overlays the
+   scallion bag. Semi-opaque white + red seal styling, 44px tap target. */
+.stamp-open-btn{position:absolute;right:10px;bottom:10px;z-index:2;appearance:none;cursor:pointer;font:inherit;font-weight:900;font-size:15px;color:var(--red-dark);background:rgba(255,255,255,.94);border:2.5px solid var(--red);border-radius:999px;padding:9px 14px;box-shadow:0 3px 10px rgba(0,0,0,.35);display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.stamp-open-btn:active{transform:scale(.96)}
+.stamp-open-btn .stamp-count{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:14px}
+@media (max-width:560px){.stamp-open-btn{right:8px;bottom:8px;font-size:14px;padding:8px 11px}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .announce{background:var(--ink);color:var(--yellow);font-weight:800;font-size:13px;padding:4px 10px;text-align:center;letter-spacing:.02em}
 
@@ -156,6 +164,15 @@ footer{max-width:1400px;margin:0 auto;padding:4px 10px 20px}
 .redeem-btn{display:block;width:100%;appearance:none;border:0;cursor:pointer;background:var(--red);color:#fff;font:inherit;font-weight:900;font-size:16px;border-radius:8px;padding:12px;margin-top:8px;text-align:center;text-decoration:none}
 .redeem-sub{display:flex;gap:7px;margin-top:7px}
 .redeem-sub button,.redeem-sub a{flex:1;appearance:none;font:inherit;font-weight:800;font-size:14px;padding:9px;border-radius:8px;border:2px solid var(--red);background:#fff;color:var(--red-dark);cursor:pointer;text-align:center;text-decoration:none}
+.stamp-view-btn{display:inline-block;appearance:none;border:0;cursor:pointer;background:var(--red);color:#fff;font:inherit;font-weight:900;font-size:15px;border-radius:999px;padding:10px 18px;margin-top:10px;min-height:44px}
+/* Stamp card as its own item: modal opened from the masthead button. */
+body.modal-open{overflow:hidden}
+.stamp-modal-overlay{position:fixed;inset:0;z-index:50;background:rgba(34,29,22,.62);display:flex;align-items:center;justify-content:center;padding:14px}
+.stamp-modal-overlay[hidden]{display:none}
+.stamp-modal{position:relative;background:var(--paper);border:3px solid var(--red);border-radius:14px;width:100%;max-width:560px;max-height:calc(100dvh - 28px);overflow:auto;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.stamp-modal .stamp-card{margin:0}
+.stamp-modal .stamp-card h3{max-width:calc(100% - 52px)}
+.stamp-modal-close{position:absolute;top:8px;right:8px;z-index:1;appearance:none;cursor:pointer;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--red);background:#fff;color:var(--red-dark);font:inherit;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center}
 
 </style>
 </head>
@@ -166,9 +183,26 @@ footer{max-width:1400px;margin:0 auto;padding:4px 10px 20px}
     <img class="masthead-banner" src="assets/love-mart-header.jpg" width="1284" height="642"
          alt="LOVE MART 樂夫超市 DM 標頭：代言人抱著一大把大蔥比讚，대파도 특가! 오늘도 LOVE 마트!"
          fetchpriority="high" decoding="async">
+    <button type="button" class="stamp-open-btn" id="stampOpenBtn"
+            aria-haspopup="dialog" aria-controls="stampModal"
+            aria-label="開啟集點卡，目前 0/25 個章">
+      <span lang="ko">도장</span> 集點卡
+      <span class="stamp-count" id="stampBtnCount">0/25</span>
+    </button>
   </div>
   <div class="announce" id="announce">오늘의 장보기 · 每日韓國超市 DM</div>
 </header>
+
+<!-- Stamp card: standalone item, opened from the masthead button -->
+<div class="stamp-modal-overlay" id="stampModal" hidden>
+  <div class="stamp-modal" role="dialog" aria-modal="true"
+       aria-labelledby="stampModalTitle">
+    <h2 class="sr-only" id="stampModalTitle">樂夫超市集點卡</h2>
+    <button type="button" class="stamp-modal-close" id="stampModalClose"
+            aria-label="關閉集點卡">✕</button>
+    <div id="stampModalBody"></div>
+  </div>
+</div>
 
 <main>
   <!-- Daily DM (dense flyer) -->
@@ -182,7 +216,6 @@ footer{max-width:1400px;margin:0 auto;padding:4px 10px 20px}
         <select id="lessonSelect" aria-label="選擇日期教材"></select>
       </label>
     </div>
-    <div id="stampHome"></div>
     <div id="dmStatus" aria-live="polite"><p class="note">教材載入中…</p></div>
     <div id="dmSections"></div>
 
@@ -939,6 +972,15 @@ function awardStamp(stamps, productId, dateStr) {
   return { stamps: list, awarded: true, reason: "awarded", total: list.length,
     complete: list.length >= STAMP_GOAL };
 }
+function stampCount(stamps) {
+  return Math.min((stamps || []).length, STAMP_GOAL);
+}
+function stampProgressText(stamps) {
+  return stampCount(stamps) + "/" + STAMP_GOAL;
+}
+function stampButtonLabel(stamps) {
+  return "도장 集點卡 " + stampProgressText(stamps);
+}
 function redeemMessage(stamps, dateStr) {
   return "店長您好！我是 LOVE MART 樂夫超市的顧客，已經集滿 " + STAMP_GOAL +
     " 個樂夫超市章（集滿日期：" + dateStr + "），想兌換禮物，請問要怎麼領取呢？감사합니다!";
@@ -949,7 +991,7 @@ function stampSealHTML() {
 }
 function renderStampCard(stamps, todayStr) {
   const list = stamps || [];
-  const total = Math.min(list.length, STAMP_GOAL);
+  const total = stampCount(list);
   const slots = Array.from({ length: STAMP_GOAL }, (_, i) =>
     `<div class="stamp-slot">${i < total ? stampSealHTML() : (i + 1)}</div>`).join("");
   const redeem = total >= STAMP_GOAL ? `
@@ -988,8 +1030,7 @@ function renderCanonicalDetail(content, entry, manifest, base, now = new Date(),
     ${entry.imageSource ? `<p class="note">圖片來源：<a href="${esc(entry.imageSource)}" target="_blank" rel="noopener noreferrer">${esc(entry.imageSource)}</a></p>` : ""}
   </article>` +
   renderProductLessonHTML(lesson) +
-  `<div id="stampDetail"></div>
-  <section class="panel"><p class="canonical-ids">product_id ${esc(content.product_id)} · learning_content_id ${esc(content.learning_content_id)} · version ${esc(content.learning_content_version)} · ${esc(content.publication_status)}</p>${audioRefs}</section>`;
+  `<section class="panel"><p class="canonical-ids">product_id ${esc(content.product_id)} · learning_content_id ${esc(content.learning_content_id)} · version ${esc(content.learning_content_version)} · ${esc(content.publication_status)}</p>${audioRefs}</section>`;
 }
 /* THE one DM format. Complete Product DM （總 DM) and every day's Daily
    Special / promotional DM （各天促銷 DM) render through this exact path:
@@ -1068,7 +1109,7 @@ function renderDM() {
   dailySnapshot = buildDailySnapshot(lesson, registry);
   const entries = dmMode === "complete" ? completeCatalog : dailySnapshot.entries;
   $("dmSections").innerHTML = renderEntrySections(entries, currentManifest, BASE);
-  renderStampCards();
+  updateStampUI();
   document.querySelectorAll(".pcard").forEach(card =>
     card.addEventListener("click", () => openEntry({
       product_id: card.dataset.productId,
@@ -1128,11 +1169,66 @@ function loadStamps() {
 function saveStamps(stamps) {
   try { localStorage.setItem(STAMP_STORAGE_KEY, JSON.stringify(stamps)); } catch {}
 }
-function renderStampCards() {
-  const html = renderStampCard(loadStamps(), todayStr());
-  if ($("stampHome")) $("stampHome").innerHTML = html;
-  if ($("stampDetail")) $("stampDetail").innerHTML = html;
+/* The stamp card is a standalone item: the masthead button shows live
+   progress and opens the card in a modal. Nothing renders it inline. */
+function updateStampUI() {
+  const stamps = loadStamps();
+  const countEl = $("stampBtnCount");
+  if (countEl) countEl.textContent = stampProgressText(stamps);
+  const openBtn = $("stampOpenBtn");
+  if (openBtn) openBtn.setAttribute("aria-label",
+    "開啟集點卡，目前 " + stampProgressText(stamps) + " 個章");
+  const body = $("stampModalBody");
+  if (body) body.innerHTML = renderStampCard(stamps, todayStr());
   bindStampActions();
+}
+let stampModalReturnFocus = null;
+function openStampModal(opener) {
+  const modal = $("stampModal");
+  if (!modal) return;
+  updateStampUI(); // fresh progress + card every time it opens
+  stampModalReturnFocus = opener || document.activeElement;
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+  const closeBtn = $("stampModalClose");
+  if (closeBtn) closeBtn.focus();
+}
+function closeStampModal() {
+  const modal = $("stampModal");
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.classList.remove("modal-open");
+  const target = stampModalReturnFocus &&
+    document.contains(stampModalReturnFocus)
+    ? stampModalReturnFocus : $("stampOpenBtn");
+  stampModalReturnFocus = null;
+  if (target) target.focus();
+}
+function bindStampModal() {
+  const openBtn = $("stampOpenBtn"), modal = $("stampModal"),
+    closeBtn = $("stampModalClose");
+  if (openBtn) openBtn.addEventListener("click", e =>
+    openStampModal(e.currentTarget));
+  if (closeBtn) closeBtn.addEventListener("click", closeStampModal);
+  if (modal) modal.addEventListener("click", e => {
+    if (e.target === modal) closeStampModal(); // backdrop click closes
+  });
+  document.addEventListener("keydown", e => {
+    if (!modal || modal.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closeStampModal(); return; }
+    if (e.key === "Tab") { // keep focus inside the dialog
+      const focusable = [...modal.querySelectorAll(
+        'button, a[href], [tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.disabled && el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
 }
 function bindStampActions() {
   document.querySelectorAll("[data-redeem-copy]").forEach(btn =>
@@ -1150,7 +1246,9 @@ function bindStampActions() {
     btn.addEventListener("click", () => {
       if (!confirm("確定已兌換禮物，要重置集章卡重新集章嗎？")) return;
       saveStamps([]);
-      renderStampCards();
+      updateStampUI();
+      const closeBtn = $("stampModalClose");
+      if (closeBtn && !$("stampModal").hidden) closeBtn.focus();
     }));
 }
 function speakKorean(text, slow) {
@@ -1254,8 +1352,12 @@ function finishQuiz(lesson, selections, grading, onRetry) {
   } else {
     msg = `<div class="quiz-done">🎉 滿分 ${QUIZ_PASS_SCORE} 分！集章卡已集滿 ${STAMP_GOAL} 個，傳訊息給店長換禮物吧。</div>`;
   }
-  if (el) el.innerHTML = review + msg;
-  renderStampCards();
+  if (el) el.innerHTML = review + msg +
+    `<button type="button" class="stamp-view-btn" id="stampViewBtn">查看集點卡</button>`;
+  const viewBtn = $("stampViewBtn");
+  if (viewBtn) viewBtn.addEventListener("click", e =>
+    openStampModal(e.currentTarget));
+  updateStampUI();
 }
 
 function openEntry(ref) {
@@ -1280,7 +1382,7 @@ function openEntry(ref) {
       <a href="${esc(BASE + sourceEntry.markdown_url)}" target="_blank" rel="noopener noreferrer">lesson.md</a> ·
       <a href="${esc(BASE + sourceEntry.manifest_url)}" target="_blank" rel="noopener noreferrer">manifest.json</a></p></section>`;
   bindQuiz(buildProductLesson(content, entry, allContents));
-  renderStampCards();
+  updateStampUI();
   $("dmView").hidden = true;
   $("detailView").hidden = false;
   window.scrollTo(0, 0);
@@ -1308,6 +1410,8 @@ $("modeDaily").addEventListener("click", () => { dmMode = "daily"; showDM(); ren
 $("modeComplete").addEventListener("click", () => { dmMode = "complete"; showDM(); renderDM(); });
 ["q", "year", "month", "theme", "level"].forEach(id =>
   $(id).addEventListener("input", renderArchive));
+bindStampModal();
+updateStampUI(); // masthead progress is right even before lessons load
 
 (async function init() {
   try {
