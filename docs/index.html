@@ -274,12 +274,42 @@ function validatePromotion(promo, now = new Date()) {
    preserved untouched. A source that is a web page (not an image file) is
    kept as attribution only, never used as an <img> src. */
 const DIRECT_IMAGE = /\.(?:jpe?g|png|webp|gif|avif)(?:\?.*)?$/i;
+/* Display-layer AI image overrides (2026-12-18): samgyeopsal/hoppang
+   were archived with web-page image sources (rights unverified) and no
+   synced local asset, so they rendered as placeholders. AI-generated
+   product images now live in the repo and take precedence in display
+   only — the archived snapshot, its content hash and the canonical
+   learning content are untouched. */
+const AI_GENERATED_IMAGES = {
+  samgyeopsal: "assets/products/samgyeopsal.jpg",
+  hoppang: "assets/products/hoppang.jpg"
+};
+function aiImageOverride(product) {
+  if (!product) return null;
+  return AI_GENERATED_IMAGES[canonicalProductId(product)] || null;
+}
 function imageSources(product, base) {
+  const override = aiImageOverride(product);
+  if (override) return [base + override];
   const srcs = [];
   if (product && product.image) srcs.push(base + product.image);
   if (product && typeof product.imageSource === "string" && DIRECT_IMAGE.test(product.imageSource))
     srcs.push(product.imageSource);
   return srcs;
+}
+/* Attribution shown in the detail view: AI-generated images are labelled
+   as such and never linked to the unverified external page recorded in
+   the archive; a non-URL imageSource (e.g. "AI 生成示意圖") is shown as
+   plain text, a URL as a link. */
+function imageSourceHTML(product, entry) {
+  if (aiImageOverride(product))
+    return `<p class="note">圖片來源：AI 生成示意圖</p>`;
+  const src = product && product.imageSource;
+  if (!src) return "";
+  if (!/^https?:\/\//.test(src))
+    return `<p class="note">圖片來源：${esc(src)}</p>`;
+  return `<p class="note">圖片來源：<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(src)}</a>` +
+    `${entry && entry.rights_status ? `（rights_status: ${esc(entry.rights_status)}）` : ""}</p>`;
 }
 function manifestEntry(product, manifest) {
   const media = (manifest && Array.isArray(manifest.media)) ? manifest.media : [];
@@ -410,11 +440,7 @@ function renderProductDetail(lesson, product, manifest, base, now = new Date()) 
       `查證於 ${esc(m.promo.verifiedAt)}，來源：<a href="${esc(m.promo.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(m.promo.sourceUrl)}</a></p>`
     : "";
   const imageInfo =
-    `<p>${imgTag(m, "hero-img")}</p>` +
-    (product.imageSource
-      ? `<p class="note">圖片來源：<a href="${esc(product.imageSource)}" target="_blank" rel="noopener noreferrer">${esc(product.imageSource)}</a>` +
-        `${entry && entry.rights_status ? `（rights_status: ${esc(entry.rights_status)}）` : ""}</p>`
-      : "");
+    `<p>${imgTag(m, "hero-img")}</p>` + imageSourceHTML(product, entry);
   const related = (product.related || []).map(w =>
     `<li><span lang="ko">${esc(w.korean)}</span>（${esc(w.romanization)}）— ${esc(w.chinese)}${w.pronunciation ? " " + esc(w.pronunciation) : ""}</li>`).join("");
   const s = product.sentence || {};
@@ -976,6 +1002,96 @@ const PRODUCT_LESSON_LINES = {
       { speaker: "점원", speakerZh: "店員", korean: "네, 여기 있어요.", chinese: "好的，在這裡。", romanization: "ne, yeogi isseoyo" }
     ],
     dialogueNote: "겨울（冬天）便利商店熱櫃的常客；데워 드릴까요? 是店員問「要加熱嗎？」的固定句，買便當也聽得到。"
+  },
+  jip: {
+    examples: [
+      { korean: "이 집은 방이 세 개예요.", chinese: "這棟房子有三個房間。", romanization: "i jibeun bangi se gaeyeyo", note: "집 + 은（主題助詞）；방이 세 개예요 = 有三個房間。집은 連音唸 [지븐]。" },
+      { korean: "거실이 넓어요.", chinese: "客廳很寬敞。", romanization: "geosiri neolbeoyo", note: "거실 = 客廳；넓다（寬敞）→ 넓어요。거실이 連音唸 [거시리]。" },
+      { korean: "집을 사고 싶어요.", chinese: "想買房子。", romanization: "jibeul sago sipeoyo", note: "사다（買）+ -고 싶어요 = 想做某事；집을 連音唸 [지블]。" }
+    ],
+    dialogueTitle: "買房子：連房子也賣",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "집도 팔아요?", chinese: "連房子也賣嗎？", romanization: "jipdo parayo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 이 집은 거실이 넓어요.", chinese: "是的，這棟房子客廳很寬敞。", romanization: "ne, i jibeun geosiri neolbeoyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "방은 몇 개예요?", chinese: "房間有幾間？", romanization: "bangeun myeot gaeyeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "세 개예요.", chinese: "三間。", romanization: "se gaeyeyo" }
+    ],
+    dialogueNote: "數房子用量詞 채（집 한 채 = 一棟房子）；이사 是搬家，搬家公司叫 이삿짐센터。"
+  },
+  jadongcha: {
+    examples: [
+      { korean: "자동차를 운전할 수 있어요.", chinese: "我會開車。", romanization: "jadongchareul unjeonhal su isseoyo", note: "운전하다（駕駛）+ -ㄹ 수 있어요 = 能夠、會做某事。" },
+      { korean: "주차장이 어디예요?", chinese: "停車場在哪裡？", romanization: "juchajangi eodiyeyo", note: "주차장 = 停車場；어디예요? = 在哪裡？問路萬用句。" },
+      { korean: "기름을 넣어야 해요.", chinese: "要加油了。", romanization: "gireumeul neoeoya haeyo", note: "기름 = 油；넣다（放入）+ -아/어야 해요 = 必須、得做。" }
+    ],
+    dialogueTitle: "買汽車：可以試乘嗎",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "자동차도 팔아요?", chinese: "連汽車也賣嗎？", romanization: "jadongchado parayo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 시승도 할 수 있어요.", chinese: "是的，也可以試乘。", romanization: "ne, siseungdo hal su isseoyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "주차장은 어디예요?", chinese: "停車場在哪裡？", romanization: "juchajangeun eodiyeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "뒤에 있어요.", chinese: "在後面。", romanization: "dwie isseoyo" }
+    ],
+    dialogueNote: "數車輛、機器用量詞 대（자동차 한 대 = 一輛車）；口語常把 자동차 簡稱 차。"
+  },
+  naengjanggo: {
+    examples: [
+      { korean: "냉장고에 우유가 있어요.", chinese: "冰箱裡有牛奶。", romanization: "naengjanggoe uyuga isseoyo", note: "냉장고 + 에（場所助詞）+ 우유가 있어요（有牛奶）；있어요 表存在。" },
+      { korean: "얼음이 필요해요.", chinese: "需要冰塊。", romanization: "eoreumi piryohaeyo", note: "얼음 = 冰塊；필요하다（需要）→ 필요해요。얼음이 連音唸 [어르미]。" },
+      { korean: "채소를 냉장고에 보관해요.", chinese: "把蔬菜保存在冰箱裡。", romanization: "chaesoreul naengjanggoe bogwanhaeyo", note: "채소 = 蔬菜；보관하다 = 保存、保管。" }
+    ],
+    dialogueTitle: "買冰箱：放得下蔬菜嗎",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "냉장고가 커요?", chinese: "冰箱大嗎？", romanization: "naengjanggoga keoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 채소도 많이 들어가요.", chinese: "是的，蔬菜也放得下很多。", romanization: "ne, chaesodo mani deureogayo" },
+      { speaker: "손님", speakerZh: "客人", korean: "얼음도 만들 수 있어요?", chinese: "也能製冰嗎？", romanization: "eoreumdo mandeul su isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 만들 수 있어요.", chinese: "是的，可以製冰。", romanization: "ne, mandeul su isseoyo" }
+    ],
+    dialogueNote: "가전 是 가전제품（家電產品）的簡稱；크다（大）↔ 작다（小）是一組。"
+  },
+  sopa: {
+    examples: [
+      { korean: "소파에 앉으세요.", chinese: "請坐在沙發上。", romanization: "sopae anjeuseyo", note: "앉다（坐）+ -(으)세요 = 禮貌的請託；앉다 唸 [안따]。" },
+      { korean: "소파가 편해요.", chinese: "沙發很舒服。", romanization: "sopaga pyeonhaeyo", note: "편하다（舒服）→ 편해요；形容家具、椅子都好用。" },
+      { korean: "쿠션이 부드러워요.", chinese: "靠墊很柔軟。", romanization: "kusyeoni budeureowoyo", note: "쿠션 = 靠墊；부드럽다（柔軟）→ 부드러워요（ㅂ 不規則變化）。" }
+    ],
+    dialogueTitle: "買沙發：坐坐看",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "소파에 앉아 봐도 돼요?", chinese: "可以坐在沙發上試試看嗎？", romanization: "sopae anja bwado dwaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 편하게 앉으세요.", chinese: "可以，請舒服地坐。", romanization: "ne, pyeonhage anjeuseyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "정말 편해요!", chinese: "真的很舒服！", romanization: "jeongmal pyeonhaeyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "쿠션도 같이 드릴게요.", chinese: "靠墊也一起給您。", romanization: "kusyeondo gachi deurilgeyo" }
+    ],
+    dialogueNote: "-아/어 봐도 돼요? = 可以試試看嗎？試穿、試吃、試坐都用這一句。"
+  },
+  undonghwa: {
+    examples: [
+      { korean: "운동화를 신고 달려요.", chinese: "穿著運動鞋跑步。", romanization: "undonghwareul singo dallyeoyo", note: "신다（穿鞋）+ -고 表先後順序；달리다（跑步）→ 달려요。" },
+      { korean: "크기가 맞아요?", chinese: "尺寸合嗎？", romanization: "keugiga majayo", note: "크기 = 尺寸、大小；맞다 = 合適、合身。" },
+      { korean: "가벼워서 편해요.", chinese: "輕便又舒服。", romanization: "gabyeowoseo pyeonhaeyo", note: "가볍다（輕）+ -아서（因為）→ 가벼워서；편해요 = 舒服。" }
+    ],
+    dialogueTitle: "買運動鞋：穿幾號",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "운동화 있어요?", chinese: "有運動鞋嗎？", romanization: "undonghwa isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 크기가 어떻게 되세요?", chinese: "有，您穿幾號？", romanization: "ne, keugiga eotteoke doeseyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "이백육십이에요.", chinese: "260（mm）。", romanization: "ibaengnyuksibieyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "신어 보세요.", chinese: "請試穿。", romanization: "sineo boseyo" }
+    ],
+    dialogueNote: "數鞋子用量詞 켤레（一雙）；韓國鞋號用 mm，260 就是 이백육십。"
+  },
+  jajeongeo: {
+    examples: [
+      { korean: "자전거를 타고 공원에 가요.", chinese: "騎自行車去公園。", romanization: "jajeongeoreul tago gongwone gayo", note: "타다（騎、搭）+ -고 表交通方式；공원 + 에 = 到公園。" },
+      { korean: "헬멧을 꼭 쓰세요.", chinese: "一定要戴安全帽。", romanization: "helmeteul kkok sseuseyo", note: "헬멧 = 安全帽；꼭 = 一定、務必；쓰다 = 戴（帽子）。" },
+      { korean: "바퀴가 커요.", chinese: "輪子很大。", romanization: "bakwiga keoyo", note: "바퀴 = 輪子；크다（大）→ 커요。" }
+    ],
+    dialogueTitle: "買自行車：可以騎騎看",
+    dialogue: [
+      { speaker: "손님", speakerZh: "客人", korean: "자전거도 팔아요?", chinese: "連自行車也賣嗎？", romanization: "jajeongeodo parayo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 타 봐도 돼요.", chinese: "是的，可以騎騎看。", romanization: "ne, ta bwado dwaeyo" },
+      { speaker: "손님", speakerZh: "客人", korean: "헬멧도 있어요?", chinese: "也有安全帽嗎？", romanization: "helmetdo isseoyo" },
+      { speaker: "점원", speakerZh: "店員", korean: "네, 같이 드릴게요.", chinese: "有，一起給您。", romanization: "ne, gachi deurilgeyo" }
+    ],
+    dialogueNote: "타다 騎自行車、搭公車都用；數自行車和汽車一樣用量詞 대。"
   }
 };
 /* Quiz rules (2026-12-18 user spec): exactly 10 questions, 10 points
@@ -1265,7 +1381,7 @@ function renderCanonicalDetail(content, entry, manifest, base, now = new Date(),
     <p><span class="price-big">${esc(price)}원</span> <span class="note">${esc(entry.unit)}</span></p>
     <p>${esc(content.description || "")}</p>
     <p>${imgTag(m, "hero-img")}</p>
-    ${entry.imageSource ? `<p class="note">圖片來源：<a href="${esc(entry.imageSource)}" target="_blank" rel="noopener noreferrer">${esc(entry.imageSource)}</a></p>` : ""}
+    ${imageSourceHTML(entry, null)}
   </article>` +
   renderProductLessonHTML(lesson) +
   `<section class="panel"><p class="canonical-ids">product_id ${esc(content.product_id)} · learning_content_id ${esc(content.learning_content_id)} · version ${esc(content.learning_content_version)} · ${esc(content.publication_status)}</p>${audioRefs}</section>`;

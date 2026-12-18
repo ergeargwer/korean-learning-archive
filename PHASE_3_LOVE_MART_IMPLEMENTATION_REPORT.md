@@ -377,3 +377,49 @@ lessons) so future edition lessons do not break them.
 NOT VERIFIED: in-browser clicking (edition selector, fallback banner)
 and 390/768/1440px layout (no browser in this environment); the first
 real edition publishes 2026-12-21 per the runbook.
+
+### Catalog expansion: backfilled images + six new product types (2026-12-18)
+
+User spec: 「更新缺漏圖片的商品，在總dm中新增各類型商品共六種（另外一提，
+這這超商什麼都賣，房子車子不受限）」. Before the first biweekly edition
+(2026-12-21), the Complete DM fallback catalog grows 3 → 9 products.
+
+- Backfilled images: `samgyeopsal`（五花肉） and `hoppang`（紅豆蒸包子）
+  were archived with web-page image sources (rights unverified) and no
+  synced local asset, so they rendered as placeholders. AI-generated
+  product images now live at `assets/products/samgyeopsal.jpg` /
+  `hoppang.jpg` (800px JPEG) and take precedence through a display-layer
+  override (`AI_GENERATED_IMAGES` in the viewer). The archived
+  2026-12-17 snapshot, its content hash and canonical content/versions
+  are untouched (SHA-256 verified); detail pages label these
+  「圖片來源：AI 生成示意圖」 and no longer link the unverified pages.
+- Six new product types in a new archived lesson
+  `lessons/2026/12/2026-12-18/` (`love-mart-everything-01`,
+  무엇이든 팔아요 · 什麼都賣）: 집 房子 (주거/住宅， 1채,
+  350,000,000원), 자동차 汽車 (자동차/汽車， 1대, 29,900,000원),
+  냉장고 冰箱 (가전/家電， 1대, 1,290,000원), 소파 沙發 (가구/家具，
+  1개, 590,000원), 운동화 運動鞋 (패션/服飾， 1켤레, 89,000원),
+  자전거 自行車 (레저/休閒運動， 1대, 349,000원). All prices are
+  教學示範價. Each has full canonical content (romanization,
+  pronunciation, description, 3 related words, practical sentence +
+  grammar + scenario), curated examples/dialogue in
+  `PRODUCT_LESSON_LINES`, the fixed 10-question quiz / Korean speech /
+  100-point stamp flow, and its own AI-generated product image in
+  `assets/products/`. Index, vocabulary index (ids 14–37) and canonical
+  index (9 products) regenerated; existing product versions unchanged.
+- Daily Special DM source is now the newest lesson; it still rotates
+  exactly 3 picks per day, never all 6/9. Edition validation unchanged
+  (25–30, anchor Mondays; `build-edition` still rejects this lesson).
+- `BIWEEKLY_DM_RUNBOOK.md` selection principle updated: 樂夫超市什麼都賣 —
+  edition selection is not food-limited (housing, cars, appliances,
+  furniture, fashion, leisure all allowed; prices stay 教學示範價）.
+
+Evidence: `node --test tests/*.test.mjs` → **59/59 PASS** (5 new
+catalog-expansion tests: 9-product fallback + six distinct categories +
+banner count, repo images exist and render as `<img>` not placeholder,
+per-product curated lesson + exactly-10 quiz with unique options/answers,
+daily ≤3 rotation, archived snapshot SHA unchanged + 9-product edition
+rejected; 2 viewer image/attribution tests updated for the AI override).
+NOT VERIFIED: in-browser viewing of the 9 cards/images and
+390/768/1440px layout (no browser in this environment); images were
+visually checked as files (subject correct, no text/brands/people).

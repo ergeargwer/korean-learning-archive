@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "kind": "canonical-learning-content-index",
-  "product_count": 3,
+  "product_count": 9,
   "products": [
     {
       "product_id": "gamgyul",
@@ -375,6 +375,698 @@
       ]
     },
     {
+      "product_id": "jadongcha",
+      "learning_content_id": "lc-jadongcha",
+      "current_version": "1.0.0+f533dbea892a",
+      "versions": {
+        "1.0.0+f533dbea892a": {
+          "product_id": "jadongcha",
+          "learning_content_id": "lc-jadongcha",
+          "korean": "자동차",
+          "romanization": "jadongcha",
+          "chinese_traditional": "汽車",
+          "description": "房子旁邊停著汽車，樂夫超市一站買齊。數車輛和機器用量詞 대，一輛車是 자동차 한 대。",
+          "pronunciation_notes": [
+            {
+              "text": "자동차",
+              "audio": null,
+              "note": "자동차 [자동차]，자-동-차 三個音節分明唸，唸 jadongcha"
+            },
+            {
+              "text": "자동차를 운전할 수 있어요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 18,
+              "vocab_key": "jadongcha",
+              "korean": "자동차",
+              "chinese_traditional": "汽車",
+              "romanization": "jadongcha",
+              "pronunciation": "자동차 [자동차]，자-동-차 三個音節分明唸，唸 jadongcha",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "자동차",
+              "example_korean": "자동차를 운전할 수 있어요.",
+              "example_chinese": "我會開車。",
+              "grammar_notes": "자동차 + 를（受詞助詞）+ 운전할 수 있어요（운전하다 + -ㄹ 수 있어요 = 能夠、會做某事）。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 19,
+              "vocab_key": "unjeon",
+              "korean": "운전",
+              "chinese_traditional": "駕駛",
+              "romanization": "unjeon",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "자동차",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 20,
+              "vocab_key": "juchajang",
+              "korean": "주차장",
+              "chinese_traditional": "停車場",
+              "romanization": "juchajang",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "자동차",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 21,
+              "vocab_key": "gireum",
+              "korean": "기름",
+              "chinese_traditional": "油（汽油）",
+              "romanization": "gireum",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "자동차",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "운전",
+              "chinese": "駕駛",
+              "romanization": "unjeon"
+            },
+            {
+              "korean": "주차장",
+              "chinese": "停車場",
+              "romanization": "juchajang"
+            },
+            {
+              "korean": "기름",
+              "chinese": "油（汽油）",
+              "romanization": "gireum"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "무엇이든 팔아요",
+              "titleZh": "什麼都賣：房子車子都有",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "집이랑 자동차도 팔아요?",
+                  "chinese": "連房子和汽車也賣嗎？",
+                  "romanization": "jibirang jadongchado parayo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 무엇이든 팔아요!",
+                  "chinese": "是的，什麼都賣！",
+                  "romanization": "ne, mueosideun parayo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "냉장고 얼마예요?",
+                  "chinese": "冰箱多少錢？",
+                  "romanization": "naengjanggo eolmayeyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "백이십구만 원이에요.",
+                  "chinese": "129 萬韓元。",
+                  "romanization": "baegisipguman wonieyo"
+                }
+              ],
+              "note": "무엇이든 = 無論什麼；-이랑 = 和、跟（口語）；도 = 也。韓文大額數字以 만（萬）為單位，1,290,000 唸 백이십구만（129 萬）。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "자동차를 운전할 수 있어요.",
+              "chinese": "我會開車。",
+              "romanization": "jadongchareul unjeonhal su isseoyo",
+              "grammar": "자동차 + 를（受詞助詞）+ 운전할 수 있어요（운전하다 + -ㄹ 수 있어요 = 能夠、會做某事）。",
+              "scenario": "被問會不會開車、或租車時說明駕駛能力就這樣說。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "jadongcha",
+              "sentence_korean": "자동차를 운전할 수 있어요.",
+              "grammar": "자동차 + 를（受詞助詞）+ 운전할 수 있어요（운전하다 + -ㄹ 수 있어요 = 能夠、會做某事）。",
+              "scenario": "被問會不會開車、或租車時說明駕駛能力就這樣說。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-everything-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+f533dbea892a"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-everything-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "product_id": "jajeongeo",
+      "learning_content_id": "lc-jajeongeo",
+      "current_version": "1.0.0+fdc883d76ef5",
+      "versions": {
+        "1.0.0+fdc883d76ef5": {
+          "product_id": "jajeongeo",
+          "learning_content_id": "lc-jajeongeo",
+          "korean": "자전거",
+          "romanization": "jajeongeo",
+          "chinese_traditional": "自行車",
+          "description": "休閒運動區的自行車，騎去公園剛剛好。騎自行車、搭公車都用動詞 타다。",
+          "pronunciation_notes": [
+            {
+              "text": "자전거",
+              "audio": null,
+              "note": "자전거 [자전거]，거 的 ㅓ 是「eo」音，唸 jajeongeo"
+            },
+            {
+              "text": "자전거를 타고 공원에 가요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 34,
+              "vocab_key": "jajeongeo",
+              "korean": "자전거",
+              "chinese_traditional": "自行車",
+              "romanization": "jajeongeo",
+              "pronunciation": "자전거 [자전거]，거 的 ㅓ 是「eo」音，唸 jajeongeo",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "레저",
+              "example_korean": "자전거를 타고 공원에 가요.",
+              "example_chinese": "騎自行車去公園。",
+              "grammar_notes": "자전거 + 를 + 타고（타다 + -고，表交通方式）+ 공원에 가요（去公園）。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 35,
+              "vocab_key": "tada",
+              "korean": "타다",
+              "chinese_traditional": "騎、搭",
+              "romanization": "tada",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "동사",
+              "category": "레저",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 36,
+              "vocab_key": "bakwi",
+              "korean": "바퀴",
+              "chinese_traditional": "輪子",
+              "romanization": "bakwi",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "레저",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 37,
+              "vocab_key": "helmet",
+              "korean": "헬멧",
+              "chinese_traditional": "安全帽",
+              "romanization": "helmet",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "레저",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "타다",
+              "chinese": "騎、搭",
+              "romanization": "tada"
+            },
+            {
+              "korean": "바퀴",
+              "chinese": "輪子",
+              "romanization": "bakwi"
+            },
+            {
+              "korean": "헬멧",
+              "chinese": "安全帽",
+              "romanization": "helmet"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "무엇이든 팔아요",
+              "titleZh": "什麼都賣：房子車子都有",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "집이랑 자동차도 팔아요?",
+                  "chinese": "連房子和汽車也賣嗎？",
+                  "romanization": "jibirang jadongchado parayo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 무엇이든 팔아요!",
+                  "chinese": "是的，什麼都賣！",
+                  "romanization": "ne, mueosideun parayo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "냉장고 얼마예요?",
+                  "chinese": "冰箱多少錢？",
+                  "romanization": "naengjanggo eolmayeyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "백이십구만 원이에요.",
+                  "chinese": "129 萬韓元。",
+                  "romanization": "baegisipguman wonieyo"
+                }
+              ],
+              "note": "무엇이든 = 無論什麼；-이랑 = 和、跟（口語）；도 = 也。韓文大額數字以 만（萬）為單位，1,290,000 唸 백이십구만（129 萬）。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "자전거를 타고 공원에 가요.",
+              "chinese": "騎自行車去公園。",
+              "romanization": "jajeongeoreul tago gongwone gayo",
+              "grammar": "자전거 + 를 + 타고（타다 + -고，表交通方式）+ 공원에 가요（去公園）。",
+              "scenario": "說明怎麼去某個地方、交通方式時就這樣說。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "jajeongeo",
+              "sentence_korean": "자전거를 타고 공원에 가요.",
+              "grammar": "자전거 + 를 + 타고（타다 + -고，表交通方式）+ 공원에 가요（去公園）。",
+              "scenario": "說明怎麼去某個地方、交通方式時就這樣說。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-everything-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+fdc883d76ef5"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-everything-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "product_id": "jip",
+      "learning_content_id": "lc-jip",
+      "current_version": "1.0.0+880a7a7489cc",
+      "versions": {
+        "1.0.0+880a7a7489cc": {
+          "product_id": "jip",
+          "learning_content_id": "lc-jip",
+          "korean": "집",
+          "romanization": "jip",
+          "chinese_traditional": "房子",
+          "description": "樂夫超市什麼都賣，連房子也上架！數房子用量詞 채，一棟房子是 집 한 채。",
+          "pronunciation_notes": [
+            {
+              "text": "집",
+              "audio": null,
+              "note": "집 [집]，收音 ㅂ 只收口不送氣；接母音時連音，집은 唸 [지븐]"
+            },
+            {
+              "text": "이 집은 방이 세 개예요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 14,
+              "vocab_key": "jip",
+              "korean": "집",
+              "chinese_traditional": "房子",
+              "romanization": "jip",
+              "pronunciation": "집 [집]，收音 ㅂ 只收口不送氣；接母音時連音，집은 唸 [지븐]",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "주거",
+              "example_korean": "이 집은 방이 세 개예요.",
+              "example_chinese": "這棟房子有三個房間。",
+              "grammar_notes": "집 + 은（主題助詞，字尾有收音用 은）+ 방이 세 개예요（有三個房間）；세 개 = 三個。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 15,
+              "vocab_key": "bang",
+              "korean": "방",
+              "chinese_traditional": "房間",
+              "romanization": "bang",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "주거",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 16,
+              "vocab_key": "geosil",
+              "korean": "거실",
+              "chinese_traditional": "客廳",
+              "romanization": "geosil",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "주거",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 17,
+              "vocab_key": "isa",
+              "korean": "이사",
+              "chinese_traditional": "搬家",
+              "romanization": "isa",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "주거",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "방",
+              "chinese": "房間",
+              "romanization": "bang"
+            },
+            {
+              "korean": "거실",
+              "chinese": "客廳",
+              "romanization": "geosil"
+            },
+            {
+              "korean": "이사",
+              "chinese": "搬家",
+              "romanization": "isa"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "무엇이든 팔아요",
+              "titleZh": "什麼都賣：房子車子都有",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "집이랑 자동차도 팔아요?",
+                  "chinese": "連房子和汽車也賣嗎？",
+                  "romanization": "jibirang jadongchado parayo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 무엇이든 팔아요!",
+                  "chinese": "是的，什麼都賣！",
+                  "romanization": "ne, mueosideun parayo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "냉장고 얼마예요?",
+                  "chinese": "冰箱多少錢？",
+                  "romanization": "naengjanggo eolmayeyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "백이십구만 원이에요.",
+                  "chinese": "129 萬韓元。",
+                  "romanization": "baegisipguman wonieyo"
+                }
+              ],
+              "note": "무엇이든 = 無論什麼；-이랑 = 和、跟（口語）；도 = 也。韓文大額數字以 만（萬）為單位，1,290,000 唸 백이십구만（129 萬）。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "이 집은 방이 세 개예요.",
+              "chinese": "這棟房子有三個房間。",
+              "romanization": "i jibeun bangi se gaeyeyo",
+              "grammar": "집 + 은（主題助詞，字尾有收音用 은）+ 방이 세 개예요（有三個房間）；세 개 = 三個。",
+              "scenario": "看房或介紹住家時，說明房間數就這樣說。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "jip",
+              "sentence_korean": "이 집은 방이 세 개예요.",
+              "grammar": "집 + 은（主題助詞，字尾有收音用 은）+ 방이 세 개예요（有三個房間）；세 개 = 三個。",
+              "scenario": "看房或介紹住家時，說明房間數就這樣說。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-everything-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+880a7a7489cc"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-everything-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "product_id": "naengjanggo",
+      "learning_content_id": "lc-naengjanggo",
+      "current_version": "1.0.0+2301e19b1a29",
+      "versions": {
+        "1.0.0+2301e19b1a29": {
+          "product_id": "naengjanggo",
+          "learning_content_id": "lc-naengjanggo",
+          "korean": "냉장고",
+          "romanization": "naengjanggo",
+          "chinese_traditional": "冰箱",
+          "description": "家電區的冰箱，蔬菜、牛奶都保鮮。가전 是 가전제품（家電產品）的簡稱。",
+          "pronunciation_notes": [
+            {
+              "text": "냉장고",
+              "audio": null,
+              "note": "냉장고 [냉장고]，냉 的 ㅐ 是「ae」音，唸 naengjanggo"
+            },
+            {
+              "text": "냉장고에 우유가 있어요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 22,
+              "vocab_key": "naengjanggo",
+              "korean": "냉장고",
+              "chinese_traditional": "冰箱",
+              "romanization": "naengjanggo",
+              "pronunciation": "냉장고 [냉장고]，냉 的 ㅐ 是「ae」音，唸 naengjanggo",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "가전",
+              "example_korean": "냉장고에 우유가 있어요.",
+              "example_chinese": "冰箱裡有牛奶。",
+              "grammar_notes": "냉장고 + 에（場所助詞）+ 우유가 있어요（有牛奶）；있어요 表存在。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 23,
+              "vocab_key": "eoreum",
+              "korean": "얼음",
+              "chinese_traditional": "冰塊",
+              "romanization": "eoreum",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "가전",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 24,
+              "vocab_key": "chaeso",
+              "korean": "채소",
+              "chinese_traditional": "蔬菜",
+              "romanization": "chaeso",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "가전",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 25,
+              "vocab_key": "bogwanhada",
+              "korean": "보관하다",
+              "chinese_traditional": "保存",
+              "romanization": "bogwanhada",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "동사",
+              "category": "가전",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "얼음",
+              "chinese": "冰塊",
+              "romanization": "eoreum"
+            },
+            {
+              "korean": "채소",
+              "chinese": "蔬菜",
+              "romanization": "chaeso"
+            },
+            {
+              "korean": "보관하다",
+              "chinese": "保存",
+              "romanization": "bogwanhada"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "무엇이든 팔아요",
+              "titleZh": "什麼都賣：房子車子都有",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "집이랑 자동차도 팔아요?",
+                  "chinese": "連房子和汽車也賣嗎？",
+                  "romanization": "jibirang jadongchado parayo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 무엇이든 팔아요!",
+                  "chinese": "是的，什麼都賣！",
+                  "romanization": "ne, mueosideun parayo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "냉장고 얼마예요?",
+                  "chinese": "冰箱多少錢？",
+                  "romanization": "naengjanggo eolmayeyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "백이십구만 원이에요.",
+                  "chinese": "129 萬韓元。",
+                  "romanization": "baegisipguman wonieyo"
+                }
+              ],
+              "note": "무엇이든 = 無論什麼；-이랑 = 和、跟（口語）；도 = 也。韓文大額數字以 만（萬）為單位，1,290,000 唸 백이십구만（129 萬）。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "냉장고에 우유가 있어요.",
+              "chinese": "冰箱裡有牛奶。",
+              "romanization": "naengjanggoe uyuga isseoyo",
+              "grammar": "냉장고 + 에（場所助詞）+ 우유가 있어요（有牛奶）；있어요 表存在。",
+              "scenario": "在家找東西、確認冰箱裡有什麼時就這樣說。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "naengjanggo",
+              "sentence_korean": "냉장고에 우유가 있어요.",
+              "grammar": "냉장고 + 에（場所助詞）+ 우유가 있어요（有牛奶）；있어요 表存在。",
+              "scenario": "在家找東西、確認冰箱裡有什麼時就這樣說。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-everything-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+2301e19b1a29"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-everything-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
       "product_id": "samgyeopsal",
       "learning_content_id": "lc-samgyeopsal",
       "current_version": "1.0.0+5a3e1e28990d",
@@ -556,6 +1248,354 @@
         {
           "lesson_id": "sample-winter-01",
           "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "product_id": "sopa",
+      "learning_content_id": "lc-sopa",
+      "current_version": "1.0.0+7059f325ac7a",
+      "versions": {
+        "1.0.0+7059f325ac7a": {
+          "product_id": "sopa",
+          "learning_content_id": "lc-sopa",
+          "korean": "소파",
+          "romanization": "sopa",
+          "chinese_traditional": "沙發",
+          "description": "家具區的沙發，坐下去就不想起來。가구 是家具的總稱，沙發、桌子、椅子都算。",
+          "pronunciation_notes": [
+            {
+              "text": "소파",
+              "audio": null,
+              "note": "소파 [소파]，파 的 ㅍ 是送氣音 p，唸 sopa"
+            },
+            {
+              "text": "소파에 앉으세요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 26,
+              "vocab_key": "sopa",
+              "korean": "소파",
+              "chinese_traditional": "沙發",
+              "romanization": "sopa",
+              "pronunciation": "소파 [소파]，파 的 ㅍ 是送氣音 p，唸 sopa",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "가구",
+              "example_korean": "소파에 앉으세요.",
+              "example_chinese": "請坐在沙發上。",
+              "grammar_notes": "소파 + 에（場所）+ 앉으세요（앉다 + -(으)세요，禮貌的請託/命令形）。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 27,
+              "vocab_key": "kusyeon",
+              "korean": "쿠션",
+              "chinese_traditional": "靠墊",
+              "romanization": "kusyeon",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "가구",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 28,
+              "vocab_key": "antta",
+              "korean": "앉다",
+              "chinese_traditional": "坐",
+              "romanization": "antta",
+              "pronunciation": "[안따]",
+              "pronunciation_audio": null,
+              "part_of_speech": "동사",
+              "category": "가구",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 29,
+              "vocab_key": "pyeonhada",
+              "korean": "편하다",
+              "chinese_traditional": "舒服",
+              "romanization": "pyeonhada",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "형용사",
+              "category": "가구",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "쿠션",
+              "chinese": "靠墊",
+              "romanization": "kusyeon"
+            },
+            {
+              "korean": "앉다",
+              "chinese": "坐",
+              "romanization": "antta",
+              "pronunciation": "[안따]"
+            },
+            {
+              "korean": "편하다",
+              "chinese": "舒服",
+              "romanization": "pyeonhada"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "무엇이든 팔아요",
+              "titleZh": "什麼都賣：房子車子都有",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "집이랑 자동차도 팔아요?",
+                  "chinese": "連房子和汽車也賣嗎？",
+                  "romanization": "jibirang jadongchado parayo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 무엇이든 팔아요!",
+                  "chinese": "是的，什麼都賣！",
+                  "romanization": "ne, mueosideun parayo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "냉장고 얼마예요?",
+                  "chinese": "冰箱多少錢？",
+                  "romanization": "naengjanggo eolmayeyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "백이십구만 원이에요.",
+                  "chinese": "129 萬韓元。",
+                  "romanization": "baegisipguman wonieyo"
+                }
+              ],
+              "note": "무엇이든 = 無論什麼；-이랑 = 和、跟（口語）；도 = 也。韓文大額數字以 만（萬）為單位，1,290,000 唸 백이십구만（129 萬）。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "소파에 앉으세요.",
+              "chinese": "請坐在沙發上。",
+              "romanization": "sopae anjeuseyo",
+              "grammar": "소파 + 에（場所）+ 앉으세요（앉다 + -(으)세요，禮貌的請託/命令形）。",
+              "scenario": "招呼客人坐下休息時就這樣說。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "sopa",
+              "sentence_korean": "소파에 앉으세요.",
+              "grammar": "소파 + 에（場所）+ 앉으세요（앉다 + -(으)세요，禮貌的請託/命令形）。",
+              "scenario": "招呼客人坐下休息時就這樣說。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-everything-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+7059f325ac7a"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-everything-01",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "product_id": "undonghwa",
+      "learning_content_id": "lc-undonghwa",
+      "current_version": "1.0.0+374c03c9a43c",
+      "versions": {
+        "1.0.0+374c03c9a43c": {
+          "product_id": "undonghwa",
+          "learning_content_id": "lc-undonghwa",
+          "korean": "운동화",
+          "romanization": "undonghwa",
+          "chinese_traditional": "運動鞋",
+          "description": "服飾區的運動鞋，輕便好跑。數鞋子用量詞 켤레，一雙是 운동화 한 켤레。",
+          "pronunciation_notes": [
+            {
+              "text": "운동화",
+              "audio": null,
+              "note": "운동화 [운동화]，화 的 ㅘ 是「wa」音，唸 undonghwa"
+            },
+            {
+              "text": "운동화를 신고 달려요.",
+              "audio": null,
+              "note": null
+            }
+          ],
+          "related_vocabulary": [
+            {
+              "vocabulary_id": 30,
+              "vocab_key": "undonghwa",
+              "korean": "운동화",
+              "chinese_traditional": "運動鞋",
+              "romanization": "undonghwa",
+              "pronunciation": "운동화 [운동화]，화 的 ㅘ 是「wa」音，唸 undonghwa",
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "패션",
+              "example_korean": "운동화를 신고 달려요.",
+              "example_chinese": "穿著運動鞋跑步。",
+              "grammar_notes": "운동화 + 를 + 신고（신다 + -고，表先做前一動作再做後一動作）+ 달려요（달리다 禮貌形）。",
+              "role": "product"
+            },
+            {
+              "vocabulary_id": 31,
+              "vocab_key": "sinda",
+              "korean": "신다",
+              "chinese_traditional": "穿（鞋）",
+              "romanization": "sinda",
+              "pronunciation": "[신따]",
+              "pronunciation_audio": null,
+              "part_of_speech": "동사",
+              "category": "패션",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 32,
+              "vocab_key": "keugi",
+              "korean": "크기",
+              "chinese_traditional": "尺寸",
+              "romanization": "keugi",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "명사",
+              "category": "패션",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            },
+            {
+              "vocabulary_id": 33,
+              "vocab_key": "dallida",
+              "korean": "달리다",
+              "chinese_traditional": "跑步",
+              "romanization": "dallida",
+              "pronunciation": null,
+              "pronunciation_audio": null,
+              "part_of_speech": "동사",
+              "category": "패션",
+              "example_korean": null,
+              "example_chinese": null,
+              "grammar_notes": null,
+              "role": "related"
+            }
+          ],
+          "related_words": [
+            {
+              "korean": "신다",
+              "chinese": "穿（鞋）",
+              "romanization": "sinda",
+              "pronunciation": "[신따]"
+            },
+            {
+              "korean": "크기",
+              "chinese": "尺寸",
+              "romanization": "keugi"
+            },
+            {
+              "korean": "달리다",
+              "chinese": "跑步",
+              "romanization": "dallida"
+            }
+          ],
+          "conversations": [
+            {
+              "titleKo": "무엇이든 팔아요",
+              "titleZh": "什麼都賣：房子車子都有",
+              "lines": [
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "집이랑 자동차도 팔아요?",
+                  "chinese": "連房子和汽車也賣嗎？",
+                  "romanization": "jibirang jadongchado parayo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "네, 무엇이든 팔아요!",
+                  "chinese": "是的，什麼都賣！",
+                  "romanization": "ne, mueosideun parayo"
+                },
+                {
+                  "speaker": "손님",
+                  "speakerZh": "客人",
+                  "korean": "냉장고 얼마예요?",
+                  "chinese": "冰箱多少錢？",
+                  "romanization": "naengjanggo eolmayeyo"
+                },
+                {
+                  "speaker": "점원",
+                  "speakerZh": "店員",
+                  "korean": "백이십구만 원이에요.",
+                  "chinese": "129 萬韓元。",
+                  "romanization": "baegisipguman wonieyo"
+                }
+              ],
+              "note": "무엇이든 = 無論什麼；-이랑 = 和、跟（口語）；도 = 也。韓文大額數字以 만（萬）為單位，1,290,000 唸 백이십구만（129 萬）。"
+            }
+          ],
+          "example_sentences": [
+            {
+              "korean": "운동화를 신고 달려요.",
+              "chinese": "穿著運動鞋跑步。",
+              "romanization": "undonghwareul singo dallyeoyo",
+              "grammar": "운동화 + 를 + 신고（신다 + -고，表先做前一動作再做後一動作）+ 달려요（달리다 禮貌形）。",
+              "scenario": "說自己運動、跑步的習慣時就這樣說。",
+              "audio": null
+            }
+          ],
+          "grammar": [
+            {
+              "product_id": "undonghwa",
+              "sentence_korean": "운동화를 신고 달려요.",
+              "grammar": "운동화 + 를 + 신고（신다 + -고，表先做前一動作再做後一動作）+ 달려요（달리다 禮貌形）。",
+              "scenario": "說自己運動、跑步的習慣時就這樣說。"
+            }
+          ],
+          "audio_references": [],
+          "level": "beginner",
+          "publication_status": "published",
+          "source_lesson_id": "love-mart-everything-01",
+          "source_lesson_date": "2026-12-18",
+          "learning_content_version": "1.0.0+374c03c9a43c"
+        }
+      },
+      "source_lessons": [
+        {
+          "lesson_id": "love-mart-everything-01",
+          "date": "2026-12-18"
         }
       ]
     }

@@ -1,0 +1,88 @@
+{
+  "lesson_id": "love-mart-everything-01",
+  "lesson_date": "2026-12-18",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "content_hash": "dd362e25d778ea25dabba48d562e139c1743339ce99d503289207dc8300fa17d",
+  "created_at": "2026-12-18T07:13:00.000Z",
+  "files": [
+    {
+      "path": "lessons/2026/12/2026-12-18/lesson.json",
+      "mime_type": "application/json",
+      "size_bytes": 27064,
+      "sha256": "f4be3f3b45201dd3c77cd1ef237ba8c0b4edeedbb176c3a4c1cee9ad1e6c7f47",
+      "purpose": "lesson_snapshot"
+    },
+    {
+      "path": "lessons/2026/12/2026-12-18/lesson.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 7241,
+      "sha256": "b44b36bca0b559c5c54f5c2e33c42e31a306c9ff9dbe94c559cae11e2cfc39fd",
+      "purpose": "lesson_markdown"
+    }
+  ],
+  "media": [
+    {
+      "path": "assets/products/jip.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 150652,
+      "sha256": "6d38b524f2fe829b62a3eff5ee36c8d432a54bc29a8d5a9df360a410efc8cecc",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/jadongcha.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 91962,
+      "sha256": "64789bef36c9f7d61311df95a8dca259e1b92faa9c216389bdca0c7f33a745e2",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/naengjanggo.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 57308,
+      "sha256": "2736fc201dbbed41c8a8955bba5b9d399b2aefacad5a114a3f9478a53e136c2b",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/sopa.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 85444,
+      "sha256": "e5e1a0c3f2320db38b2be2ea5de3a30090e245c0e6a82920a7c9c6fb58a276a9",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/undonghwa.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 56592,
+      "sha256": "25a7d4f8931a445ce18d1f35b3d343d1243d045baa0c6ad53db883a637f5f26c",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/jajeongeo.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 74985,
+      "sha256": "710de7ec9493516c65c8f030e6ac95c6bed7840202ba922bfcc02d5a79916ced",
+      "purpose": "product_image",
+      "source": "AI generated illustration (media.image_gen, 2026-12-18)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    }
+  ],
+  "warnings": [],
+  "media_total_bytes": 516943
+}

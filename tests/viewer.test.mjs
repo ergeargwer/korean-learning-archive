@@ -72,16 +72,21 @@ test("product images are not blocked by unverified rights_status", () => {
     assert.equal(api.manifestEntry(p, manifest).rights_status, "unverified", p.id);
     const card = api.renderCard(p, manifest, BASE, NOW);
     assert.ok(card.includes("<img"), "img rendered despite unverified: " + p.id);
-    assert.ok(card.includes(BASE + p.image), "archived local asset first: " + p.id);
     assert.ok(card.includes(p.imageAlt), "alt text: " + p.id);
     assert.ok(card.includes("onerror"), "fallback chain wired: " + p.id);
   }
   // direct image source joins the fallback chain; web-page source does not
   const gamgyul = lesson.products.find(p => p.id === "gamgyul");
   assert.deepEqual([...api.imageSources(gamgyul, BASE)], [BASE + gamgyul.image, gamgyul.imageSource]);
+  // 2026-12-18: samgyeopsal/hoppang display AI-generated repo images
+  // (display-layer override); the archived snapshot fields are untouched
+  // and the unverified web-page source is never used as img src.
   for (const id of ["samgyeopsal", "hoppang"]) {
     const p = lesson.products.find(x => x.id === id);
-    assert.deepEqual([...api.imageSources(p, BASE)], [BASE + p.image], id);
+    assert.deepEqual([...api.imageSources(p, BASE)],
+      [BASE + "assets/products/" + id + ".jpg"], id);
+    assert.ok(api.renderCard(p, manifest, BASE, NOW)
+      .includes(BASE + "assets/products/" + id + ".jpg"), "AI image on card: " + id);
     assert.ok(!api.renderCard(p, manifest, BASE, NOW).includes(p.imageSource),
       "web-page source not used as img src: " + id);
   }
@@ -167,13 +172,23 @@ test("product detail preserves full learning content, image and attribution", ()
   for (const p of lesson.products) {
     const d = api.renderProductDetail(lesson, p, manifest, BASE, NOW);
     for (const frag of [p.korean, p.chinese, p.romanization, p.pronunciation, p.description,
-                        p.sentence.korean, p.sentence.grammar, "unverified"])
+                        p.sentence.korean, p.sentence.grammar])
       assert.ok(d.includes(frag), `${p.id} missing ${frag}`);
     assert.ok(d.includes("<img"), "detail image: " + p.id);
-    assert.ok(d.includes(p.imageSource), "attribution link: " + p.id);
-    assert.ok(d.includes('rel="noopener noreferrer"'), p.id);
     assert.ok(!d.includes("教學示範價"), p.id);
     for (const w of p.related) assert.ok(d.includes(w.korean), p.id);
+  }
+  // gamgyul keeps its recorded source attribution; samgyeopsal/hoppang
+  // show the AI-generated label and never link the unverified web page.
+  const gamgyul = lesson.products.find(p => p.id === "gamgyul");
+  const gd = api.renderProductDetail(lesson, gamgyul, manifest, BASE, NOW);
+  assert.ok(gd.includes(gamgyul.imageSource) && gd.includes("unverified"));
+  assert.ok(gd.includes('rel="noopener noreferrer"'));
+  for (const id of ["samgyeopsal", "hoppang"]) {
+    const p = lesson.products.find(x => x.id === id);
+    const d = api.renderProductDetail(lesson, p, manifest, BASE, NOW);
+    assert.ok(d.includes("圖片來源：AI 生成示意圖"), id);
+    assert.ok(!d.includes(p.imageSource), "unverified page not linked: " + id);
   }
 });
 
