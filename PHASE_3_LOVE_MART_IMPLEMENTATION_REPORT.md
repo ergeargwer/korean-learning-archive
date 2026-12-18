@@ -639,3 +639,35 @@ was sent to the customer. Cleared:
   （選擇日期教材/lessonSelect/진짜 인기 상품/熱門商品補齊/每日 DM = absent)
   and edition-selector-formal-only. NOT VERIFIED: live browser clicking,
   speech hearing, mobile layouts.
+
+## Addendum 2026-12-18 (evening): Korean speech playback fix
+
+- **User report**: 「韓文按播音功能沒反應」 in Messenger's in-app browser.
+  Root cause: playback relied solely on `speechSynthesis`, which silently
+  fails in iOS/WKWebView (cancel()+immediate speak() race, voices not yet
+  loaded, utterance GC). No visible feedback made it look dead.
+- **Fix — pre-generated audio first**: `scripts/generate-audio.mjs`
+  enumerates every `data-speak` string the viewer can render for the
+  catalog + published editions (product names, examples, dialogue,
+  practical sentences, related words, quiz prompts/options/review) by
+  rendering through the viewer's own pure functions, dedupes, and
+  synthesizes mp3s with edge-tts `ko-KR-SunHiNeural`
+  (`scripts/edge_tts_synth.py`; websockets transport + system CA +
+  proxy env, because stock edge_tts aiohttp fails behind the egress
+  proxy). Files: `assets/audio/<sha256(text)[:16]>.mp3` +
+  `speech-map.json`; text→file map injected into the viewer
+  (`SPEECH_AUDIO_MAP` markers). **302 texts/files, 4.18 MiB**, all
+  ffprobe-verified mp3.
+- **Playback chain**: click → mp3 via `Audio` (slow = playbackRate 0.65
+  + preservesPitch; tap again stops) → on load/play failure,
+  speechSynthesis fallback (retained utterance ref, resume(),
+  voiceschanged wait, cancel-then-delay) → total failure shows a toast,
+  never silent. Button shows ♪ + pulsing green while playing.
+  Quiz option play still never selects an answer.
+- **Coverage gate**: `tests/audio-coverage.test.mjs` (4 tests) asserts
+  every collected text has a non-empty mp3 and a viewer map entry;
+  runbook step 8 requires `node scripts/generate-audio.mjs` +
+  `--check` before each biweekly edition (coverage fail = no publish).
+- Tests: **64/64 PASS**. NOT VERIFIED: actual playback inside
+  Messenger's in-app browser on the user's phone (needs user confirm),
+  audio naturalness spot-hearing.

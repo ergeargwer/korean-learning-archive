@@ -190,22 +190,32 @@ node scripts/build-edition.mjs --catalog --date <publish_date> \
 腳本會用 viewer 同一套 `validateEdition` 驗證（件數 25–30、
 週五錨點、14 天版期、product_id 不重複、canonical 參照存在），
 不合格直接失敗且不寫檔；已發布版次內容不同會拒絕覆寫。
-8. 跑全部測試，必須全過：
+8. 生成韓文播音音檔（2026-12-18 用戶回報 Messenger 內建瀏覽器
+speechSynthesis 按播音沒反應，改預生成 mp3 優先播放）：
 ```sh
-node --test tests/canonical.test.mjs tests/viewer.test.mjs \
-tests/lesson-stamp.test.mjs tests/edition.test.mjs
+# 一次性安裝（workspace venv）：
+python3 -m venv ~/workspace/venvs/edge-tts
+~/workspace/venvs/edge-tts/bin/pip install edge-tts websockets
+# 每版發布前必跑：枚舉全部 data-speak 字串、生成缺漏 mp3
+# （ko-KR-SunHiNeural，assets/audio/<hash>.mp3）、更新 viewer map
+node scripts/generate-audio.mjs
+node scripts/generate-audio.mjs --check   # 覆蓋率不過 = 不發布
+```
+9. 跑全部測試，必須全過：
+```sh
+node --test tests/*.test.mjs
 ```
 另抽查 2–3 件新商品的例句/對話/10 題測驗生成合理
 （題目不重複、選項唯一、答案可達）。
-9. 確認既有封存未被改動：`git diff` 只應出現本版新增檔案與
+10. 確認既有封存未被改動：`git diff` 只應出現本版新增檔案與
 三個 index 的 append/重生；舊 lesson/edition 檔案零改動。
-10. Commit（`[Mia]` 開頭，例：
+11. Commit（`[Mia]` 開頭，例：
 `[Mia] Biweekly edition 2027-01-01: 겨울 장보기 28 products`）
 → push main → 驗證 Pages：
 `https://ergeargwer.github.io/korean-learning-archive/` HTTP 200，
 且 `editions/index.json`（raw）含本版 `edition_id`
 （Pages 可能延遲約 1 分鐘，以內容為準重查）。
-11. 發送正式 DM 給客戶陳采吟（Messenger 一對一，促銷推播文案
+12. 發送正式 DM 給客戶陳采吟（Messenger 一對一，促銷推播文案
 風格，季節鉤子開頭；只在版次發布後發，不每日發）。
 通知信必須簡潔概要（用戶 2026-12-18 指定）：全文不超過 6 行，
 只給鉤子、版期件數、3 件主打與連結；不寫「教學示範價」文字（用戶 2026-12-18 指定，viewer 客戶可見處亦不顯示）；
