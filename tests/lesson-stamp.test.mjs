@@ -69,10 +69,15 @@ test("each product has its own examples, dialogue and quiz", () => {
   // product-specific content, not one generic lesson
   assert.ok(lessonFor(daily.entries.find(e => e.product_id === "gamgyul"))
     .examples.some(e => e.korean.includes("달아요")));
-  assert.ok(lessonFor(daily.entries.find(e => e.product_id === "samgyeopsal"))
-    .dialogue.some(x => x.korean.includes("이인분")));
-  assert.ok(lessonFor(daily.entries.find(e => e.product_id === "hoppang"))
-    .dialogue.some(x => x.korean.includes("데워")));
+  // dialogues are scenario scripts mentioning the product, not the old
+  // identical four-line template
+  for (const ref of daily.entries) {
+    const l = lessonFor(ref);
+    assert.ok(l.dialogue.some(x => x.korean.includes(
+      api.resolveLearningContent(registry, ref).korean)), ref.product_id);
+    assert.ok(!l.dialogue.some(x => x.korean === "네, 여기 있어요." ||
+      x.korean === "네, 감사합니다."), ref.product_id + " no stock lines");
+  }
 });
 
 test("lesson generation is deterministic", () => {
@@ -104,7 +109,9 @@ test("quiz answers are correct and reachable", () => {
   assert.equal(gam.quiz[6].options[gam.quiz[6].answerIndex], "柑橘很甜。");
   assert.equal(gam.quiz[7].options[gam.quiz[7].answerIndex], "이 감귤 시지 않아요?");
   const hop = lessonFor(daily.entries.find(e => e.product_id === "hoppang"));
-  assert.equal(hop.quiz[8].options[hop.quiz[8].answerIndex], "請給我一個紅豆包。");
+  // dialogue quiz answer is the Chinese of a real dialogue line
+  assert.ok(hop.dialogue.some(x =>
+    x.chinese === hop.quiz[8].options[hop.quiz[8].answerIndex]));
   const sam = lessonFor(daily.entries.find(e => e.product_id === "samgyeopsal"));
   assert.equal(sam.quiz[0].options[sam.quiz[0].answerIndex], "五花肉");
 });

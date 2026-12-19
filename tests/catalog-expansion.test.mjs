@@ -21,7 +21,8 @@ vm.runInContext(pure + `
   buildCompleteCatalog, buildProductLesson, renderDMFormat,
   renderEditionBanner, selectCompleteEntries, imageSources, renderCanonicalDetail,
   aiImageOverride, validateEdition, resolveLearningContent,
-  REAL_PRODUCT_IMAGES, realProductImage, imageSourceHTML };`, ctx);
+  REAL_PRODUCT_IMAGES, realProductImage, imageSourceHTML,
+  buildDialogue, DIALOGUE_SCENARIOS };`, ctx);
 const api = ctx.__api;
 const plain = v => JSON.parse(JSON.stringify(v));
 const BASE = "https://raw.githubusercontent.com/ergeargwer/korean-learning-archive/main/";
@@ -247,4 +248,44 @@ test("archived snapshots untouched; edition rules unchanged", () => {
     entries: catalog.slice(0, 24).map((e, i) => ({ ...plain(e), display_order: i }))
   }, registry);
   assert.equal(bad.ok, false, "24-product edition rejected");
+});
+
+test("dialogues: 12 scenarios, varied clerk lines, no stock template", () => {
+  assert.equal(Object.keys(api.DIALOGUE_SCENARIOS).length, 12);
+  const edition = JSON.parse(readFileSync(
+    new URL("editions/edition-2026-12-18.json", root), "utf8"));
+  const entries = [...edition.entries]
+    .sort((a, b) => a.display_order - b.display_order);
+  assert.equal(entries.length, 45);
+  const allContents = Object.values(registry.products)
+    .map(r => r.versions[r.current_version]);
+  const scenarios = [], clerkLines = new Set(), shapes = new Set();
+  for (const e of entries) {
+    const content = api.resolveLearningContent(registry, e);
+    const d = api.buildDialogue(content, e);
+    scenarios.push(d.scenario);
+    const lesson = api.buildProductLesson(content, e, allContents);
+    assert.equal(lesson.dialogue.length, 4, e.product_id);
+    assert.deepEqual(plain(lesson.dialogue.map(x => x.speakerZh)),
+      ["客人", "店員", "客人", "店員"], e.product_id + " alternates");
+    assert.ok(lesson.dialogueNote.length > 0, e.product_id + " note");
+    for (const line of lesson.dialogue) {
+      assert.ok(line.korean && line.chinese && line.romanization);
+      assert.notEqual(line.korean, "네, 여기 있어요.", e.product_id);
+      assert.notEqual(line.korean, "네, 감사합니다.", e.product_id);
+      if (line.speakerZh === "店員") clerkLines.add(line.korean);
+    }
+    shapes.add(JSON.stringify(lesson.dialogue.map(
+      x => x.korean.replace(content.korean, "{ko}"))));
+    // deterministic: same product, same dialogue every time
+    assert.deepEqual(plain(api.buildDialogue(content, e)), plain(d));
+  }
+  assert.ok(new Set(scenarios).size >= 10,
+    "scenario variety: " + [...new Set(scenarios)].join(","));
+  assert.ok(clerkLines.size >= 30, "clerk line variety: " + clerkLines.size);
+  assert.ok(shapes.size >= 25, "script shapes: " + shapes.size);
+  let adjacentSame = 0;
+  for (let i = 1; i < scenarios.length; i++)
+    if (scenarios[i] === scenarios[i - 1]) adjacentSame++;
+  assert.ok(adjacentSame <= 2, "adjacent same scenario: " + adjacentSame);
 });
