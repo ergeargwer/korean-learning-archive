@@ -1,0 +1,228 @@
+{
+  "lesson_id": "love-mart-supplement-20-01",
+  "lesson_date": "2026-12-19",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "content_hash": "fb54e6a7379bacebcb769e0299e576c23dd77fe1cf38900aa15f48e5463b37b2",
+  "created_at": "2026-12-19T08:20:00.000Z",
+  "files": [
+    {
+      "path": "lessons/2026/12/2026-12-19-supplement-20/lesson.json",
+      "mime_type": "application/json",
+      "size_bytes": 106280,
+      "sha256": "d6bc87e0391834560cf0e6caa888fb29f17b527e5e2f6bfd556620d77fc68077",
+      "purpose": "lesson_snapshot"
+    },
+    {
+      "path": "lessons/2026/12/2026-12-19-supplement-20/lesson.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 28438,
+      "sha256": "52d53eb112cde1fed0df874cc59d02868b8317b04963a81524e6343c68097ff2",
+      "purpose": "lesson_markdown"
+    }
+  ],
+  "media": [
+    {
+      "path": "assets/products/sinramyeon.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 39952,
+      "sha256": "a200566d3d311ab10fcc51942b42d539c663a337d40c750ed9b02b022cecaba3",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/chokopai.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 32775,
+      "sha256": "9056f1c8fda2c5fbdfb592099cc53f0a3a559e0849cd5802fe1d9527b0c69c7e",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/ppaeppaero.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 33513,
+      "sha256": "d9fbffd120203b5c446df89480f6f813fc30b39d5269dbdbdf0adcb6bde67c36",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/bibigo-wanggyoja.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 27288,
+      "sha256": "33e025ee239333025cfc61e19b1f271703d82ff4487b7a75fb05fae8033606fd",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/topi-neot-ratte.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 21885,
+      "sha256": "e003006ab6a14d619f3d110c16062f639f310d72b9994367e65c2c11840cc9c4",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/beullaek-milkeuti-peol.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 27393,
+      "sha256": "dd508f1d6f3a544ab74e09cb0a0fff92c6bd22adc2d0e445028620632db9cf66",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/eommaneun-oegyein.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 20985,
+      "sha256": "9289e745045419706ca24e0b71bbe18aa530c0b6dd65085f0d56021f420552de",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/anua-eoseongcho-toneo.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 22312,
+      "sha256": "b60dbfe4514b9be1f900b62a8ac241f11b735d29a3c17e611a52995db0b799fe",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/koseualekseu-seuneil-esenseu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 23795,
+      "sha256": "0740dd808c7e2a1642f920424cb75f6ef728eb3a5f6955d35501276ca0cfd0d3",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/raundeuraep-dokdo-toneo.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 28267,
+      "sha256": "1cfb4956f44ff2684c063477f6ca4e411f90b0ee382bc9fe9a814908c7b9bd72",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/nyubaellanseu-530.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 33270,
+      "sha256": "a6a7b717e249c496394269db617964573f82ce8002ce8ea0ebb430e6ad4bd4e1",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/adidaseu-samba-og.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 27631,
+      "sha256": "7ec725d853d50ec266c185f33c0cf1972394728df335b754606689c0c0803523",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/keurokseu-keullaesik-keullogeu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 33939,
+      "sha256": "edd3e6f79c05eae27882ef823f1a6864c023759d2c4b9bb72826b0fefcb017d5",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/elji-seutaenbaimi-2.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 33833,
+      "sha256": "e96d3aaa3775ece3babd37236fcce84887e1dee84db951a2ec7f209af15827fd",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/aepeul-eeopat-peuro-3.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 26612,
+      "sha256": "1b5f26b9690a56276c7a1e089e3c42b2da6918f08205c28c0f3d10e8dd82642f",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/kuku-teuwinpeuresyeo-bapsot.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 35924,
+      "sha256": "09b7f42cc28be2f239e51846073acf5bf5a897b5a07157d9e5a7fce2c2d5c69c",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/ballmyuda-deo-toseuteo.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 27164,
+      "sha256": "284b35d5b0e06f9f480a603f34b53e0ad0b3431cec73779ebb3496c5ba055cf8",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/sanrio-kuromi-inhyeong.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 28041,
+      "sha256": "b3e270518d6f6e19849ef411a2eb6c345a2a0f77c00c7e207841b6b935736e89",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/hyeondae-aionik-5.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 25625,
+      "sha256": "086e75ccb16a683c50d39edc42822614901ba3114408be530649e79e1188a549",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/ebeoraendeu-jongilgwon.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 34575,
+      "sha256": "24fe9548f1bb36ce95f673acc3352f59903323a192ac30a4357098bb50c86744",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (Gemini image, 2026-12-19)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    }
+  ],
+  "warnings": [],
+  "media_total_bytes": 584779
+}

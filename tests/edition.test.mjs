@@ -97,9 +97,9 @@ test("28-product fixture edition validates and renders the Complete DM", () => {
 
 test("product count must be 25-30: 24 and 31 are rejected", () => {
   for (const count of [24, 31]) {
-    assert.throws(() => makeEdition(count), /25-30 products, got \d+/,
+    assert.throws(() => makeEdition(count, "2027-01-01"), /25-30 products, got \d+/,
       count + " products rejected at build time");
-    const { edition, registry } = makeEdition(28);
+    const { edition, registry } = makeEdition(28, "2027-01-01");
     const mutated = plain(edition);
     mutated.entries = count < 28
       ? mutated.entries.slice(0, count)
@@ -112,8 +112,14 @@ test("product count must be 25-30: 24 and 31 are rejected", () => {
     assert.ok(v.errors.some(e => /25-30/.test(e)), v.errors.join("; "));
   }
   for (const count of [25, 30])
-    assert.equal(makeEdition(count).edition.product_count, count,
+    assert.equal(makeEdition(count, "2027-01-01").edition.product_count, count,
       count + " accepted");
+  // one-time supplement: edition-2026-12-18 may reach 45 (user
+  // 2026-12-19), regular editions may not
+  assert.equal(makeEdition(45).edition.product_count, 45,
+    "supplemented first edition accepts 45");
+  assert.throws(() => makeEdition(46), /25-45 products, got 46/);
+  assert.throws(() => makeEdition(45, "2027-01-01"), /25-30 products, got 45/);
 });
 
 test("publish date must be a cadence Friday; period must be 14 days", () => {
@@ -221,7 +227,7 @@ test("current edition resolution, historical editions, fallback", () => {
       .map(e => e.display_order)), "entries in display_order");
 });
 
-test("shipped edition index: first Friday edition published with 25", () => {
+test("shipped edition index: first Friday edition published, supplemented to 45", () => {
   const shipped = JSON.parse(readFileSync(
     new URL("editions/index.json", root), "utf8"));
   assert.deepEqual(plain(api.validateEditionIndex(shipped)),
@@ -230,7 +236,7 @@ test("shipped edition index: first Friday edition published with 25", () => {
   assert.equal(shipped.publish_weekday, "Friday");
   assert.equal(shipped.editions.length, 1);
   assert.equal(shipped.editions[0].edition_id, "edition-2026-12-18");
-  assert.equal(shipped.editions[0].product_count, 25);
+  assert.equal(shipped.editions[0].product_count, 45);
   assert.equal(shipped.editions[0].valid_until, "2026-12-31");
   assert.ok(Array.isArray(shipped.editions));
   for (const meta of shipped.editions) {
@@ -242,7 +248,7 @@ test("shipped edition index: first Friday edition published with 25", () => {
   const schema = JSON.parse(readFileSync(
     new URL("schemas/edition.schema.json", root), "utf8"));
   assert.equal(schema.properties.entries.minItems, 25);
-  assert.equal(schema.properties.entries.maxItems, 30);
+  assert.equal(schema.properties.entries.maxItems, 45);
   assert.ok(existsSync(new URL("BIWEEKLY_DM_RUNBOOK.md", root)),
     "runbook shipped");
   assert.ok(existsSync(new URL("scripts/build-edition.mjs", root)),
@@ -264,7 +270,7 @@ test("edition selector lists formal editions only (no lesson/test entries)", () 
   const index = JSON.parse(readFileSync(new URL("editions/index.json", root), "utf8"));
   assert.equal(index.editions.length, 1, "one formal edition shipped");
   assert.equal(index.editions[0].edition_id, "edition-2026-12-18");
-  assert.equal(index.editions[0].product_count, 25);
+  assert.equal(index.editions[0].product_count, 45);
   // selector options are built from validated editions, never from lessons
   assert.ok(html.includes("[...editions].reverse().map(e =>"),
     "options from editions only");

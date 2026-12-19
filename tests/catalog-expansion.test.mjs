@@ -3,7 +3,7 @@
 // (the store sells everything, houses and cars included), then add
 // three snacks + three beauty products. Complete DM fallback goes
 // 3 -> 9 -> 15 -> 25 products before the first biweekly edition
-// first Friday edition 2026-12-18 published with 25; no daily DM.
+// first Friday edition 2026-12-18 published, supplemented to 45; no daily DM.
 // Run: node --test tests/catalog-expansion.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -43,8 +43,8 @@ const OLD_GENERIC_IDS = ["jip", "jadongcha", "naengjanggo", "sopa",
   "ripseutik", "seonkeurim", "maseukeupaek"];
 const EXPANSION_IDS = [...NEW_IDS, ...SNACK_IDS, ...BEAUTY_IDS];
 
-test("complete DM fallback shows exactly 25 products", () => {
-  assert.equal(catalog.length, 25);
+test("complete DM fallback shows exactly 45 products", () => {
+  assert.equal(catalog.length, 45);
   const ids = catalog.map(e => e.product_id);
   for (const id of [...EXPANSION_IDS, "gamgyul", "samgyeopsal", "hoppang"])
     assert.ok(ids.includes(id), id);
@@ -67,21 +67,21 @@ test("complete DM fallback shows exactly 25 products", () => {
   }
   const selection = api.selectCompleteEntries([], catalog, "2026-12-18", "");
   assert.equal(selection.isFallback, true);
-  assert.equal(selection.entries.length, 25);
-  assert.ok(api.renderEditionBanner(selection).includes("目前 25件"),
+  assert.equal(selection.entries.length, 45);
+  assert.ok(api.renderEditionBanner(selection).includes("目前 45件"),
     "banner count updated");
   const dm = api.renderDMFormat(selection.entries, null, BASE, NOW);
-  assert.ok(dm.includes('data-count="25"'));
-  assert.equal((dm.match(/class="pcard"/g) || []).length, 25);
+  assert.ok(dm.includes('data-count="45"'));
+  assert.equal((dm.match(/class="pcard"/g) || []).length, 45);
   for (const ko of ["청담동 단독주택", "에어조던 1 한정판", "크라이베이비",
     "모델 Y", "비스포크 냉장고", "브롬톤 C라인", "허니버터칩",
     "꼬북칩 초코츄러스맛", "바나나맛우유", "맑은쌀 선크림",
     "마스크 핏 레드 쿠션", "립 슬리핑 마스크 EX"])
     assert.ok(dm.includes(ko), ko);
   // curiosity hooks + tap pills on all 25; social badges on the 22 actual
-  assert.equal((dm.match(/class="hook"/g) || []).length, 25, "hooks");
-  assert.equal((dm.match(/class="tap-pill"/g) || []).length, 25, "tap pills");
-  assert.equal((dm.match(/class="social-badge"/g) || []).length, 22, "badges");
+  assert.equal((dm.match(/class="hook"/g) || []).length, 45, "hooks");
+  assert.equal((dm.match(/class="tap-pill"/g) || []).length, 45, "tap pills");
+  assert.equal((dm.match(/class="social-badge"/g) || []).length, 42, "badges");
   assert.ok(dm.includes("왜 인기예요?"), "social tap pill");
 });
 
@@ -125,7 +125,7 @@ test("real product image first, AI illustration fallback, never placeholders", (
   for (const id of ["samgyeopsal", "hoppang", ...EXPANSION_IDS])
     assert.ok(existsSync(new URL("assets/products/" + id + ".jpg", root)), id);
   const dm = api.renderDMFormat(catalog, null, BASE, NOW);
-  assert.equal((dm.match(/<img/g) || []).length, 25, "25 imgs");
+  assert.equal((dm.match(/<img/g) || []).length, 45, "45 imgs");
   assert.ok(!dm.includes('class="placeholder"'), "no placeholder cards");
   // AI override only for the two backfilled products
   assert.equal(api.aiImageOverride({ id: "samgyeopsal" }),
@@ -136,7 +136,7 @@ test("real product image first, AI illustration fallback, never placeholders", (
 test("each new product: full content, curated lesson, 10-question quiz", () => {
   const allContents = Object.values(registry.products)
     .map(r => r.versions[r.current_version]);
-  assert.equal(allContents.length, 25);
+  assert.equal(allContents.length, 45);
   for (const id of EXPANSION_IDS) {
     const content = allContents.find(c => c.product_id === id);
     assert.ok(content.korean && content.chinese_traditional &&
@@ -174,25 +174,25 @@ test("each new product: full content, curated lesson, 10-question quiz", () => {
   assert.ok(dm.includes("49,990,000"), "car price formatted");
 });
 
-test("first Friday edition shipped: 25 entries, banner, selector data", () => {
+test("first Friday edition shipped: 45 entries (25+20 supplement), banner, selector data", () => {
   assert.ok(!html.includes("lessonSelect") && !html.includes("選擇日期教材"),
     "no lesson/date picker: formal editions only");
   assert.ok(!html.includes("진짜 인기 상품") && !html.includes("熱門商品補齊"),
     "no intermediate lesson titles displayed");
   const shipped = JSON.parse(readFileSync(
     new URL("editions/edition-2026-12-18.json", root), "utf8"));
-  assert.equal(shipped.entries.length, 25);
+  assert.equal(shipped.entries.length, 45);
   assert.equal(shipped.valid_from, "2026-12-18");
   assert.equal(shipped.valid_until, "2026-12-31");
   assert.deepEqual(plain(api.validateEdition(shipped, registry)),
     { ok: true, errors: [] });
   const selection = api.selectCompleteEntries([shipped], catalog, "2026-12-18", "");
   assert.equal(selection.isFallback, false);
-  assert.equal(selection.entries.length, 25);
+  assert.equal(selection.entries.length, 45);
   const banner = api.renderEditionBanner(selection);
-  assert.ok(banner.includes("12/18–12/31 版 · 25件"), banner);
+  assert.ok(banner.includes("12/18–12/31 版 · 45件"), banner);
   const dm = api.renderDMFormat(selection.entries, null, BASE, NOW);
-  assert.equal((dm.match(/class="pcard"/g) || []).length, 25);
+  assert.equal((dm.match(/class="pcard"/g) || []).length, 45);
   assert.ok(!html.includes("modeDaily") && !html.includes("每日精選"),
     "no daily DM in viewer");
 });

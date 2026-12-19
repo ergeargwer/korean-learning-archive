@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "總 DM 雙週版次 snapshot: display information + canonical learning_content_id/version references only. Learning content itself lives in the canonical registry (sourced from the archived lesson snapshots) and must never be copied into entries. See BIWEEKLY_DM_RUNBOOK.md.",
+  "description": "總 DM 雙週版次 snapshot: display information + canonical learning_content_id/version references only. Learning content itself lives in the canonical registry (sourced from the archived lesson snapshots) and must never be copied into entries. See BIWEEKLY_DM_RUNBOOK.md. Regular editions hold 25-30; edition-2026-12-18 supplemented to 45 on 2026-12-19 at user instruction, schema caps 45, viewer validator enforces per-edition cap.",
   "properties": {
     "edition_id": {
       "pattern": "^edition-\\d{4}-\\d{2}-\\d{2}$",
@@ -174,7 +174,7 @@
         ],
         "type": "object"
       },
-      "maxItems": 30,
+      "maxItems": 45,
       "minItems": 25,
       "type": "array"
     },
@@ -186,7 +186,7 @@
       "type": "string"
     },
     "product_count": {
-      "maximum": 30,
+      "maximum": 45,
       "minimum": 25,
       "type": "integer"
     },
