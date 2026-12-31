@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T08:20:00.000Z",
-  "vocabulary_count": 181,
+  "generated_at": "2027-01-01T06:07:12.000Z",
+  "vocabulary_count": 223,
   "vocabulary": [
     {
       "vocabulary_id": 80,
@@ -44,6 +44,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -66,6 +71,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -88,6 +98,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -110,6 +125,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -154,6 +174,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -176,6 +201,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -242,6 +272,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -264,6 +299,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -352,6 +392,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -374,6 +419,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -462,6 +512,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -484,6 +539,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -682,6 +742,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -770,6 +835,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -792,6 +862,11 @@
           "lesson_id": "sample-winter-01",
           "date": "2026-12-17",
           "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -858,6 +933,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -902,6 +982,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1012,6 +1097,11 @@
           "lesson_id": "love-mart-actual-products-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-actual-products/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1034,6 +1124,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1144,6 +1239,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1342,6 +1442,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1386,6 +1491,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1408,6 +1518,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1584,6 +1699,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1606,6 +1726,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1628,6 +1753,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1672,6 +1802,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1694,6 +1829,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1738,6 +1878,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1760,6 +1905,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1804,6 +1954,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1826,6 +1981,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1914,6 +2074,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -1936,6 +2101,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2024,6 +2194,11 @@
           "lesson_id": "love-mart-catalog-25-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-catalog-25/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2046,6 +2221,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2156,6 +2336,11 @@
           "lesson_id": "sample-winter-01",
           "date": "2026-12-17",
           "lesson_url": "lessons/2026/12/2026-12-17/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2200,6 +2385,11 @@
           "lesson_id": "love-mart-sns-popular-01",
           "date": "2026-12-18",
           "lesson_url": "lessons/2026/12/2026-12-18-sns-popular/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2244,6 +2434,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2288,6 +2483,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2310,6 +2510,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2332,6 +2537,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2376,6 +2586,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2398,6 +2613,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2420,6 +2640,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2508,6 +2733,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2530,6 +2760,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2552,6 +2787,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2574,6 +2814,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2596,6 +2841,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -2640,6 +2890,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -3564,6 +3819,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -3586,6 +3846,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -3608,6 +3873,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -3630,6 +3900,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -3784,6 +4059,11 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        },
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     },
@@ -3982,6 +4262,930 @@
           "lesson_id": "love-mart-supplement-20-01",
           "date": "2026-12-19",
           "lesson_url": "lessons/2026/12/2026-12-19-supplement-20/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 182,
+      "vocab_key": "seouluyu-uyukeurimppang",
+      "korean": "서울우유 우유크림빵",
+      "chinese_traditional": "首爾牛奶奶油麵包",
+      "romanization": "seouluyu uyukeurimppang",
+      "pronunciation": "서울우유 連音唸 [서울루유] seouluyu；크림빵 的 ㅃ 是緊音，唸 keurimppang",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "빵",
+      "example_korean": "서울우유 우유크림빵 하나 주세요.",
+      "example_chinese": "請給我一個首爾牛奶奶油麵包。",
+      "grammar_notes": "하나 = 一個；주세요 = 請給我。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 183,
+      "vocab_key": "pyeonuijeom",
+      "korean": "편의점",
+      "chinese_traditional": "便利商店",
+      "romanization": "pyeonuijeom",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "빵",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 184,
+      "vocab_key": "tuseom-seuchosaeng",
+      "korean": "스트로베리 초콜릿 생크림 케이크",
+      "chinese_traditional": "草莓巧克力鮮奶油蛋糕（스초생）",
+      "romanization": "seuteuroberi chokollit saengkeurim keikeu",
+      "pronunciation": "초콜릿 收音 ㅅ 唸 [초콜릿] chokollit；생크림 唸 saengkeurim，簡稱 스초생 seuchosaeng",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "케이크",
+      "example_korean": "스초생 홀케이크로 예약할 수 있어요?",
+      "example_chinese": "可以預訂一整顆 스초생 蛋糕嗎？",
+      "grammar_notes": "-(으)로 表規格；-(으)ㄹ 수 있어요 = 可以。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 185,
+      "vocab_key": "ttalgi",
+      "korean": "딸기",
+      "chinese_traditional": "草莓",
+      "romanization": "ttalgi",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "케이크",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 186,
+      "vocab_key": "seongsindang-twigimsoboro",
+      "korean": "튀김소보로",
+      "chinese_traditional": "炸菠蘿紅豆麵包（튀소）",
+      "romanization": "twigimsoboro",
+      "pronunciation": "튀김 收音 ㅁ 後接 소，唸 twigimsoboro；簡稱 튀소 twiso",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "빵",
+      "example_korean": "튀김소보로 여섯 개 주세요.",
+      "example_chinese": "請給我六個炸菠蘿紅豆麵包。",
+      "grammar_notes": "여섯 = 六（固有數詞）；개 是通用量詞。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 187,
+      "vocab_key": "patanggeum",
+      "korean": "팥앙금",
+      "chinese_traditional": "紅豆餡",
+      "romanization": "patanggeum",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "빵",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 188,
+      "vocab_key": "daejeon",
+      "korean": "대전",
+      "chinese_traditional": "大田",
+      "romanization": "daejeon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "빵",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 189,
+      "vocab_key": "otteugi-jinramyeon",
+      "korean": "진라면 매운맛",
+      "chinese_traditional": "真拉麵辣味",
+      "romanization": "jinramyeon maeunmat",
+      "pronunciation": "진라면 連音唸 [진나면] jinnamyeon；매운맛 收音 ㅅ 唸 maeunmat",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "라면",
+      "example_korean": "진라면 매운맛으로 주세요. 순한맛 말고요.",
+      "example_chinese": "請給我真拉麵辣味，不要原味。",
+      "grammar_notes": "-(으)로 表選擇；말고요 = 不要那個。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 190,
+      "vocab_key": "maeunmat",
+      "korean": "매운맛",
+      "chinese_traditional": "辣味",
+      "romanization": "maeunmat",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "라면",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 191,
+      "vocab_key": "sagol",
+      "korean": "사골",
+      "chinese_traditional": "牛骨",
+      "romanization": "sagol",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "라면",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 192,
+      "vocab_key": "nongsim-saeukkang",
+      "korean": "새우깡",
+      "chinese_traditional": "蝦味條",
+      "romanization": "saeukkang",
+      "pronunciation": "새우깡 的 ㄲ 是緊音，唸 saeukkang；새우 是蝦子",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "과자",
+      "example_korean": "새우깡 한 봉지랑 맥주 주세요.",
+      "example_chinese": "請給我一包蝦味條和啤酒。",
+      "grammar_notes": "N(이)랑 = 和…；한 봉지 = 一包。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 193,
+      "vocab_key": "saeu",
+      "korean": "새우",
+      "chinese_traditional": "蝦子",
+      "romanization": "saeu",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "과자",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 194,
+      "vocab_key": "anju",
+      "korean": "안주",
+      "chinese_traditional": "下酒菜",
+      "romanization": "anju",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "과자",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 195,
+      "vocab_key": "binggeure-merona",
+      "korean": "메로나",
+      "chinese_traditional": "Melona 哈密瓜冰棒",
+      "romanization": "merona",
+      "pronunciation": "메로나 唸 merona；멜론 是哈密瓜的韓式唸法 mellon",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "아이스크림",
+      "example_korean": "올 때 메로나 하나 사다 주세요.",
+      "example_chinese": "回來的時候請幫我買一支 Melona。",
+      "grammar_notes": "올 때 = 來的時候；사다 주세요 = 請買來給我。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 196,
+      "vocab_key": "mellon",
+      "korean": "멜론",
+      "chinese_traditional": "哈密瓜",
+      "romanization": "mellon",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "아이스크림",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 197,
+      "vocab_key": "aiseukeurim",
+      "korean": "아이스크림",
+      "chinese_traditional": "冰淇淋",
+      "romanization": "aiseukeurim",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "아이스크림",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 198,
+      "vocab_key": "siwonhada",
+      "korean": "시원하다",
+      "chinese_traditional": "涼爽",
+      "romanization": "siwonhada",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "아이스크림",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 199,
+      "vocab_key": "maeksim-mokagoldeu",
+      "korean": "모카골드 마일드 커피믹스",
+      "chinese_traditional": "摩卡金典溫和三合一咖啡",
+      "romanization": "mokagoldeu maildeu keopimikseu",
+      "pronunciation": "모카골드 唸 mokagoldeu；믹스 收音 ㅅ 唸 mikseu",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "커피",
+      "example_korean": "커피믹스 한 잔 타 주세요.",
+      "example_chinese": "請幫我泡一杯三合一咖啡。",
+      "grammar_notes": "타다 = 沖泡（飲品）；한 잔 = 一杯。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 200,
+      "vocab_key": "keopimikseu",
+      "korean": "커피믹스",
+      "chinese_traditional": "三合一咖啡",
+      "romanization": "keopimikseu",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "커피",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 201,
+      "vocab_key": "seoltang",
+      "korean": "설탕",
+      "chinese_traditional": "砂糖",
+      "romanization": "seoltang",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "커피",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 202,
+      "vocab_key": "peurima",
+      "korean": "프리마",
+      "chinese_traditional": "奶精",
+      "romanization": "peurima",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "커피",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 203,
+      "vocab_key": "baieodeonseu-kollagen-maseukeu",
+      "korean": "바이오 콜라겐 리얼 딥 마스크",
+      "chinese_traditional": "Biodance 生物膠原蛋白深層凝膠面膜",
+      "romanization": "baio kollagen rieol dip maseukeu",
+      "pronunciation": "바이오던스 [바이오던스]，던 的收音 ㄴ 輕帶過；콜라겐 [콜라겐]，ㄹ 連音唸 kollagen；마스크 [마스크]，스 的 ㅡ 短而輕。",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "마스크팩",
+      "example_korean": "이 마스크팩 한 매 주세요.",
+      "example_chinese": "請給我一片這款面膜。",
+      "grammar_notes": "한 매 = 一片（매 是面膜、紙張的單位）；주세요 = 請給我。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 204,
+      "vocab_key": "buchida",
+      "korean": "붙이다",
+      "chinese_traditional": "貼上",
+      "romanization": "buchida",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "마스크팩",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 205,
+      "vocab_key": "tumyeonghada",
+      "korean": "투명하다",
+      "chinese_traditional": "透明",
+      "romanization": "tumyeonghada",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "마스크팩",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 206,
+      "vocab_key": "torideun-daibeuin-serom",
+      "korean": "다이브인 저분자 히알루론산 세럼",
+      "chinese_traditional": "Torriden Dive-In 低分子玻尿酸精華",
+      "romanization": "daibeuin jeobunja hiallurosan serem",
+      "pronunciation": "토리든 [토리든]，든 收音 ㄴ；저분자 [저분자]，분 的收音 ㄴ 帶到 자 前輕停；히알루론산 [히알루론산]，론 收音 ㄴ。",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "세럼",
+      "example_korean": "수분 세럼을 찾고 있어요.",
+      "example_chinese": "我正在找保濕精華。",
+      "grammar_notes": "을/를 찾고 있어요 = 正在找……；세럼을 的收音 ㅁ 連音唸 sereomeul。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 207,
+      "vocab_key": "subun",
+      "korean": "수분",
+      "chinese_traditional": "水分",
+      "romanization": "subun",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "세럼",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 208,
+      "vocab_key": "bareuda",
+      "korean": "바르다",
+      "chinese_traditional": "塗抹",
+      "romanization": "bareuda",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "세럼",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 209,
+      "vocab_key": "illiyun-seramaideu-rosyeon",
+      "korean": "세라마이드 아토 로션",
+      "chinese_traditional": "一理潤神經醯胺 Ato 乳液",
+      "romanization": "seramaideu ato rosyeon",
+      "pronunciation": "일리윤 [일리윤]，일 收音 ㄹ 連音到 리；로션 [로션]，션 唸 syeon，嘴唇圓起。",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "바디로션",
+      "example_korean": "겨울에는 로션을 꼭 발라요.",
+      "example_chinese": "冬天一定要擦乳液。",
+      "grammar_notes": "겨울에는 = 在冬天；꼭 = 一定、務必；발라요 是 바르다（塗抹）的禮貌形。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 210,
+      "vocab_key": "geonjohada",
+      "korean": "건조하다",
+      "chinese_traditional": "乾燥",
+      "romanization": "geonjohada",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "바디로션",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 211,
+      "vocab_key": "boseup",
+      "korean": "보습",
+      "chinese_traditional": "保濕",
+      "romanization": "boseup",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "바디로션",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 212,
+      "vocab_key": "mingamhada",
+      "korean": "민감하다",
+      "chinese_traditional": "敏感",
+      "romanization": "mingamhada",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "바디로션",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 213,
+      "vocab_key": "romaeen-jyusi-tinteu",
+      "korean": "쥬시 래스팅 틴트",
+      "chinese_traditional": "rom&nd 果汁持久唇釉",
+      "romanization": "jyusi raeseuting tinteu",
+      "pronunciation": "롬앤 [로맨]，롬 收音 ㅁ 連音到 앤；쥬시 [쥬시]，쥬 唸 jyu；틴트 [틴트]，틴 收音 ㄴ。",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "립틴트",
+      "example_korean": "이 틴트 색깔이 예뻐요.",
+      "example_chinese": "這支唇釉的顏色很漂亮。",
+      "grammar_notes": "색깔이 = 顏色（主格助詞 이）；예뻐요 = 漂亮的禮貌形。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 214,
+      "vocab_key": "gwangtaek",
+      "korean": "광택",
+      "chinese_traditional": "光澤",
+      "romanization": "gwangtaek",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "립틴트",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 215,
+      "vocab_key": "seutaenli-kwencheo-teombeulleo",
+      "korean": "퀜처 H2.0 플로우스테이트 텀블러",
+      "chinese_traditional": "Stanley Quencher H2.0 FlowState 隨行杯",
+      "romanization": "kwencheo H2.0 peullouseuteiteu teombeulleo",
+      "pronunciation": "스탠리 [스탠리]，탠 收音 ㄴ；텀블러 [텀블러]，텀 收音 ㅁ，블 的 ㄹ 連音唸 teombeulleo。",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "텀블러",
+      "example_korean": "텀블러에 물을 가득 채워 주세요.",
+      "example_chinese": "請把隨行杯裝滿水。",
+      "grammar_notes": "에 = 在……裡；가득 = 滿滿地；채워 주세요 = 請幫我裝滿。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 216,
+      "vocab_key": "sonjabi",
+      "korean": "손잡이",
+      "chinese_traditional": "把手",
+      "romanization": "sonjabi",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "텀블러",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 217,
+      "vocab_key": "ppaldae",
+      "korean": "빨대",
+      "chinese_traditional": "吸管",
+      "romanization": "ppaldae",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "텀블러",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 218,
+      "vocab_key": "eoreum",
+      "korean": "얼음",
+      "chinese_traditional": "冰塊",
+      "romanization": "eoreum",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "텀블러",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 219,
+      "vocab_key": "papmateu-rabubu",
+      "korean": "라부부 (THE MONSTERS)",
+      "chinese_traditional": "POP MART 拉布布（THE MONSTERS）",
+      "romanization": "rabubu (THE MONSTERS)",
+      "pronunciation": "팝마트 [팜마트]，팝 收音 ㅂ 在 마 前弱化唸 pam；라부부 [라부부]，三個音節平均唸 rabubu。",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "인형 키링",
+      "example_korean": "가방에 인형 키링을 달았어요.",
+      "example_chinese": "我在包包上掛了玩偶吊飾。",
+      "grammar_notes": "에 달다 = 掛在……上；달았어요 是過去式禮貌形。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 220,
+      "vocab_key": "gabang",
+      "korean": "가방",
+      "chinese_traditional": "包包",
+      "romanization": "gabang",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "인형 키링",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 221,
+      "vocab_key": "eogeu-keullaesik-mini-bucheu",
+      "korean": "클래식 울트라 미니 부츠",
+      "chinese_traditional": "UGG Classic Ultra Mini 短筒靴",
+      "romanization": "keullaesik ulteura mini bucheu",
+      "pronunciation": "어그 [어그]，어 的母音開口唸 eo；클래식 [클래식]，식 收音 ㄱ；부츠 [부츠]，츠 唸 cheu。",
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "부츠",
+      "example_korean": "이 부츠 한 켤레 신어 봐도 돼요?",
+      "example_chinese": "這雙靴子可以試穿嗎？",
+      "grammar_notes": "한 켤레 = 一雙（鞋的單位）；신어 봐도 돼요 = 可以試穿嗎。",
+      "role": "product",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 222,
+      "vocab_key": "yangteol",
+      "korean": "양털",
+      "chinese_traditional": "羊毛",
+      "romanization": "yangteol",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "부츠",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
+        }
+      ]
+    },
+    {
+      "vocabulary_id": 223,
+      "vocab_key": "sinda",
+      "korean": "신다",
+      "chinese_traditional": "穿（鞋）",
+      "romanization": "sinda",
+      "pronunciation": null,
+      "pronunciation_audio": null,
+      "part_of_speech": "명사",
+      "category": "부츠",
+      "example_korean": null,
+      "example_chinese": null,
+      "grammar_notes": null,
+      "role": "related",
+      "lessons": [
+        {
+          "lesson_id": "edition-2027-01-01",
+          "date": "2027-01-01",
+          "lesson_url": "lessons/2027/01/2027-01-01/lesson.json"
         }
       ]
     }

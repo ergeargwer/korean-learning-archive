@@ -227,17 +227,20 @@ test("current edition resolution, historical editions, fallback", () => {
       .map(e => e.display_order)), "entries in display_order");
 });
 
-test("shipped edition index: first Friday edition published, supplemented to 45", () => {
+test("shipped edition index: first edition 45, second edition 2027-01-01 with 28", () => {
   const shipped = JSON.parse(readFileSync(
     new URL("editions/index.json", root), "utf8"));
   assert.deepEqual(plain(api.validateEditionIndex(shipped)),
     { ok: true, errors: [] });
   assert.equal(shipped.anchor_date, "2026-12-18");
   assert.equal(shipped.publish_weekday, "Friday");
-  assert.equal(shipped.editions.length, 1);
+  assert.equal(shipped.editions.length, 2);
   assert.equal(shipped.editions[0].edition_id, "edition-2026-12-18");
   assert.equal(shipped.editions[0].product_count, 45);
   assert.equal(shipped.editions[0].valid_until, "2026-12-31");
+  assert.equal(shipped.editions[1].edition_id, "edition-2027-01-01");
+  assert.equal(shipped.editions[1].product_count, 28);
+  assert.equal(shipped.editions[1].valid_until, "2027-01-14");
   assert.ok(Array.isArray(shipped.editions));
   for (const meta of shipped.editions) {
     const edition = JSON.parse(readFileSync(new URL(meta.edition_url, root), "utf8"));
@@ -268,7 +271,7 @@ test("viewer glue loads editions optionally and never breaks fallback", () => {
 
 test("edition selector lists formal editions only (no lesson/test entries)", () => {
   const index = JSON.parse(readFileSync(new URL("editions/index.json", root), "utf8"));
-  assert.equal(index.editions.length, 1, "one formal edition shipped");
+  assert.equal(index.editions.length, 2, "two formal editions shipped");
   assert.equal(index.editions[0].edition_id, "edition-2026-12-18");
   assert.equal(index.editions[0].product_count, 45);
   // selector options are built from validated editions, never from lessons

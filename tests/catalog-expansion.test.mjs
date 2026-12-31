@@ -44,8 +44,8 @@ const OLD_GENERIC_IDS = ["jip", "jadongcha", "naengjanggo", "sopa",
   "ripseutik", "seonkeurim", "maseukeupaek"];
 const EXPANSION_IDS = [...NEW_IDS, ...SNACK_IDS, ...BEAUTY_IDS];
 
-test("complete DM fallback shows exactly 45 products", () => {
-  assert.equal(catalog.length, 45);
+test("complete DM fallback shows exactly 59 products (45 + 14 new 2027-01-01)", () => {
+  assert.equal(catalog.length, 59);
   const ids = catalog.map(e => e.product_id);
   for (const id of [...EXPANSION_IDS, "gamgyul", "samgyeopsal", "hoppang"])
     assert.ok(ids.includes(id), id);
@@ -68,21 +68,21 @@ test("complete DM fallback shows exactly 45 products", () => {
   }
   const selection = api.selectCompleteEntries([], catalog, "2026-12-18", "");
   assert.equal(selection.isFallback, true);
-  assert.equal(selection.entries.length, 45);
-  assert.ok(api.renderEditionBanner(selection).includes("目前 45件"),
+  assert.equal(selection.entries.length, 59);
+  assert.ok(api.renderEditionBanner(selection).includes("目前 59件"),
     "banner count updated");
   const dm = api.renderDMFormat(selection.entries, null, BASE, NOW);
-  assert.ok(dm.includes('data-count="45"'));
-  assert.equal((dm.match(/class="pcard"/g) || []).length, 45);
+  assert.ok(dm.includes('data-count="59"'));
+  assert.equal((dm.match(/class="pcard"/g) || []).length, 59);
   for (const ko of ["청담동 단독주택", "에어조던 1 한정판", "크라이베이비",
     "모델 Y", "비스포크 냉장고", "브롬톤 C라인", "허니버터칩",
     "꼬북칩 초코츄러스맛", "바나나맛우유", "맑은쌀 선크림",
     "마스크 핏 레드 쿠션", "립 슬리핑 마스크 EX"])
     assert.ok(dm.includes(ko), ko);
   // curiosity hooks + tap pills on all 25; social badges on the 22 actual
-  assert.equal((dm.match(/class="hook"/g) || []).length, 45, "hooks");
-  assert.equal((dm.match(/class="tap-pill"/g) || []).length, 45, "tap pills");
-  assert.equal((dm.match(/class="social-badge"/g) || []).length, 42, "badges");
+  assert.equal((dm.match(/class="hook"/g) || []).length, 59, "hooks");
+  assert.equal((dm.match(/class="tap-pill"/g) || []).length, 59, "tap pills");
+  assert.equal((dm.match(/class="social-badge"/g) || []).length, 56, "badges");
   assert.ok(dm.includes("왜 인기예요?"), "social tap pill");
 });
 
@@ -103,7 +103,7 @@ test("real product image first, AI illustration fallback, never placeholders", (
       assert.ok(real.source && real.sourcePage && real.checkedDate,
         e.product_id + " attribution data");
       const note = api.imageSourceHTML(e, null);
-      assert.ok(note.includes("圖片來源：" + real.source),
+      assert.ok(note.includes("圖片來源：" + real.source.replace(/&/g, "&amp;")),
         e.product_id + " source label");
       assert.ok(note.includes(real.sourcePage.replace(/&/g, "&amp;")),
         e.product_id + " source page link");
@@ -126,7 +126,7 @@ test("real product image first, AI illustration fallback, never placeholders", (
   for (const id of ["samgyeopsal", "hoppang", ...EXPANSION_IDS])
     assert.ok(existsSync(new URL("assets/products/" + id + ".jpg", root)), id);
   const dm = api.renderDMFormat(catalog, null, BASE, NOW);
-  assert.equal((dm.match(/<img/g) || []).length, 45, "45 imgs");
+  assert.equal((dm.match(/<img/g) || []).length, 59, "59 imgs");
   assert.ok(!dm.includes('class="placeholder"'), "no placeholder cards");
   // AI override only for the two backfilled products
   assert.equal(api.aiImageOverride({ id: "samgyeopsal" }),
@@ -137,7 +137,7 @@ test("real product image first, AI illustration fallback, never placeholders", (
 test("each new product: full content, curated lesson, 10-question quiz", () => {
   const allContents = Object.values(registry.products)
     .map(r => r.versions[r.current_version]);
-  assert.equal(allContents.length, 45);
+  assert.equal(allContents.length, 59);
   for (const id of EXPANSION_IDS) {
     const content = allContents.find(c => c.product_id === id);
     assert.ok(content.korean && content.chinese_traditional &&

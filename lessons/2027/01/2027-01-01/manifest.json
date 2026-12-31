@@ -1,0 +1,308 @@
+{
+  "lesson_id": "edition-2027-01-01",
+  "lesson_date": "2027-01-01",
+  "schema_version": "1.0.0",
+  "content_version": "1.0.0",
+  "content_hash": "50ac4854afbd4baab323c8e6306e31fb01f7613c4f2227a4e26178dd771bdfb7",
+  "created_at": "2027-01-01T06:07:12.000Z",
+  "files": [
+    {
+      "path": "lessons/2027/01/2027-01-01/lesson.json",
+      "mime_type": "application/json",
+      "size_bytes": 146216,
+      "sha256": "a520cb26aaf759364c04159f14be2a314b538b961892d64195a7f394683fad82",
+      "purpose": "lesson_snapshot"
+    },
+    {
+      "path": "lessons/2027/01/2027-01-01/lesson.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 43403,
+      "sha256": "e4994866c03f70b366a99a23472dc351857eccc4db4b16c0751871d06ef0600a",
+      "purpose": "lesson_markdown"
+    }
+  ],
+  "media": [
+    {
+      "path": "assets/products/seouluyu-uyukeurimppang.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 49946,
+      "sha256": "6f77d6594d53b7bdce13b0f0589a642f7ea1bec630a98641c4ef136d5114eb5d",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/tuseom-seuchosaeng.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 75744,
+      "sha256": "d491841fc14332c90c1f49603c817a30d29d4430e1ebe053d9d60a61678730e1",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/seongsindang-twigimsoboro.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 129400,
+      "sha256": "9db3f523c1960ea855cc599cbd1f8663053423bbdd2569fbbe5bb105ec7c00a3",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/otteugi-jinramyeon.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 91992,
+      "sha256": "02851afbe4327c6998b96569054cf5f0d5aeae4d122260cc181b27db1b992314",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/nongsim-saeukkang.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 82318,
+      "sha256": "3c89724bd1bc787d089fc7fec4ae68cec9c6bf088713227dfa1246ebe18f17dc",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/binggeure-merona.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 55782,
+      "sha256": "b47a70768330c3dc2a99efd58856b195d01f6cf7bf24ce79d2053ace30585f5f",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/maeksim-mokagoldeu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 42783,
+      "sha256": "463bc55e9708e084ce2bc8836a3b564347ecaf65fedc2599b82c0b3ad12b447b",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/baieodeonseu-kollagen-maseukeu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 24094,
+      "sha256": "4f78b2ff7ac1feee277fc2ab07fc5823cd8c981eae7dc27b70ad6c0fc775f9ef",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/torideun-daibeuin-serom.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 31334,
+      "sha256": "64b2aeb9b7f6bdcafbb4be7b345b5c4f7c3599cb56c4730ee6ac13712f8059bb",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/illiyun-seramaideu-rosyeon.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 34420,
+      "sha256": "f7143b810d6cb885360218b9eb1f17a5a2f8e43136cdb5b10073b9a14dc61f14",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/romaeen-jyusi-tinteu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 33839,
+      "sha256": "f98c651cb61630bb89072ac9b66f39ad7da71fbdce7d77327c0611c8c6ecd999",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/seutaenli-kwencheo-teombeulleo.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 44051,
+      "sha256": "a2d4abedcd2d2fd017675c2a9b4b138156154878485878e3c9152fc141424bb9",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/papmateu-rabubu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 58280,
+      "sha256": "675e02d7ad74b7f5a1b4363dd04b1b03da4bc249937faf71add336a470e545a6",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/eogeu-keullaesik-mini-bucheu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 88439,
+      "sha256": "b100cddc18620d4a9d70dd10217d2a82e4667daa1fe1499d339093e861545d12",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/ppaeppaero.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 33513,
+      "sha256": "d9fbffd120203b5c446df89480f6f813fc30b39d5269dbdbdf0adcb6bde67c36",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/buldak-bokkeummyeon.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 179810,
+      "sha256": "bfe5ccc0df5ac536441cbd90a34d832f6be4e12e5f6f8e484cf9730fdca37a6a",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/notideu-doneot.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 89526,
+      "sha256": "58b7783725a66f923f558d60af2b3d18373ed8c87d6ae42098db735c7d53cf89",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/bibigo-wanggyoja.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 27288,
+      "sha256": "33e025ee239333025cfc61e19b1f271703d82ff4487b7a75fb05fae8033606fd",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/sinramyeon.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 39952,
+      "sha256": "a200566d3d311ab10fcc51942b42d539c663a337d40c750ed9b02b022cecaba3",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/topi-neot-ratte.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 21885,
+      "sha256": "e003006ab6a14d619f3d110c16062f639f310d72b9994367e65c2c11840cc9c4",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/jeonggwanjang-hongsamjeong.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 117844,
+      "sha256": "55f859ba4a461ec7ffb2d33ed8a22299f5424ce5f2ab0876a43e32fc36509b08",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/noseupeiseu-nupsi-paeding.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 51041,
+      "sha256": "ce56484570441d9a3999b7c84c3773422cadd58d1435fb5849ca1e926933b42f",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/rip-seulliping-maseukeu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 84534,
+      "sha256": "9d7ff0dab070dad2e6d3b20c8a1224894a757acaee683309dbd7e29cdcf1d1a2",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/malgeunssal-seonkeurim.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 86176,
+      "sha256": "535638ed985ca1362c6627bf61d1b52c70f9889677223a7e14822f925cb1cc11",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/heonibeoteochip.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 209863,
+      "sha256": "6d70aa91b572cfdd37678312e29f0483515d891ad3ba713f278ab51df4f4a925",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/bananamatuyu.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 69671,
+      "sha256": "0a1264cfdd43ba044d9d02c2011e0384286b323d4d61e7f9b97b192471702f25",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/chokopai.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 32775,
+      "sha256": "9056f1c8fda2c5fbdfb592099cc53f0a3a559e0849cd5802fe1d9527b0c69c7e",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    },
+    {
+      "path": "assets/products/kuku-teuwinpeuresyeo-bapsot.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 35924,
+      "sha256": "09b7f42cc28be2f239e51846073acf5bf5a897b5a07157d9e5a7fce2c2d5c69c",
+      "purpose": "product_image",
+      "source": "AI generated unbranded illustration, not actual packaging/product photo (2027-01-01 edition)",
+      "rights_status": "generated_for_this_app",
+      "publication_status": "published"
+    }
+  ],
+  "warnings": [],
+  "media_total_bytes": 1922224
+}

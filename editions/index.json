@@ -12,6 +12,17 @@
       "product_count": 45,
       "source_lesson_id": "catalog-2026-12-18",
       "edition_url": "editions/edition-2026-12-18.json"
+    },
+    {
+      "edition_id": "edition-2027-01-01",
+      "publish_date": "2027-01-01",
+      "valid_from": "2027-01-01",
+      "valid_until": "2027-01-14",
+      "theme_ko": "새해 겨울 장보기",
+      "theme_zh": "新年冬季採買",
+      "product_count": 28,
+      "source_lesson_id": "edition-2027-01-01",
+      "edition_url": "editions/edition-2027-01-01.json"
     }
   ],
   "kind": "biweekly-edition-index",
